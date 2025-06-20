@@ -68,7 +68,11 @@ body{
 }
 
 .user>p{
-     font-size: 22px
+     font-size: 22px;
+}
+
+.user>div>img{
+    cursor: pointer;
 }
 
 #deleteIcon{
