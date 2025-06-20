@@ -1,0 +1,72 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    background-color: blue;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+}
+
+.container{
+    background-color: green;
+    width: 90%;
+    height: 50%;
+    margin-top: 60px;
+
+}
+
+.container>h1{
+    text-align: center;
+    font-size: 45px;
+    
+}
+
+.add{
+    margin-top: 10px;
+    background-color: red;
+    display: flex;
+    justify-content:center;
+    gap: 12px;
+    
+}
+
+.add>input{
+    width: 200px;
+    height: 30px;
+    border-radius: 8px;
+}
+
+.showData{
+    background-color: pink;
+    width: 100%;
+    
+}
+
+.showData>h1{
+    padding-top: 30px;
+    text-align: center;
+    
+}
+
+.showData>div{
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+}
+
+.user{
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    gap: 30px;
+    margin-left: 20px;
+   
+}
+
+.user>p{
+     font-size: 22px
+}
