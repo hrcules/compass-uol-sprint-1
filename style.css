@@ -60,7 +60,7 @@ body{
 
 .user{
     display: flex;
-    justify-content: start;
+    justify-content: center;
     align-items: center;
     gap: 30px;
     margin-left: 20px;
@@ -69,4 +69,17 @@ body{
 
 .user>p{
      font-size: 22px
+}
+
+#deleteIcon{
+    width: 23px;
+    height: 23px;
+    margin-left: -10px;
+    margin-right: 8px;
+}
+
+#editIcon{
+    width: 20px;
+    height: 20px;
+    
 }
