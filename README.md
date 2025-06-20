@@ -1,4 +1,4 @@
-# Projeto 1 (Sprint 1) - Artificial Intelligence
+# Projeto 1 (Sprint 1) - Artificial Intelligence 
 ## 📋 DESCRIÇÃO
 Este projeto é um sistema simples de cadastro de pessoas, desenvolvido como parte da Sprint 1 do programa de formação em Inteligência Artificial (Scholarship Compass UOL - AWS).
 
