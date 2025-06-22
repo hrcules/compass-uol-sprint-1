@@ -42,7 +42,6 @@ body{
 
 .showData{
     background-color: pink;
-    width: 100%;
     
 }
 
@@ -52,18 +51,24 @@ body{
     
 }
 
-.showData>div{
-    display: flex;
-    flex-wrap: wrap;
-    flex-direction: column;
+table{
+    border-collapse: collapse;
+    width: 95%;
+    
+    margin: 0 auto;
+    background-color: white;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
 }
 
+th, td {
+    border: 1px solid #999;
+    padding: 12px 2px;
+    text-align: center;
+}
+
+
 .user{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 30px;
-    margin-left: 20px;
+   
    
 }
 

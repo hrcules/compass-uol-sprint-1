@@ -30,15 +30,15 @@ submitBtn.addEventListener("click", e=>{
                             document.getElementById('nationality').value,
                             document.getElementById('occupation').value)
     
-    createUserDiv(user)
+    createUserRow(user)
 
         
 })
 
-function createUserDiv(user){
-    const showUsersDiv = document.getElementById('showUsers')
-    const userDiv = document.createElement('div')
-    userDiv.classList = 'user'
+function createUserRow(user){
+    const showUsersTable = document.getElementById('showUsers')
+    const userRow = document.createElement('tr')
+    userRow.classList = 'user'
 
     const deleteIcon = document.createElement('img')
         deleteIcon.id = 'deleteIcon'
@@ -49,21 +49,26 @@ function createUserDiv(user){
         editIcon.src = 'icons/edit.png'
 
     
-    fillUserDiv(user, userDiv)
+    fillUserDiv(user, userRow)
     
+    const td = document.createElement('td')
+
+
     const iconsDiv = document.createElement('div')
+
     iconsDiv.appendChild(deleteIcon)
     iconsDiv.appendChild(editIcon)
-    userDiv.append(iconsDiv)
+    td.appendChild(iconsDiv)
+    userRow.appendChild(td)
     
-    showUsersDiv.appendChild(userDiv)
+    showUsersTable.appendChild(userRow)
 
 }
 
 function fillUserDiv(user, userDiv){
     for([key, value] of Object.entries(user)){
         if(value == '') value = key + '?'
-        const attribute = document.createElement('p')
+        const attribute = document.createElement('td')
         attribute.innerHTML = value
         userDiv.appendChild(attribute)
         
