@@ -13,19 +13,19 @@ O Gerenciador Acadêmico de Alunos é uma aplicação web 100% front-end desenvo
 * ✅ **Pesquisa Dinâmica:** Um campo de busca permite filtrar a lista de alunos, seja pelo **nome** ou pela **matrícula**.
 * ✅**Perfil Individual:** Cada aluno na lista é um link para uma página de perfil detalhada, que exibe todas as suas informações e foto.
 
-###Tecnologias e Conceitos Aplicados:## HTML5, CSS3, JavaScript, LocalStorage e Padrão de projeto Factory.
+### Tecnologias e Conceitos Aplicados: ## HTML5, CSS3, JavaScript, LocalStorage e Padrão de projeto Factory.
 
 ### 📂 Estrutura de Pastas ###
 
 
 /gerenciador-cadastros/
-├── index.html      # Página principal, Com a lista de alunos e o botão de cadastro
-├── cadastro.html   # Formulário de Cadastro
-├── perfil.html     # Perfil do aluno
+├── index.html      
+├── cadastro.html   
+├── perfil.html     
 │
-├── style.css       # Folha de estilos
+├── style.css      
 │
-├── script.js       # Lógica da página de index.html
-├── cadastro.js     # Lógica da página de Cadastro
-└── perfil.js       # Lógica da página de perfil 
+├── script.js       
+├── cadastro.js    
+└── perfil.js       
 
