@@ -1,5 +1,4 @@
-# Projeto 1 (Sprint 1) - Página com Sistema de CadastroAdd commentMore actions
-
+# Projeto 1 (Sprint 1) - Página com Sistema de Cadastro
 Avaliação da primeira sprint do Scholarship Compass UOL para formação em Inteligência Artificial para AWS.
 
 ***
@@ -8,6 +7,6 @@ Avaliação da primeira sprint do Scholarship Compass UOL para formação em Int
 
 O objetivo principal é criar uma página moderna e responsiva que realize cadastro, busca, exclusão e atualização de dados inseridos pelo usuário
 
-* - Página HTML com design minimalista*
-* - Backend em JavaScript*
-* - Bootstrap*
+* Página HTML com design minimalista*
+* Backend em JavaScript*
+* Bootstrap*
