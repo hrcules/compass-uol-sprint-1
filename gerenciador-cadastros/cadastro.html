@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar / Editar Aluno</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header><h1>Gerenciador Acadêmico</h1></header>
+    <main>
+        <div id="container-cadastro">
+            <h2 id="titulo-formulario">Cadastrar Novo Aluno</h2>
+            <form id="formulario-aluno" novalidate>
+                <input type="text" id="nome" placeholder="Nome Completo" required>
+                <span class="error-message" id="nome-error">Nome deve conter apenas letras e espaços.</span>
+                
+                <label for="anoNascimento">Data de Nascimento:</label>
+                <input type="date" id="anoNascimento" required>
+                
+                <select id="estadoCivil" required>
+                    <option value="" disabled selected>Estado Civil...</option>
+                    <option value="Solteiro(a)">Solteiro(a)</option>
+                    <option value="Casado(a)">Casado(a)</option>
+                    <option value="Divorciado(a)">Divorciado(a)</option>
+                    <option value="Viúvo(a)">Viúvo(a)</option>
+                </select>
+
+                <input type="email" id="email" placeholder="E-mail" required>
+                <span class="error-message" id="email-error">Formato de e-mail inválido.</span>
+
+                <input type="text" id="matricula" placeholder="Matrícula (8 dígitos)" required maxlength="8">
+                <span class="error-message" id="matricula-error">Matrícula deve conter exatamente 8 números.</span>
+
+                <input type="text" id="curso" placeholder="Curso" required>
+                
+                <input type="text" id="semestreEntrada" placeholder="Semestre de Entrada (Ex: 2025.1)" required>
+                <span class="error-message" id="semestre-error">Formato inválido. Use AAAA.S (ex: 2025.1 ou 2025.2).</span>
+
+                <select id="estado" required>
+                    <option value="" disabled selected>Selecione o Estado...</option>
+                </select>
+                <select id="cidade" required disabled>
+                    <option value="" disabled selected>Selecione a Cidade...</option>
+                </select>
+                <input type="text" id="bairro" placeholder="Bairro" required>
+                <input type="text" id="rua" placeholder="Rua / Avenida" required>
+                <input type="text" id="numero" placeholder="Número" required>
+                
+                <select id="status" required>
+                    <option value="Ativo">Ativo</option>
+                    <option value="Trancado">Trancado</option>
+                    <option value="Desistente">Desistente</option>
+                </select>
+                <input type="url" id="fotoUrl" placeholder="URL da Foto do Perfil" required>
+
+                <div class="acoes">
+                    <button type="submit" class="btn btn-principal">Salvar</button>
+                    <a href="index.html" class="btn btn-secundario">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </main>
+    <script src="cadastro.js"></script>
+</body>
+</html>
