@@ -68,11 +68,11 @@ function createUserRow(user){
 
     const deleteIcon = document.createElement('img')
         deleteIcon.id = 'deleteIcon'
-        deleteIcon.src = 'icons/delete.png'
+        deleteIcon.src = '../icons/delete.png'
       
     const editIcon = document.createElement('img')
         editIcon.id = 'editIcon'
-        editIcon.src = 'icons/edit.png'
+        editIcon.src = '../icons/edit.png'
 
     
     fillUserRow(user, userRow)

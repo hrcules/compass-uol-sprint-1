@@ -16,7 +16,3 @@ export function saveData(key, value){
 
 }
 
-export function removeData(key){
-
-}
-
