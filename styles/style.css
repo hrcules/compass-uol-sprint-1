@@ -1,0 +1,30 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    box-sizing: border-box;
+}
+
+.cabecalho{
+    display: flex;
+    justify-content: center;
+    padding: 50px;
+}
+
+.pagina {
+    display: flex;
+    justify-content: center;
+}
+
+.rodape {
+    display: flex;
+    justify-content: center;
+    padding: 50px;
+}
+.form-cadastro {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
