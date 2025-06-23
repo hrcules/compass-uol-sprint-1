@@ -1,0 +1,82 @@
+const createUser = (fullName, birthDate, phone, email) => {
+  return {
+    id: Date.now(),
+    fullName,
+    birthDate,
+    phone,
+    email,
+  };
+};
+
+const saveUser = (user) => {
+  const users = getUsers();
+  users.push(user);
+  localStorage.setItem("registeredUsers", JSON.stringify(users));
+};
+
+const getUsers = () => {
+  const users = localStorage.getItem("registeredUsers");
+  return users ? JSON.parse(users) : [];
+};
+
+const deleteUser = (id) => {
+  let users = getUsers();
+  users = users.filter((user) => user.id !== id);
+  localStorage.setItem("registeredUsers", JSON.stringify(users));
+  displayUsers();
+};
+
+const displayUsers = () => {
+  const userListDiv = document.getElementById("userList");
+  userListDiv.innerHTML = "";
+  const users = getUsers();
+
+  if (users.length === 0) {
+    userListDiv.innerHTML = "<p>Nenhum usuário registrado até o momento.</p>";
+    return;
+  }
+
+  users.forEach((user) => {
+    const userDiv = document.createElement("div");
+    userDiv.className = "user-card";
+
+    let formattedDate = "N/A";
+
+    if (user.birthDate && typeof user.birthDate === "string") {
+      const parts = user.birthDate.split("-");
+
+      const dateObject = new Date(parts[0], parts[1] - 1, parts[2]);
+
+      formattedDate = new Intl.DateTimeFormat("pt-BR").format(dateObject);
+    }
+
+    userDiv.innerHTML = `
+            <p><strong>Name:</strong> ${user.fullName}</p>
+            <p><strong>Date of Birth:</strong> ${formattedDate}</p>
+            <p><strong>Phone:</strong> ${user.phone}</p>
+            <p><strong>Email:</strong> ${user.email}</p>
+            <button onclick="deleteUser(${user.id})">Delete</button>
+        `;
+    userListDiv.appendChild(userDiv);
+  });
+};
+
+document
+  .getElementById("registrationForm")
+  .addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const fullName = document.getElementById("fullName").value;
+    const birthDate = document.getElementById("birthDate").value;
+    const phone = document.getElementById("phone").value;
+    const email = document.getElementById("email").value;
+
+    const newUser = createUser(fullName, birthDate, phone, email);
+    saveUser(newUser);
+
+    displayUsers();
+
+    document.getElementById("registrationForm").reset();
+  });
+
+document.addEventListener("DOMContentLoaded", displayUsers);
