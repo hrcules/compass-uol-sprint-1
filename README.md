@@ -19,12 +19,12 @@ O Gerenciador Acadêmico de Alunos é uma aplicação web 100% front-end desenvo
 
 
 /gerenciador-cadastros/
+
+
 ├── index.html      
 ├── cadastro.html   
 ├── perfil.html     
-│
 ├── style.css      
-│
 ├── script.js       
 ├── cadastro.js    
 └── perfil.js       
