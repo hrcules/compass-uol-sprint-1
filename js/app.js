@@ -40,22 +40,25 @@ const displayUsers = () => {
     const userDiv = document.createElement("div");
     userDiv.className = "user-card";
 
-    let formattedDate = "N/A";
+    let formattedDate = "Não fornecido";
 
-    if (user.birthDate && typeof user.birthDate === "string") {
+    if (user.birthDate) {
       const parts = user.birthDate.split("-");
-
       const dateObject = new Date(parts[0], parts[1] - 1, parts[2]);
 
-      formattedDate = new Intl.DateTimeFormat("pt-BR").format(dateObject);
+      if (!isNaN(dateObject)) {
+        formattedDate = new Intl.DateTimeFormat("pt-BR").format(dateObject);
+      } else {
+        formattedDate = "Data inválida";
+      }
     }
 
     userDiv.innerHTML = `
-            <p><strong>Name:</strong> ${user.fullName}</p>
-            <p><strong>Date of Birth:</strong> ${formattedDate}</p>
-            <p><strong>Phone:</strong> ${user.phone}</p>
+            <p><strong>Nome:</strong> ${user.fullName}</p>
+            <p><strong>Data de aniversário:</strong> ${formattedDate}</p>
+            <p><strong>Telefone:</strong> ${user.phone}</p>
             <p><strong>Email:</strong> ${user.email}</p>
-            <button onclick="deleteUser(${user.id})">Delete</button>
+            <button onclick="deleteUser(${user.id})">Excluir</button>
         `;
     userListDiv.appendChild(userDiv);
   });
