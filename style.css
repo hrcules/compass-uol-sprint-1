@@ -67,16 +67,12 @@ th, td {
 }
 
 
-.user{
-   
-   
-}
 
 .user>p{
      font-size: 22px;
 }
 
-.user>div>img{
+.user>td>div>img{
     cursor: pointer;
 }
 
@@ -84,7 +80,8 @@ th, td {
     width: 23px;
     height: 23px;
     margin-left: -10px;
-    margin-right: 8px;
+    margin-right: 15px;
+    
 }
 
 #editIcon{

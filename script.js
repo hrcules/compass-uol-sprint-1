@@ -1,8 +1,14 @@
+import { loadData, saveData, removeData } from "./dataManager.js"
+
+
+init()
+
 const submitBtn = document.getElementById('add')
 
 class User{
+   
     constructor(name, dateOfBirth, phone, email, nationality, occupation){
-        this.index,
+        this.id = this.generateId()
         this.name = name
         this.dateOfBirth = dateOfBirth
         this.phone = phone
@@ -11,12 +17,26 @@ class User{
         this.occupation = occupation
     }
 
-    getIdex(){
-
+    generateId(){
+        return Date.now().toString()
     }
 
 
+
 }
+
+
+addEventListener('click', e =>{
+  
+   if(e.target.id == 'deleteIcon'){
+    const tr = e.target.closest('tr.user')
+    deleteUser(tr.id)
+   }
+
+   if(e.target.id == 'editIcon'){
+
+   }
+})
 
 
 
@@ -30,7 +50,11 @@ submitBtn.addEventListener("click", e=>{
                             document.getElementById('nationality').value,
                             document.getElementById('occupation').value)
     
+  
+    saveUser(user)
     createUserRow(user)
+    
+    
 
         
 })
@@ -39,6 +63,8 @@ function createUserRow(user){
     const showUsersTable = document.getElementById('showUsers')
     const userRow = document.createElement('tr')
     userRow.classList = 'user'
+
+    
 
     const deleteIcon = document.createElement('img')
         deleteIcon.id = 'deleteIcon'
@@ -49,7 +75,7 @@ function createUserRow(user){
         editIcon.src = 'icons/edit.png'
 
     
-    fillUserDiv(user, userRow)
+    fillUserRow(user, userRow)
     
     const td = document.createElement('td')
 
@@ -62,17 +88,55 @@ function createUserRow(user){
     userRow.appendChild(td)
     
     showUsersTable.appendChild(userRow)
+   
 
 }
 
-function fillUserDiv(user, userDiv){
-    for([key, value] of Object.entries(user)){
-        if(value == '') value = key + '?'
+function fillUserRow(user, userDiv){
+    for(let [key, value] of Object.entries(user)){
+        if(key == 'id'){
+           userDiv.id = value
+           continue
+        }
+        if(value == '') value = key + '?'   
         const attribute = document.createElement('td')
         attribute.innerHTML = value
         userDiv.appendChild(attribute)
         
     }
+
+
+
+}
+
+
+function init(){
+    const usersArray = loadUsers()
+    for(let user of usersArray){
+        createUserRow(user)
+    }
+}
+
+
+function loadUsers(){
+   return loadData('users')
+}
+
+
+function saveUser(user){
+    const usersArray = loadData('users')
+    usersArray.push(user)
+    saveData('users', usersArray)
+   
+}
+
+function deleteUser(id){
+    const usersArray = loadUsers()
+    const newUsersArray = usersArray.filter(user => user.id !== id)
+    document.getElementById(id).remove()
+    saveData('users', newUsersArray)
+
+    
 }
 
 
