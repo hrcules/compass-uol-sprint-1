@@ -1,4 +1,4 @@
-- Gerenciador Acadêmico de Alunos
+### Gerenciador Acadêmico de Alunos ###
 - Projeto da Sprint 1 - Compass UOL_
 - Aluna: Clara de Lima Adriano
 
