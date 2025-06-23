@@ -1,3 +1,3 @@
-# Projeto 1 (Sprint 1) - Artificial Intelligence
+# Primeira Avaliação - Compass UOL (Trilha de Inteligência Artificial)
 
-Avaliação da primeira sprint do Scholarship Compass UOL para formação em Inteligência Artificial para AWS.
+Esta é uma aplicação desenvolvida para a duas primeiras sprints da trilha de Inteligência Artificial.
