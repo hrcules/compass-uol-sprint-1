@@ -8,9 +8,9 @@ function Pessoa(nome, dataNascimento, telefone, email) {
     };
 }
 
-// Função para salvar o casdastro no LocalStorage
+// Função para salvar o cadastro no LocalStorage
 function salvarCadastro(pessoa) {
-    let casdastro = JSON.parse(localStorage.getItem('cadastro')) || [];
-    casdastro.push(pessoa);
-    localStorage.setItem('cadastro', JSON.stringify(casdastro));
+    let cadastros = JSON.parse(localStorage.getItem('cadastros')) || [];
+    cadastros.push(pessoa);
+    localStorage.setItem('cadastros', JSON.stringify(cadastros));
 }
