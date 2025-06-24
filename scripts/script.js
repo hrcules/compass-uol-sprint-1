@@ -1,3 +1,4 @@
+// utilizando o DOM para manipular o HTML
 document.addEventListener("DOMContentLoaded", () => {
   const registrationForm = document.querySelector("#registration-form");
   const nameInput = document.querySelector("#name");
@@ -7,6 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const filterInput = document.querySelector("#name-filter");
   const tableBody = document.querySelector("#people-list-body");
 
+// chave para acessar o localstorage
   const STORAGE_KEY = "registeredPeople";
 
 // função para gerar o ID
