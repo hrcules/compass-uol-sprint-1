@@ -1,0 +1,35 @@
+function getRegisters() {
+    return JSON.parse(localStorage.getItem("registers")) || [];
+}
+
+function showRegisters() {
+    const listContainer = document.getElementById("registers-list");
+    listContainer.innerHTML = "";
+
+    const registers = getRegisters();
+
+    registers.forEach((register, index) => {
+        const div = document.createElement("div");
+        div.classList.add("register");
+
+        div.innerHTML = `
+            <p><strong>Nome:</strong> ${register.name}</p>
+            <p><strong>Nascimento:</strong> ${register.birth}</p>
+            <p><strong>Telefone:</strong> ${register.phone}</p>
+            <p><strong>Email:</strong> ${register.email}</p>
+            <button onclick="deleteRegister(${index})">Deletar</button>
+            <hr>
+        `;
+
+        listContainer.appendChild(div);
+    });
+}
+
+function deleteRegister(index) {
+    const registers = getRegisters();
+    registers.splice(index, 1);
+    localStorage.setItem("registers", JSON.stringify(registers));
+    showRegisters();
+}
+
+window.onload = showRegisters;
