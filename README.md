@@ -6,4 +6,22 @@
   
 </div>
 
-_Em desenvolvimento..._ ⏳
+## 🔍 Overview
+
+Este projeto simula um sistema simples de cadastro e gerenciamento de usuários, com armazenamento de dados em local storage.
+
+## 🔧 Funcionalidades
+
+### `1` Visualização de usuário comum
+
+Cadatre-se com:
+
+- Nome
+- Data de nascimento
+- Número de telefone
+- Endereço de e-mail
+
+### `2` Visualização de administrador
+
+- Confira os usuários cadastrados
+- Delete registros
