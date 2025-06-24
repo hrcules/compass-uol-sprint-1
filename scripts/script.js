@@ -9,6 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const STORAGE_KEY = "registeredPeople";
 
+// função para gerar o ID
   const generateNewId = () => {
     const people = getPeople();
     if (people.length === 0) {
