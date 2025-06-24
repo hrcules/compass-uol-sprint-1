@@ -1,0 +1,13 @@
+:root {
+  --bg-color: #f8f9fa;
+  --container-bg: #ffffff;
+  --primary-text-color: #212529;
+  --secondary-text-color: #495057;
+  --border-color: #dee2e6;
+  --primary-accent-color: #5c677d;
+  --primary-accent-hover: #465164;
+  --danger-color: #dc3545;
+  --danger-hover: #c82333;
+  --default-shadow: 0 2px 10px rgba(0, 0, 0, 0.075);
+}
+
