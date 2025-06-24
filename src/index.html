@@ -7,7 +7,7 @@
     <title>Sistema de Gerenciamento de Dados</title>
 
     <link rel="stylesheet" href="style.css">
-    <script src="projeto.js" defer></script>
+    <script type="module" src="./js/projeto.js" defer></script>
 </head>
 
 <body>
@@ -25,17 +25,19 @@
 
         <!-- Seção de visualização e alteração de dados -->
         <section id="dashboardContainer">
-            <div id="userContainer">
-                <img src="../public/usericon.png" alt="perfil" id="profileIcon" >
-                <div id="userData">
-                    <h4>Placeholder</h4>
-                    <p>place@holder.com</p>
+            <template id="userTemplate">
+                <div id="userContainer">
+                    <img src="../public/usericon.png" alt="perfil" id="profileIcon" >
+                    <div id="userData">
+                        <h4>Placeholder</h4>
+                        <p>place@holder.com</p>
+                    </div>
+                    <div>
+                        <button class="actBtn" data-action="edit" style="--color: #62748e">Editar</button>
+                        <button  class="actBtn" data-action="delete" style="--color: #fb2c36">Excluir</button>
+                    </div>
                 </div>
-                <div>
-                    <button class="actBtn" style="--color: #62748e">Editar</button>
-                    <button class="actBtn" style="--color: #fb2c36">Deletar</button>
-                </div>
-            </div>
+            </template>
         </section>
 
         <!-- TODO: Janela para alteração de dados -->
