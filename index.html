@@ -1,48 +1,51 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Scholarship Compass IA - Cadastro de Pessoas</title>
-    <link rel="stylesheet" href="src/styles/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scholarship Compass IA - Cadastro de Pessoas</title>
+  <link rel="stylesheet" href="src/styles/style.css">
 </head>
 <body>
-    <div class="container">
-        <h1>Cadastro de Pessoas</h1>
-        
-        <!-- Formulário de Cadastro -->
-        <div class="form-container">
-            <h2>Adicionar Pessoa</h2>
-            <div id="form-message"></div>
-            <form id="person-form">
-                <input type="text" id="name" placeholder="Nome" required>
-                <input type="date" id="birthdate" required>
-                <input type="tel" id="phone" placeholder="Telefone" required>
-                <input type="email" id="email" placeholder="Email" required>
-                <button type="submit">Cadastrar</button>
-            </form>
-        </div>
-
-        <!-- Lista de Pessoas -->
-        <div class="list-container">
-            <h2>Pessoas Cadastradas</h2>
-            <table id="person-table">
-                <thead>
-                    <tr>
-                        <th>Nome</th>
-                        <th>Data de Nascimento</th>
-                        <th>Telefone</th>
-                        <th>Email</th>
-                        <th>Ações</th>
-                    </tr>
-                </thead>
-                <tbody id="person-list"></tbody>
-            </table>
-        </div>
+  <div class="page-container">
+    <!-- Card do Formulário -->
+    <div class="card">
+      <h1>Cadastro de Pessoas</h1>
+      <div class="form-container">
+        <h2>Adicionar Pessoa</h2>
+        <div id="form-message"></div>
+        <form id="person-form">
+          <input type="text" id="name" placeholder="Nome" required>
+          <input type="date" id="birthdate" required>
+          <input type="tel" id="phone" placeholder="Telefone" required>
+          <input type="email" id="email" placeholder="Email" required>
+          <button type="submit">Cadastrar</button>
+        </form>
+      </div>
     </div>
 
-    <script src="src/js/personFactory.js"></script>
-    <script src="src/js/storageService.js"></script>
-    <script src="src/js/main.js"></script>
+    <!-- Card da Lista -->
+    <div class="card">
+      <h2>Pessoas Cadastradas</h2>
+      <div class="list-container">
+        <table id="person-table">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Data de Nascimento</th>
+              <th>Telefone</th>
+              <th>Email</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="person-list"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="src/js/personFactory.js"></script>
+  <script src="src/js/storageService.js"></script>
+  <script src="src/js/main.js"></script>
 </body>
 </html>

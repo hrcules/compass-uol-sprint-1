@@ -1,5 +1,3 @@
-/* src/styles/style.css */
-
 /* Reset básico */
 * {
   margin: 0;
@@ -11,25 +9,35 @@
 /* Fundo da página */
 body {
   background-color: #dbeaf3;
-  color: #333;
+  min-height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 100vh;
+  padding: 2rem;
 }
 
-/* Container principal */
-.container {
-  background-color: #ffffff;
-  border-radius: 20px;
-  padding: 2.5rem;
-  max-width: 500px;
+/* Container das duas colunas */
+.page-container {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
   width: 100%;
+  max-width: 1200px;
+}
+
+/* Cartões */
+.card {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 20px;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+  flex: 1 1 450px;
+  min-width: 360px;
 }
 
 /* Títulos */
-h1, h2 {
+.card h1, .card h2 {
   text-align: center;
   margin-bottom: 1.5rem;
   color: #2c3e50;
@@ -55,7 +63,6 @@ input:focus {
   outline: none;
 }
 
-/* Botões */
 button[type="submit"] {
   background-color: #1abc9c;
   color: white;
@@ -72,25 +79,7 @@ button[type="submit"]:hover {
   background-color: #16a085;
 }
 
-/* Cancelar opcional */
-.cancel-button {
-  text-align: center;
-  color: #888;
-  margin-top: 1rem;
-  font-size: 0.9rem;
-  cursor: pointer;
-  transition: color 0.3s ease;
-}
-
-.cancel-button:hover {
-  color: #333;
-}
-
-/* Tabela de pessoas */
-.list-container {
-  margin-top: 2rem;
-}
-
+/* Tabela */
 table {
   width: 100%;
   border-collapse: collapse;
