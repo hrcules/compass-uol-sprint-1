@@ -1,32 +1,35 @@
+class Usuario {
+  constructor(nome, dataNascimento, telefone, email) {
+    this.nome = nome;
+    this.dataNascimento = dataNascimento;
+    this.telefone = telefone;
+    this.email = email;
+  }
+}
+
 const form = document.querySelector('.form-cadastro');
 const nomeInput = document.querySelector('#nome');           
 const dataInput = document.querySelector('#dataNascimento');  
 const telefoneInput = document.querySelector('#telefone');    
 const emailInput = document.querySelector('#email');          
-const botaoCadastrar = form.querySelector('button');          
+const botaoCadastrar = form.querySelector('button');
 
-form.addEventListener('submit', e => e.preventDefault());
+//Evita que o objeto novoUsuario seja criado assim que o script carrega
+form.addEventListener('submit', e => {
+  e.preventDefault();
 
-// Cadastra Nome
-botaoCadastrar.addEventListener('click', () => {
-  localStorage.setItem('nome', nomeInput.value);
+  const novoUsuario = new Usuario(
+    nomeInput.value,
+    dataInput.value,
+    telefoneInput.value,
+    emailInput.value
+  );
 
-});
+  //Converte a string em um array de objetos e depois pega os usuarios do localStorage ou cria um array vazio se for o primeiro
+  const usuariosExistentes = JSON.parse(localStorage.getItem("usuarios")) || [];
+  usuariosExistentes.push(novoUsuario);
 
-//Cadastra Data
-botaoCadastrar.addEventListener('click', () => {
-  localStorage.setItem('data_nascimento', dataInput.value);
-
-});
-
-//Cadastra Telefone
-botaoCadastrar.addEventListener('click', () => {
-  localStorage.setItem('telefone', telefoneInput.value);
-
-});
-
-//Cadastra Email
-botaoCadastrar.addEventListener('click', () => {
-  localStorage.setItem('email', emailInput.value);
-
+  //Insiro os dados no formato de array para que não substitua o anterior
+  localStorage.setItem("usuarios", JSON.stringify(usuariosExistentes));
+  form.reset();
 });
