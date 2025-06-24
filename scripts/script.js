@@ -71,16 +71,11 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const addPerson = () => {
-    console.log("Botão Salvar acionado");
+    // console.log("Botão Salvar acionado"); #debug
     const name = nameInput.value.trim();
     const birthDate = birthDateInput.value;
     const phone = phoneInput.value.trim();
     const email = emailInput.value.trim();
-
-//    if (!name || !birthDate || !phone || !email) {
-//      alert("Por favor, preencha todos os campos.");
-//      return;
-//    }
 
     const newPerson = createPerson(name, birthDate, phone, email);
     const people = getPeople();
@@ -93,9 +88,6 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const deletePerson = (id) => {
-//    if (!confirm("Tem certeza que deseja deletar este registro?")) {
-//       return;
-//   }
     let people = getPeople();
     people = people.filter((p) => p.id !== id);
     savePeople(people);
