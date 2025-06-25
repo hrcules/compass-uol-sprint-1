@@ -13,9 +13,14 @@ const registerScreen = document.querySelector("#registerForm");
 function loadDashboard() {
     dashboardScreen.innerHTML = "";
     const accounts = adminSystem.getAccounts();
-    accounts.forEach(acc => {
-        createProfileBox(JSON.parse(acc));
-    })
+
+    if (accounts.length == 0) {
+        dashboardScreen.innerHTML = "<span>Nenhum usuário cadastrado</span>";
+    } else {
+        accounts.forEach(acc => {
+            createProfileBox(JSON.parse(acc));
+        })
+    }
 }
 
 function createProfileBox(data) {
@@ -24,11 +29,11 @@ function createProfileBox(data) {
 
     profileContainer.querySelector("#userData").querySelector("h4").innerHTML = data.name;
     profileContainer.querySelector("#userData").querySelector("p").innerHTML = data.email;
-    
+
     profileContainer.querySelectorAll("button").forEach((btn) => {
         btn.addEventListener("click", () => {
             const action = btn.dataset.action;
-            
+
             if (action == "delete") {
                 const response = adminSystem.delete(data.email);
 
@@ -52,14 +57,14 @@ function editProfileBox(data) {
     const editContainer = template.content.cloneNode(true);
 
     const form = editContainer.querySelector("#editForm")
-    
+
     const inputs = {
         "name": form.querySelector("#name"),
         "email": form.querySelector("#email"),
         "tel": form.querySelector("#tel"),
         "birthDate": form.querySelector("#birthDate")
     };
-    
+
     inputs.name.value = data.name;
     inputs.email.value = data.email;
     inputs.tel.value = data.tel;
@@ -105,8 +110,6 @@ document.querySelectorAll(".navBtn").forEach((element) => {
         if (screenValue == "register") {
             dashboardScreen.style.display = "none";
             registerScreen.style.display = "block";
-
-
         } else if (screenValue == "dashboard") {
             dashboardScreen.style.display = "block";
             registerScreen.style.display = "none";

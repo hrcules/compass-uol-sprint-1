@@ -30,7 +30,7 @@ input[type="radio"] {
 }
 
 nav>label {
-    background-color: #3d3d3d;
+    background-color: #393939;
     padding: 20px 40px 20px 40px;
     cursor: pointer;
     border-radius: 10px;
@@ -38,13 +38,13 @@ nav>label {
 
 #registerBtn:checked~#registerLabel,
 #dashboardBtn:checked~#dashboardLabel {
-    background-color: #7e7e7e;
+    background-color: #5d5d5d;
 }
 
 /* Dashboard  */
 
 #dashboardContainer {
-    background-color: #3d3d3d;
+    background-color: #1d1d1d;
     padding: 20px;
 }
 
@@ -52,7 +52,7 @@ nav>label {
 
 #userContainer {
     background-color: #2a2a2a;
-    border: 2px dashed #3a3a3a;
+    border: 1px dashed #3a3a3a;
     border-radius: 10px;
     padding: 30px;
     display: flex;
@@ -93,30 +93,43 @@ nav>label {
     border-radius: 6px;
     background-color: var(--color);
     margin-left: 10px;
-    padding: 10px;
+    padding: 12px 20px;
     cursor: pointer;
     transition: all 0.3s ease;
     color: #ffffff;
+    font-weight: bold;
 }
 
 /* Formulário de registro */
 #registerForm {
     padding: 30px;
     margin-top: 20px;
-    background-color: #3d3d3d;
+    border-radius: 10px;
+    background-color: #1d1d1d;
+}
+
+#registerForm > span {
+    display: block;
+    text-align: center;
+    width: 100%;
+    height: 100%;
+    padding: 15px;
+    font-weight: bold;
+    font-size: x-large;
 }
 
 #registerForm label {
     display: block;
     margin-bottom: 5px;
     font-weight: bold;
+    color: #c9c9c9
 }
 
 #registerForm input {
     width: 100%;
     padding: 10px;
     background: transparent;
-    border: 1px dashed #ffffff;
+    border: 1px solid #3d3d3d;
     color: #ffffff;
     font-size: 14px;
 }
@@ -128,10 +141,11 @@ nav>label {
 }
 
 #registerForm button[type="submit"] {
-    background: transparent;
+    background: #2d2d2d;
+    border-radius: 10px;
     color: #ffffff;
-    border: 2px dashed #ffffff;
-    padding: 12px 30px;
+    border: 1px solid #3d3d3d;
+    padding: 16px 60px;
     font-size: 16px;
     cursor: pointer;
     margin-top: 20px;
@@ -139,7 +153,7 @@ nav>label {
 }
 
 #registerForm button[type="submit"]:hover {
-    background-color: rgba(255, 255, 255, 0.1);
+    background-color: #5d5d5d;
     border-style: solid;
 }
 
@@ -184,13 +198,14 @@ nav>label {
     display: block;
     margin-bottom: 5px;
     font-weight: bold;
+    color: #9c9c9c
 }
 
 #editForm input {
     width: 100%;
     padding: 10px;
     background: transparent;
-    border: 1px dashed #ffffff;
+    border: 1px solid #3d3d3d;
     color: #ffffff;
     font-size: 14px;
 }
@@ -208,10 +223,11 @@ nav>label {
 }
 
 #editForm button[type="submit"] {
-    background: transparent;
+    background: #2d2d2d;
+    border-radius: 10px;
     color: #ffffff;
-    border: 2px dashed #ffffff;
-    padding: 12px 30px;
+    border: 1px solid #3d3d3d;
+    padding: 16px 60px;
     font-size: 16px;
     cursor: pointer;
     margin-top: 20px;
@@ -219,6 +235,6 @@ nav>label {
 }
 
 #editForm button[type="submit"]:hover {
-    background-color: rgba(255, 255, 255, 0.1);
+    background-color: #5d5d5d;
     border-style: solid;
 }
