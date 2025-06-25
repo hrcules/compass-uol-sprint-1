@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <!--Imagem para logo do site/projeto -->
+  <link rel="shortcut icon" href="uol.png" type="image/x-icon">
+  <title>Projeto da Sprint 1</title>
+  <!--CSS Externo-->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>Seja Bem-Vindo a Compass UOL!<img src="uol.png" width="23" alt="Símbolo da Compass!"></h1>
+  <h2>Faça o seu cadastro abaixo!</h2>
+  <!--Firmulário para pedir ao usário os dados solicitados-->
+  <form id="formulario">
+    <label for="nome"><b>Nome:</b></label>
+    <input type="text" id="nome" name="nome" placeholder="Digite o seu nome:" />
+    <br />
+    <label for="data"><b>Data de Nascimento:</b></label>
+    <input type="date" id="data" name="data" />
+    <br />
+    <label for="telefone"><b>Telefone:</b></label>
+    <input type="tel" id="telefone" name="telefone" placeholder="(DD) XXXXXXXX" />
+    <br />
+    <label for="email"><b>Email:</b></label>
+    <input type="email" id="email" name="email" placeholder="Digite o seu email:" />
+    <button type="submit">Cadastrar</button>
+  </form>
+
+  <button id="consultar">Consultar</button>
+  <button id="deletar">Deletar</button>
+  <!--Espaço reservado para exibir os dados cadastrados-->
+  <div id="resultado"></div>
+
+  <!--JavaScript Externo-->
+  <script src="index.js"></script>
+</body>
+</html>
