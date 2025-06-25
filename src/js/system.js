@@ -16,9 +16,13 @@ export class AdminSystem extends BaseSystem {
     }
 
     register(name, birthDate, tel, email) {
-        if (localStorage.getItem(email)) {
+        let previousList  = this.getAccounts();
+        
+        const existingUser = this._find(email);
+
+        if (existingUser) {
             console.warn(`[AdminSystem] Someone already using this email: "${email}"`);
-            return;
+            return {error: true, message: "Esse email já está sendo usado."};
         }
 
         let data = JSON.stringify({
@@ -27,17 +31,41 @@ export class AdminSystem extends BaseSystem {
             tel: tel,
             birthDate: birthDate
         });
+        
+        previousList.push(data);
 
-        localStorage.setItem(email, data);
+        localStorage.setItem("users", JSON.stringify(previousList));
+        return {error: false};
     }
 
     delete(email) {
-        if (!localStorage.getItem(email)) {
+        if (!this._find(email)) {
             console.warn(`[AdminSystem] No account found for "${email}"`);
-            return;
+            return {error: true, message: `Nenhuma conta encontrada para o email "${email}"`};
         }
 
+        let previousList  = this.getAccounts();
+
+        previousList = previousList.filter(user => JSON.parse(user).email != email);
+
         console.info(`[AdminSystem] Removing data from "${email}" account`);
-        localStorage.removeItem(email);
+        localStorage.setItem("users", JSON.stringify(previousList));
+        return {error: false};
     }
+
+    getAccounts() {
+        return JSON.parse(localStorage.getItem("users")) || new Array();
+    }
+
+    _find(email) {
+        let previousList  = this.getAccounts();
+        const existingUser = previousList.find(user => JSON.parse(user).email == email);
+
+        if (!existingUser) {
+            return null;
+        }
+        
+        return existingUser;
+    }
+
 }

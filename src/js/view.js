@@ -11,12 +11,10 @@ const dashboardScreen = document.querySelector("#dashboardContainer");
 const registerScreen = document.querySelector("#registerForm");
 
 function loadDashboard() {
-    for (let i = 0; i < localStorage.length; i++) {
-        const key = localStorage.key(i);
-        const value = JSON.parse(localStorage.getItem(key));
-
-        createProfileBox(value);
-    }
+    const accounts = adminSystem.getAccounts();
+    accounts.forEach(acc => {
+        createProfileBox(JSON.parse(acc));
+    })
 }
 
 function createProfileBox(data) {
@@ -31,10 +29,15 @@ function createProfileBox(data) {
             const action = btn.dataset.action;
             
             if (action == "delete") {
-                adminSystem.delete(data.email);
+                const response = adminSystem.delete(data.email);
 
-                const profileBox = btn.closest("#userContainer");
-                profileBox.remove();
+                if (response.error) {
+                    alert(response.message);
+                } else {
+                    const profileBox = btn.closest("#userContainer");
+                    profileBox.remove();
+                }
+
             }
         })
     })
@@ -44,9 +47,15 @@ function createProfileBox(data) {
 
 registerScreen.addEventListener("submit", (event) => {
     event.preventDefault();
-    adminSystem.register(nameInput.value, birthDateInput.value, telInput.value, emailInput.value);
+    let response = adminSystem.register(nameInput.value, birthDateInput.value, telInput.value, emailInput.value);
 
-    registerScreen.reset();
+    if (response.error) {
+        alert(response.message);
+    } else {
+        alert("Cadastro feito com sucesso!")
+        registerScreen.reset();
+    }
+
 })
 
 document.querySelectorAll(".navBtn").forEach((element) => {
