@@ -11,6 +11,7 @@ const dashboardScreen = document.querySelector("#dashboardContainer");
 const registerScreen = document.querySelector("#registerForm");
 
 function loadDashboard() {
+    dashboardScreen.innerHTML = "";
     const accounts = adminSystem.getAccounts();
     accounts.forEach(acc => {
         createProfileBox(JSON.parse(acc));
@@ -37,12 +38,52 @@ function createProfileBox(data) {
                     const profileBox = btn.closest("#userContainer");
                     profileBox.remove();
                 }
-
+            } else if (action == "edit") {
+                editProfileBox(data);
             }
         })
     })
 
     dashboardScreen.appendChild(profileContainer);
+}
+
+function editProfileBox(data) {
+    const template = document.querySelector("#editTemplate")
+    const editContainer = template.content.cloneNode(true);
+
+    const form = editContainer.querySelector("#editForm")
+    
+    const inputs = {
+        "name": form.querySelector("#name"),
+        "email": form.querySelector("#email"),
+        "tel": form.querySelector("#tel"),
+        "birthDate": form.querySelector("#birthDate")
+    };
+    
+    inputs.name.value = data.name;
+    inputs.email.value = data.email;
+    inputs.tel.value = data.tel;
+    inputs.birthDate.value = data.birthDate;
+
+    form.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const response = adminSystem.update(data.email, {
+            "name": inputs.name.value,
+            "tel": inputs.tel.value,
+            "birthDate": inputs.birthDate.value
+        })
+
+        if (response.error) {
+            alert(error.message);
+        } else {
+            alert(`Os dados pertencentes à "${data.email}" foram atualizados.`)
+            form.closest("#editContainer").remove();
+            loadDashboard();
+        }
+    })
+
+    document.body.appendChild(editContainer);
 }
 
 registerScreen.addEventListener("submit", (event) => {

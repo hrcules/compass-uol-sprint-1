@@ -53,6 +53,29 @@ export class AdminSystem extends BaseSystem {
         return {error: false};
     }
 
+    update(email, newData) {
+        const existingUser = this._find(email);
+        
+        if (!existingUser) {
+            console.warn(`[AdminSystem] No account found for "${email}"`);
+            return {error: true, message: `Nenhuma conta encontrada para o email "${email}"`};
+        }
+        
+        const accounts = this.getAccounts();
+        const userIndex = accounts.findIndex(acc => JSON.parse(acc).email == email);
+
+        accounts[userIndex] = JSON.stringify({
+            name: newData.name,
+            email: email,
+            tel: newData.tel,
+            birthDate: newData.birthDate
+        });
+
+        console.info(`[AdminSystem] Data from "${email}" account has been updated`);
+        localStorage.setItem("users", JSON.stringify(accounts));
+        return {error: false};
+    }
+
     getAccounts() {
         return JSON.parse(localStorage.getItem("users")) || new Array();
     }
