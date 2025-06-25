@@ -223,6 +223,24 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    // Máscara para o campo de telefone: (XX) X.XXXX-XXXX
+    phoneInput.addEventListener('input', function (e) {
+        let value = e.target.value.replace(/\D/g, ''); // Remove tudo que não for dígito
+
+        if (value.length > 11) value = value.slice(0, 11);
+
+        if (value.length > 0) {
+            value = value.replace(/^(\d{2})(\d)/g, '($1) $2');
+        }
+        if (value.length > 6) {
+            value = value.replace(/(\d{1})?(\d{4})(\d{4})$/, '$1.$2-$3');
+        } else if (value.length > 2) {
+            value = value.replace(/(\d{1})?(\d{0,4})$/, '$1.$2');
+        }
+
+        e.target.value = value;
+    });
+
     // Renderiza a lista de pessoas ao carregar a página
     renderPeople();
 });
