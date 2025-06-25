@@ -20,6 +20,7 @@ p {
     max-width: 600px;
     width: 100%;
     margin: 0 auto;
+    margin-top: 50px;
     background-color: white;
     border-radius: 6px;
     padding: 24px;
@@ -27,7 +28,7 @@ p {
 }
 
 input, select, button {
-    width: 100%;
+    width: 60%;
     font-size: 14px;
     padding: 8px;
     margin-bottom: 12px;
@@ -54,4 +55,19 @@ button {
 
 button:hover {
     background-color: #4f439a;
+}
+
+#btn-back {
+    position: fixed;
+    top: 50px;
+    left: 20px;
+    padding: 8px 12px;
+    width: 100px;
+    color: black;
+    background-color: white;
+}
+
+#btn-back:hover {
+    background-color: #4f439a;
+    color: white;
 }
