@@ -1,4 +1,3 @@
-// utilizando o DOM para manipular o HTML
 document.addEventListener("DOMContentLoaded", () => {
   const registrationForm = document.querySelector("#registration-form");
   const nameInput = document.querySelector("#name");
@@ -8,22 +7,26 @@ document.addEventListener("DOMContentLoaded", () => {
   const filterInput = document.querySelector("#name-filter");
   const tableBody = document.querySelector("#people-list-body");
 
-// chave para acessar o localstorage
   const STORAGE_KEY = "registeredPeople";
 
-// função para gerar o ID
   const generateNewId = () => {
     const people = getPeople();
     if (people.length === 0) {
-      return 1; 
+      return 1;
     }
-    const maxId = Math.max(...people.map((person) => person.id));
+    
+    let maxId = 0;
+    for (let i = 0; i < people.length; i++) {
+        if (people[i].id > maxId) {
+            maxId = people[i].id;
+        }
+    }
     return maxId + 1;
   };
 
   const createPerson = (name, birthDate, phone, email) => {
     return {
-      id: generateNewId(), 
+      id: generateNewId(),
       name,
       birthDate,
       phone,
@@ -39,42 +42,59 @@ document.addEventListener("DOMContentLoaded", () => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(people));
   };
 
+
   const renderTable = (filter = "") => {
     tableBody.innerHTML = "";
     const people = getPeople();
-    const filteredPeople = people.filter((p) =>
-      p.name.toLowerCase().includes(filter.toLowerCase())
-    );
 
-    if (filteredPeople.length === 0) {
+    let foundSomeone = false;
+    people.forEach((person) => {
+      if (person.name.toLowerCase().includes(filter.toLowerCase())) {
+        foundSomeone = true;
+
+        const row = document.createElement("tr");
+
+        const nameCell = document.createElement("td");
+        nameCell.textContent = person.name;
+        row.appendChild(nameCell);
+
+        const birthDateCell = document.createElement("td");
+        const formattedDate = new Date(person.birthDate).toLocaleDateString("pt-BR", { timeZone: "UTC" });
+        birthDateCell.textContent = formattedDate;
+        row.appendChild(birthDateCell);
+
+        const phoneCell = document.createElement("td");
+        phoneCell.textContent = person.phone;
+        row.appendChild(phoneCell);
+
+        const emailCell = document.createElement("td");
+        emailCell.textContent = person.email;
+        row.appendChild(emailCell);
+        
+        const actionCell = document.createElement("td");
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Deletar";
+        deleteButton.className = "btn-delete";
+        deleteButton.setAttribute("data-id", person.id);
+        actionCell.appendChild(deleteButton);
+        row.appendChild(actionCell);
+
+        tableBody.appendChild(row);
+      }
+    });
+
+    if (!foundSomeone) {
       const row = document.createElement("tr");
       const cell = document.createElement("td");
       cell.colSpan = 5;
-      cell.textContent = "Nenhum dado encontrado.";
+      cell.textContent = "Nenhum dado encontrado."; 
       cell.style.textAlign = "center";
       row.appendChild(cell);
       tableBody.appendChild(row);
-      return;
     }
-
-    filteredPeople.forEach((person) => {
-      const row = document.createElement("tr");
-      const formattedDate = new Date(person.birthDate).toLocaleDateString("pt-BR", { timeZone: "UTC" });
-      row.innerHTML = `
-                <td>${person.name}</td>
-                <td>${formattedDate}</td>
-                <td>${person.phone}</td>
-                <td>${person.email}</td>
-                <td>
-                    <button class="btn-delete" data-id="${person.id}">Deletar</button>
-                </td>
-            `;
-      tableBody.appendChild(row);
-    });
   };
 
   const addPerson = () => {
-    // console.log("Botão Salvar acionado"); #debug
     const name = nameInput.value.trim();
     const birthDate = birthDateInput.value;
     const phone = phoneInput.value.trim();
