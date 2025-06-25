@@ -1,6 +1,7 @@
+/// FUNÇÃO CRIA UM OBJETO CRIAR CADASTRO 
 function createRegister(nome, email, dataNascimento, telefone, senha, confirmarsenha){    
     return {
-        nome: nome,
+        nomeCompleto: nome,
         email: email,
         dataNascimento: dataNascimento,
         telefone: telefone,
@@ -8,9 +9,11 @@ function createRegister(nome, email, dataNascimento, telefone, senha, confirmars
         confirmarsenha: confirmarsenha,
         createIn: new Date().toISOString()
     }
+    
     }
     
-    
+/// FUNÇÃO REGISTRA USUÁRIO 
+let indexEdicao = null;   
 function register(){
     const nome = document.getElementById("nome").value;
     const email = document.getElementById("email").value;
@@ -19,17 +22,113 @@ function register(){
     const senha = document.getElementById("senha").value;
     const confirmarsenha = document.getElementById("confirmarsenha").value;
 
+    console.log("Valores capturados:", nome, dataNascimento, telefone, senha, confirmarsenha);
+
     if(senha != confirmarsenha){
         alert("Senhas não coincidem!");
         return
     }
 
-    const newRegister = createRegister(nome, email, dataNascimento, telefone, senha);
+    const cadastro = {
+        nomeCompleto: nome,
+        email,
+        dataNascimento,
+        telefone,
+        senha,
+        createIn: new Date().toISOString()
+    };
+
+    let cadastros = JSON.parse(localStorage.getItem("cadastros")) || [];
+    if(indexEdicao !== null){
+        cadastro.createIn = cadastros[indexEdicao].createIn;
+        cadastros[indexEdicao] = cadastro;
+        alert("Cadastro atualizado com sucesso");
+    }else {
+        cadastros.push(cadastro);
+        alert("Cadastro realizado com sucesso!")
+    }
+
+    localStorage.setItem("cadastros", JSON.stringify(cadastros));
+    document.querySelector("form").reset();
+    mostrarTelaLista();
+    exibirCadastros();
     }
 
 
-function saveRegiter(){}
+///FUNÇÃO EDITAR CADASTRO
+function editRegister(index){
+    const cadastros = JSON.parse(localStorage.getItem("cadastros")) || [];
+    const cadastro = cadastros[index];
 
+    document.getElementById("nome").value = cadastro.nomeCompleto;
+    document.getElementById("email").value = cadastro.email;
+    document.getElementById("dataNascimento").value = cadastro.dataNascimento;
+    document.getElementById("telefone").value = cadastro.telefone;
+    document.getElementById("senha").value = cadastro.senha;
+    document.getElementById("confirmarsenha").value = cadastro.confirmarsenha;
+
+    indexEdicao = index;
+    mostrarTelaCadastro();
+}
+
+
+///FUNÇÃO DELETAR CADASTRO
+function deleteRegister(index){
+    if(confirm("Tem certeza que excluir este cadastro ?")){
+        let cadastros = JSON.parse(localStorage.getItem("cadastros")) || [];
+
+        cadastros.splice(index, 1);
+        localStorage.setItem("cadastros", JSON.stringify(cadastros));
+
+        exibirCadastros();
+    }
+}
+///FUNÇÃO EXIBIR CADASTRO
+function exibirCadastros() {
+    const listaContainer = document.getElementById("lista-cadastros");
+    listaContainer.innerHTML = "";
+
+    const cadastros = JSON.parse(localStorage.getItem("cadastros")) || [];
+
+    if (cadastros.length === 0) {
+        listaContainer.innerHTML = "<p>Nenhum cadastro encontrado.</p>";
+        return;
+    }
+
+    cadastros.forEach((cadastro, index) => {
+        const item = document.createElement("div");
+        item.className = "cadastro-item";
+
+        item.innerHTML = `
+            <div class="info-cadastro">
+                <p><strong>Nome:</strong> ${cadastro.nomeCompleto}</p>
+                <p><strong>Email:</strong> ${cadastro.email}</p>
+                <p><strong>Data de Nascimento:</strong> ${cadastro.dataNascimento}</p>
+                <p><strong>Telefone:</strong> ${cadastro.telefone}</p>
+            </div>
+            <div class="acoes-cadastro">
+                <button onclick="editRegister(${index})">Editar</button>
+                <button onclick="deleteRegister(${index})">Deletar</button>
+            </div>
+        `;
+
+        listaContainer.appendChild(item);
+    });
+}
+
+
+///FUNÇÃO EXIBIR TELA DE CADASTRO
+function mostrarTelaCadastro() {
+    document.getElementById("telaCadastro").style.display = "block";
+    document.getElementById("telaLista").style.display = "none";
+}
+
+///FUNÇÃO MOSTRAR LISTA DE CADASTROS
+function mostrarTelaLista() {
+    document.getElementById("telaCadastro").style.display = "none";
+    document.getElementById("telaLista").style.display = "block";
+    exibirCadastros(); 
+}
 
 
     
