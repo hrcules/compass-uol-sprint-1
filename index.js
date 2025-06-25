@@ -1,12 +1,35 @@
-function register(){    
-    let login = {
-        nome: document.getElementById("nome").value,
-        email: document.getElementById("email").value,
-        dataNascimento: document.getElementById("dataNascimento").value,
-        telefone: document.getElementById("telefone").value,
-        senha: document.getElementById("senha").value,
-        confirmarsenha: document.getElementById("confirmarsenha").value
+function createRegister(nome, email, dataNascimento, telefone, senha, confirmarsenha){    
+    return {
+        nome: nome,
+        email: email,
+        dataNascimento: dataNascimento,
+        telefone: telefone,
+        senha: senha,
+        confirmarsenha: confirmarsenha,
+        createIn: new Date().toISOString()
     }
-    console.log(login)
+    }
     
-}
+    
+function register(){
+    const nome = document.getElementById("nome").value;
+    const email = document.getElementById("email").value;
+    const dataNascimento =  document.getElementById("dataNascimento").value;
+    const telefone = document.getElementById("telefone").value;
+    const senha = document.getElementById("senha").value;
+    const confirmarsenha = document.getElementById("confirmarsenha").value;
+
+    if(senha != confirmarsenha){
+        alert("Senhas não coincidem!");
+        return
+    }
+
+    const newRegister = createRegister(nome, email, dataNascimento, telefone, senha);
+    }
+
+
+function saveRegiter(){}
+
+
+
+    
