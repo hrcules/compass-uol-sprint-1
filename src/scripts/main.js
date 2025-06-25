@@ -1,5 +1,3 @@
-// src/js/main.js
-
 /**
  * @namespace App
  * @description Módulo principal da aplicação para gerenciamento de pessoas.
@@ -30,6 +28,41 @@ document.addEventListener('DOMContentLoaded', () => {
             formMessage.textContent = '';
             formMessage.className = '';
         }, 3000);
+    }
+
+    /**
+     * @function validateForm
+     * @description Valida os campos do formulário.
+     * @param {string} name - Nome da pessoa.
+     * @param {string} birthdate - Data de nascimento (formato YYYY-MM-DD).
+     * @param {string} phone - Telefone da pessoa.
+     * @param {string} email - Email da pessoa.
+     * @returns {Object} Objeto com status de validação e mensagem de erro, se houver.
+     */
+    function validateForm(name, birthdate, phone, email) {
+        // Validação de campos vazios
+        if (!name || !birthdate || !phone || !email) {
+            return { isValid: false, message: 'Por favor, preencha todos os campos.' };
+        }
+
+        // Validação de email
+        const emailRegex = /^[^@]+@[^@]+\.[^@]+$/;
+        if (!emailRegex.test(email)) {
+            return { isValid: false, message: 'Por favor, insira um email válido (ex.: usuario@dominio.com).' };
+        }
+
+        // Validação de data de nascimento
+        const birthDate = new Date(birthdate);
+        const today = new Date();
+        today.setHours(0, 0, 0, 0); // Zera a hora para comparar apenas a data
+        if (isNaN(birthDate.getTime())) {
+            return { isValid: false, message: 'Por favor, insira uma data de nascimento válida.' };
+        }
+        if (birthDate > today) {
+            return { isValid: false, message: 'A data de nascimento não pode ser futura.' };
+        }
+
+        return { isValid: true, message: '' };
     }
 
     /**
@@ -145,9 +178,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const phone = phoneInput.value.trim();
         const email = emailInput.value.trim();
 
-        if (!name || !birthdate || !phone || !email) {
-            displayMessage('Por favor, preencha todos os campos.', 'error');
-            console.warn("Debug: Campos do formulário vazios.");
+        // Valida os campos
+        const validation = validateForm(name, birthdate, phone, email);
+        if (!validation.isValid) {
+            displayMessage(validation.message, 'error');
+            console.warn(`Debug: Validação falhou: ${validation.message}`);
             return;
         }
 
