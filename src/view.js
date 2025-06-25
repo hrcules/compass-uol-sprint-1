@@ -27,10 +27,14 @@ function showRegisters() {
             <p><strong>Telefone:</strong> ${register.phone}</p>
             <p><strong>Email:</strong> ${register.email}</p>
             <button onclick="deleteRegister(${index})">Deletar</button>
-            <hr>
         `;
 
         listContainer.appendChild(div);
+
+        if (index < registers.length - 1) {
+            const hr = document.createElement("hr");
+            listContainer.appendChild(hr);
+        }
     });
 }
 

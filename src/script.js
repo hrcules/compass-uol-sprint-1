@@ -34,6 +34,12 @@ function register() {
     alert("Cadastro concluído")
 }
 
+const nameInput = document.getElementById("full-name");
+
+nameInput.addEventListener("input", (e) => {
+    e.target.value = e.target.value.replace(/\d/g, "");
+});
+
 const birthInput = document.getElementById("date-of-birth");
 
 birthInput.addEventListener("input", (e) => {
