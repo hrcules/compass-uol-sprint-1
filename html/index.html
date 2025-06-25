@@ -6,27 +6,32 @@
     <title>Document</title>
     <link href="https://fonts.googleapis.com/css2?family=Joan:wght@400&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css">
-
 </head>
 <body>
+    <header><h1 class="title">Registration system</h1></header>
     <main>
         <div class="Register-box">
-            <form class="form-box">
+            <form  id="formUser"class="form-box">
                 <h2 class="title">Register</h2>
-                <label class="labels">E-mail:</label>
+                <label for="email" class="labels">E-mail:</label>
                 <input type="E-mail" id="email" class="input-box" placeholder="youremail@gmail.com" required>
-                <label class="labels">Name:</label>
-                <input  type="text" id="name" class="input-box" placeholder="Your nome" required>
-                <label class="labels">Telefone:</label>
-                <input type="tel" id="telephone" class="input-box" placeholder="(xx) x xxxx-xxxx" required>
-                <label class="labels">Date of birth:</label>
+                <label for="nameUsuario" class="labels">Name:</label>
+                <input  type="text" id="nameUsuario" class="input-box" placeholder="Your nome" required>
+                <label for="phone"class="labels">Phone:</label>
+                <input type="tel" id="phone" class="input-box" placeholder="(xx) x xxxx-xxxx" required>
+                <label for="date" class="labels">Date of birth:</label>
                 <input type="date" id="date" class="input-box" required>
 
                 <div class="btn-container">
-                    <button class="btn-form" type="submit">To register</button>
+                    <button class="btn-form" type="button" id="btnSalvar">To register</button>
                 </div>
             </form>
         </div>
+        <div class="show-box">
+            <h2 class="title">Registered</h2>
+            <div class="user" id="exibirUsuario"></div>
+        </div>
     </main>   
 </body>
+<script src="..//Js/index.js"></script>
 </html>

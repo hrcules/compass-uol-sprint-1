@@ -15,10 +15,10 @@ Avaliação da primeira sprint do Scholarship Compass UOL para formação em Int
 
 ***
 🛠️ TECNOLOGIAS UTILIZADAS
-HTML5
-JavaScript
-localStorage (armazenamento no navegador)
+- HTML5
+- JavaScript
+- localStorage (armazenamento no navegador)
 
 ***
 ✅ Status do Projeto
-✔️ Em desenvolvimento.
+- Em desenvolvimento.
