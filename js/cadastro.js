@@ -9,7 +9,6 @@ const consultarBtn = document.querySelector('#consultar');
 const listarBtn = document.querySelector('#listar');
 const resultadoDiv = document.querySelector('#resultado');
 
-// Impede recarregamento automático da página, recarregamento esse que tava me impedindo de salvar dados no localStorage.
 form.addEventListener('submit', e => e.preventDefault());
 
 
@@ -21,7 +20,7 @@ cadastrarBtn.addEventListener('click', () => {
     email: emailInput.value.trim()
   };
 
-  if (!novoCadastro.nome) {
+  if (!novoCadastro.nome) { // também poderia deixar "nome" como .required para que fosse obrigatorio preenchimento
     console.log('Nome é obrigatório para cadastro.');
     return;
   }
@@ -33,14 +32,87 @@ cadastrarBtn.addEventListener('click', () => {
   console.log(`Cadastro de ${novoCadastro.nome} adicionado!`);
   verificarCadastros();
 
+  //resetando os valores que foram preenchidos antes pra q possam ser preenchidos novamente
   nomeInput.value = '';
   nascimentoInput.value = '';
   telefoneInput.value = '';
   emailInput.value = '';
 });
 
+esquecerBtn.addEventListener('click', () => {
+  const nomeRemover = prompt('Digite o nome do usuário que deseja esquecer:');
+  if (!nomeRemover) {
+    console.log('Operação cancelada ou nome inválido.');
+    return;
+  }
 
+  const nomeRemoverTrim = nomeRemover.trim().toLowerCase(); //trim para remover os espaços tanto no inciio quanto os espaços do final, ex: " Lucas     ".trim seria apenas "Lucas", sem espaços.
+  let cadastros = JSON.parse(localStorage.getItem('cadastros')) || [];
+  const novosCadastros = cadastros.filter(p => p.nome.toLowerCase() !== nomeRemoverTrim);
 
+  if (novosCadastros.length === cadastros.length) {
+    console.log(`Nenhum cadastro com o nome "${nomeRemoverTrim}" foi encontrado.`);
+  } else {
+    localStorage.setItem('cadastros', JSON.stringify(novosCadastros));
+    console.log(`Cadastro com o nome "${nomeRemoverTrim}" foi esquecdio`);
+  }
+
+  verificarCadastros();
+});
+
+consultarBtn.addEventListener('click', () => {
+  const nomeBuscar = prompt('Digite o nome do usuário que deseja consultar:');
+  if (!nomeBuscar) {
+    console.log('Operação cancelada ou nome inválido.');
+    return;
+  }
+
+  const nomeBuscarTrim = nomeBuscar.trim().toLowerCase();
+  const cadastros = JSON.parse(localStorage.getItem('cadastros')) || [];
+  const encontrados = cadastros.filter(p => p.nome.toLowerCase().includes(nomeBuscarTrim)); //Tentei usar .find aqui, mas por algum motivo não funcionou, filter caiu bem
+
+  resultadoDiv.innerHTML = '';
+
+  if (encontrados.length === 0) {
+    resultadoDiv.innerHTML = `<p>Nenhum cadastro encontrado para o nome "${nomeBuscarTrim}".</p>`;
+    return;
+  }
+
+  let html = `<p><strong>Encontrados ${encontrados.length} cadastro(s) para "${nomeBuscarTrim}":</strong></p><hr>`;
+  encontrados.forEach((p, i) => {
+    html += `
+      <p><strong>Cadastro #${i + 1}</strong><br>
+      Nome: ${p.nome}<br>
+      Nascimento: ${p.nascimento}<br>
+      Telefone: ${p.telefone}<br>
+      Email: ${p.email}</p><hr>
+    `;
+  });
+
+  resultadoDiv.innerHTML = html;
+});
+
+listarBtn.addEventListener('click', () => {
+  const cadastros = JSON.parse(localStorage.getItem('cadastros')) || [];
+
+  if (cadastros.length === 0) {
+    resultadoDiv.innerHTML = '<p>Nenhum cadastro encontrado.</p>';
+    return;
+  }
+
+  let html = `<p><strong>Total de cadastros:</strong> ${cadastros.length}</p><hr>`;
+  cadastros.forEach((p, i) => {
+    html += `
+      <p><strong>Cadastro #${i + 1}</strong><br>
+      Nome: ${p.nome}<br>
+      Nascimento: ${p.nascimento}<br>
+      Telefone: ${p.telefone}<br>
+      Email: ${p.email}</p><hr>
+    `;
+  });
+
+  resultadoDiv.innerHTML = html;
+});
 
 function verificarCadastros() {
   const cadastros = JSON.parse(localStorage.getItem('cadastros')) || [];
