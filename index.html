@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto - Sprint 1</title>
+    <link rel="stylesheet" href="styles/style.css">
+    
+</head>
+<body>
+    <header>
+    <h1>Armazenamento de Dados</h1>
+    </header>
+
+    <div class="form-container">
+    <form id="formulario">
+        <div class="form-group">
+        <label for="nome">Coloque seu nome:</label>
+        <input id="nome" type="text">
+        </div>
+        <div class="form-group">
+        <label for="email">Coloque seu email:</label>
+        <input id="email" type="email">
+        </div>
+        <div class="form-group">
+        <label for="telefone">Coloque seu telefone:</label>
+        <input id="telefone" type="tel">
+        </div>
+        <div class="form-group">
+        <label for="nasc">Coloque sua data de nascimento:</label>
+        <input id="nasc" type="date">
+        </div>
+        <input id="submit" type="submit" value="Enviar">
+    </form>
+    
+    </div>
+
+    
+    <h2>Dados Armazenados</h2>
+
+    <div class="actions">
+        <h3>Consultar/Excluir</h3>
+        <div class="form-group">
+            <label for="buscaNome">Buscar por nome</label>
+            <input type="text" name="buscaNome" id="buscaNome">
+            <button id="btBuscar">Buscar</button>
+            <button id="btExcluir">Excluir</button>
+        </div>
+    </div>
+
+
+    <div id="resultado">
+        <h4>Dados Cadastrados</h4>
+        <div id="exibirDados"></div>
+    </div>
+    <script src="scripts/script.js"></script>
+</body>
+</html>
