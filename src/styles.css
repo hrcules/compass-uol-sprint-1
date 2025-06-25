@@ -1,28 +1,29 @@
-body {
-    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-    background-color: #f6f8fa;
-    color: #24292e;
-    margin: 0;
-    padding: 20px;
+h2 {
+    margin-top: 0;
+    font-size: 18px;
 }
 
+body {
+    text-align: center;
+    background: linear-gradient(to right, slateblue, lightblue);
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    color: black;
+}
+
+p {
+    margin-bottom: 12px;
+}
+
+.home-page-container,
 .sign-up-container,
 .adm-container {
     max-width: 600px;
     width: 100%;
     margin: 0 auto;
-    background-color: #ffffff;
-    border: 1px solid #d0d7de;
+    background-color: white;
     border-radius: 6px;
     padding: 24px;
     box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-}
-
-h2 {
-    margin-top: 0;
-    font-size: 24px;
-    border-bottom: 1px solid #d0d7de;
-    padding-bottom: 8px;
 }
 
 input, select, button {
@@ -30,7 +31,8 @@ input, select, button {
     font-size: 14px;
     padding: 8px;
     margin-bottom: 12px;
-    border: 1px solid #d0d7de;
+    border: 1px solid #898d92;
+    background-color: #d0d7de;
     border-radius: 6px;
     box-sizing: border-box;
 }
@@ -42,7 +44,7 @@ input:focus, button:focus {
 }
 
 button {
-    background-color: #2da44e;
+    background-color: #6a5acd;
     color: white;
     border: none;
     font-weight: 500;
@@ -51,13 +53,5 @@ button {
 }
 
 button:hover {
-    background-color: #218739;
-}
-
-.register {
-    background-color: #f6f8fa;
-    padding: 16px;
-    margin-bottom: 12px;
-    border: 1px solid #d0d7de;
-    border-radius: 6px;
+    background-color: #4f439a;
 }
