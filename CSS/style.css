@@ -6,6 +6,19 @@ body {
     height: 100vh;
 }
 
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    background-color: #2b2b2b;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    position: relative;
+}
+
 .cabecalho {
     width: 92.5%;
     margin: 40px auto 10px;
@@ -53,27 +66,49 @@ body {
 }
 
 .coluna.esquerda {
-  flex: 1;
-  max-width: 35%;
+    flex: 1;
+    max-width: 35%;
 }
 
 .coluna.direita {
-  flex: 2;
-  max-width: 65%;
+    flex: 2;
+    max-width: 65%;
 }
 
 .formulario {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  width: 96%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
 }
 
 .formulario input,
 .formulario button {
-  width: 100%;
-  margin-bottom: 10px;
-  align-self: center;
+    width: 100%;
+    margin-bottom: 10px;
+    align-self: center;
+}
+
+.mensagem-sucesso {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background-color: #35fc1b;
+    color: #000;
+    padding: 12px 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #000;
+    font-weight: bold;
+    display: none;
+    z-index: 1000;
+    animation: fadeInOut 10s ease forwards;
+}
+
+@keyframes fadeInOut {
+    0% { opacity: 0; transform: translateY(10px); }
+    10% { opacity: 1; transform: translateY(0); }
+    90% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(10px); }
 }
 
 h2 {
@@ -105,7 +140,7 @@ form button {
     font-weight: bold;
     border: none;
     width: 100%;
-    border-radius: 5px;
+    border-radius: 50px;
     cursor: pointer;
     font-size: 16px;
 }
@@ -124,14 +159,41 @@ form button:hover {
     border: none;
 }
 
-ul {
-    list-style: none;
-    padding: 0;
+#listaCadastro li {
+    background-color: #2a2a2a;
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.6);
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    transition: transform 0.2s ease;
 }
 
-li {
-    background-color: #2b2b2b;
-    padding: 12px;
-    margin-bottom: 10px;
-    border-radius: 6px;
+#listaCadastro li:hover {
+    transform: scale(1.01);
+    background-color: #333;
+}
+
+#listaCadastro li strong {
+    display: inline-block;
+    width: 120px;
+    color: #35fc1b;
+}
+
+.btn-excluir {
+    background-color: #dc2525;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+  
+}
+
+.btn-excluir:hover {
+    background-color: #e60000;
 }
