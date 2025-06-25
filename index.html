@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>PetRegister - Controle de Donos e Pets</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    
+    <h1>🐾 PetRegister</h1>
+    <p class="subtitle">Cadastro de Donos e seus Pets</p>
+
+    <form id="form">
+      <h2> Dados do Dono</h2>
+      <input type="text" id="nomeDono" placeholder="Nome do dono" required>
+      <input type="date" id="dataDeNascimento" required>
+
+      <h2> Dados do Pet</h2>
+      <input type="text" id="nomePet" placeholder="Nome do pet" required>
+      <input type="number" id="idadePet" placeholder="Idade do pet" required>
+
+      <h2> Contato</h2>
+      <input type="email" id="emailDono" placeholder="E-mail do dono" required>
+      <input type="tel" id="telefone" placeholder="Telefone" required>
+
+      <div class="buttons">
+        <button type="submit">Cadastrar</button>
+        <button type="button" id="listarBtn">Listar</button>
+      </div>
+    </form>
+
+    <h2> Cadastros realizados</h2>
+    <div id="lista"></div>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>
