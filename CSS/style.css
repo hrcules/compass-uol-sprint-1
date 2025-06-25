@@ -1,0 +1,137 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #3B3C3C;
+    color: #35fc1b;
+    height: 100vh;
+}
+
+.cabecalho {
+    width: 92.5%;
+    margin: 40px auto 10px;
+    background: linear-gradient(90deg, #35fc1b, #2cd312);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px #000;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.cabecalho h1 {
+    margin: 0;
+    font-size: 2.5em;
+    color: #000;
+    font-weight: bold;
+}
+
+.cabecalho p {
+    margin: 2px 0;
+    font-size: 1em;
+    color: #000;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 60px;
+    gap: 30px;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.coluna {
+    background-color: #1e1e1e;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px #000;
+    flex: 1;
+    max-width: 48%;
+    box-sizing: border-box;
+}
+
+.coluna.esquerda {
+  flex: 1;
+  max-width: 35%;
+}
+
+.coluna.direita {
+  flex: 2;
+  max-width: 65%;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 96%;
+}
+
+.formulario input,
+.formulario button {
+  width: 100%;
+  margin-bottom: 10px;
+  align-self: center;
+}
+
+h2 {
+    text-align: center;
+    color: #35fc1b;
+}
+
+form label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+form input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+    margin-top: 5px;
+    background-color: #444;
+    color: white;
+}
+
+form button {
+    margin-top: 20px;
+    padding: 12px;
+    background-color: #35fc1b;
+    color: #000;
+    font-weight: bold;
+    border: none;
+    width: 100%;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+form button:hover {
+    background-color: #2cd312;
+}
+
+#pesquisa {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    background-color: #444;
+    color: white;
+    border: none;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    background-color: #2b2b2b;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+}
