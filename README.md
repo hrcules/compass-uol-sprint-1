@@ -1,31 +1,24 @@
-### Gerenciador Acadêmico de Alunos ###
-- Projeto da Sprint 1 - Compass UOL_
-- Aluna: Clara de Lima Adriano
 
-### Descrição ###
+**Gerenciador de Arquivos Acadêmicos**
+Projeto da Sprint 1 - CompassUOL
+Aluna: Clara de Lima Adriano
 
-O Gerenciador Acadêmico de Alunos é uma aplicação web 100% front-end desenvolvida para o gerenciamento de dados cadastrais de alunos. O sistema permite cadastrar, consultar, pesquisar e deletar alunos, com todos os dados salvos diretamente no navegador do usuário através do localStorage.
+O Gerenciador de Arquivos Acadêmicos é uma aplicação web 100% front-end desenvolvida para o gerenciamento dados cadastrais de alunos. O sistema permite cadastrar, consultar, pesquisar, editar e deletar registros, com todas as informações salvas diretamente no navegador do usuário através da localStorage.
 
-###  Funcionalidades Principais ###
+**Funcionalidades do Sistema**
+  **1. Cadastro e Edição de Alunos:** Formulário completo para a inserção de novos alunos ou para a atualização de dados de alunos já existentes.
+  **2. Preenchimento Automático de Endereço:** Integração com a API ViaCEP que preenche automaticamente os campos de rua, bairro, cidade e estado a partir da inserção de um CEP válido.
+  **3.Consulta e Listagem:** A página principal exibe todos os alunos de forma organizada, agrupando-os por semestre de entrada (do mais recente ao mais antigo) e ordenando-os alfabeticamente dentro de cada grupo.
+  **4. Pesquisa em Tempo Real:**  Filtra a lista de alunos por nome ou por número de matrícula.
+  **5.Perfil do Aluno:** Cada aluno na lista possui um link para uma página de perfil individual, que exibe todas as informações cadastradas.
+  **5.Exclusão de Registros:** Funcionalidade para remover permanentemente o cadastro de um aluno do sistema, com uma etapa de confirmação para evitar exclusões acidentais.
 
-* ✅ **Cadastro Completo:** Formulário para adicionar novos alunos com dados essenciais como: foto, nome, matrícula, curso, Data de entrada, e-mail, Data de Nascimento, Endereçot, telefone e status de matricula.
-* ✅ **Listagem Agrupada:** A lista de alunos é organizada automaticamente por semestre de entrada..
-* ✅ **Pesquisa Dinâmica:** Um campo de busca permite filtrar a lista de alunos, seja pelo **nome** ou pela **matrícula**.
-* ✅**Perfil Individual:** Cada aluno na lista é um link para uma página de perfil detalhada, que exibe todas as suas informações e foto.
-
-### Tecnologias e Conceitos Aplicados: ## HTML5, CSS3, JavaScript, LocalStorage e Padrão de projeto Factory.
-
-### 📂 Estrutura de Pastas ###
+**Tecnologias e Conceitos Aplicados**
+**1.**HTML.
+**2.**CSS3.
+**3.** JavaScript.
+**4.Padrão de projeto:** Factory.
+**5. APIs (Interfaces de Programação de Aplicações):** LocalStorage e ViaCEP.
 
 
-/gerenciador-cadastros/
-
-
-├── index.html      
-├── cadastro.html   
-├── perfil.html     
-├── style.css      
-├── script.js       
-├── cadastro.js    
-└── perfil.js       
 
