@@ -3,8 +3,6 @@ export function loadData(key){
 }
 
 export function saveData(key, value){
-
-
     
     try {
          localStorage.setItem(key, JSON.stringify(value)); 

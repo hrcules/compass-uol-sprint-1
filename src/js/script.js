@@ -1,9 +1,10 @@
-import { loadData, saveData, removeData } from "./dataManager.js"
+import { loadData, saveData } from "../js/dataManager.js"
 
 
 init()
 
 const submitBtn = document.getElementById('add')
+let IsInEditProcess = false
 
 class User{
    
@@ -21,21 +22,23 @@ class User{
         return Date.now().toString()
     }
 
-
-
 }
 
 
-addEventListener('click', e =>{
-  
-   if(e.target.id == 'deleteIcon'){
+addEventListener('click',  e =>{
     const tr = e.target.closest('tr.user')
+    if(e.target.id == 'deleteIcon'){ 
     deleteUser(tr.id)
-   }
+    }
 
-   if(e.target.id == 'editIcon'){
+    if(e.target.id == 'editIcon'){
+         editUser(tr)
+       
+    }
 
-   }
+    
+        
+    
 })
 
 
@@ -64,26 +67,33 @@ function createUserRow(user){
     const userRow = document.createElement('tr')
     userRow.classList = 'user'
 
-    
+     const confirmIcon = document.createElement('img')
+        confirmIcon.id = 'confirmIcon'
+        confirmIcon.src = '../../src/icons/confirm.png'
+        confirmIcon.style.display = 'none'
 
     const deleteIcon = document.createElement('img')
         deleteIcon.id = 'deleteIcon'
-        deleteIcon.src = '../icons/delete.png'
+        deleteIcon.src = '../../src/icons/delete.png'
+        
       
     const editIcon = document.createElement('img')
         editIcon.id = 'editIcon'
-        editIcon.src = '../icons/edit.png'
+        editIcon.src = '../../src/icons/edit.png' 
 
     
     fillUserRow(user, userRow)
     
     const td = document.createElement('td')
+    td.classList = 'iconsDiv'
 
 
     const iconsDiv = document.createElement('div')
 
     iconsDiv.appendChild(deleteIcon)
     iconsDiv.appendChild(editIcon)
+    iconsDiv.appendChild(confirmIcon)
+
     td.appendChild(iconsDiv)
     userRow.appendChild(td)
     
@@ -108,6 +118,70 @@ function fillUserRow(user, userDiv){
 
 
 }
+
+function editUser(UserTr){
+    
+   for(let info of UserTr.children){
+        if(info.classList == "iconsDiv"){
+            const iconsDiv = info.children[0]
+            for(let icon of iconsDiv.children){
+                if( window.getComputedStyle(icon).display == "none"){
+                    icon.style.display = "inline"
+                }else{
+                    (window.getComputedStyle(icon).display != "none") 
+                    icon.style.display = "none"
+                }
+            }
+            continue
+        }
+
+        const input = document.createElement('input')
+        input.type = 'text'
+        input.value = info.innerHTML
+        const temp = info.innerHTML
+        info.innerHTML = info.innerHTML.replace(temp, '')
+        info.appendChild(input)
+
+        
+   }
+
+
+   const confirmBtn = document.getElementById('confirmIcon')
+   confirmBtn.addEventListener('click', () =>{
+        updateUser(UserTr)
+        for(const td of UserTr.children){
+            const inp = td.querySelector('input')
+            if(inp) td.textContent = inp.value
+        }
+
+        const iconsDiv = document.querySelector(".iconsDiv > div")
+        for(let icon of iconsDiv.children){
+            if( window.getComputedStyle(icon).display == "none"){
+                icon.style.display = "inline"
+            }else{
+                icon.style.display = "none"
+            }
+        }
+
+        console.log('atravessie')
+   })  
+}
+
+
+function updateUser(userTr){
+    const updatedUser =  convertTrIntoUser(userTr)
+    const usersArray = loadUsers()
+    const newUsersArray = usersArray.map((user, index, array) =>{
+        if(user.id == updatedUser.id){
+            return updatedUser
+        }
+        return user
+    })
+   
+    saveData('users', newUsersArray)
+}
+
+
 
 
 function init(){
@@ -138,6 +212,23 @@ function deleteUser(id){
 
     
 }
+
+function convertTrIntoUser(userTr){
+   
+    const UserArray = []
+    for(let input of userTr.children){
+        let info =(input.firstChild.value)
+        console.log(info)
+        UserArray.push(info)
+    }
+
+    const user = new User(UserArray[0], UserArray[1], UserArray[2], UserArray[3], UserArray[4], UserArray[5])
+    user.id = userTr.id
+    console.log("novo usuario: ", user)
+    return user
+
+}
+
 
 
   

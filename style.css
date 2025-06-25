@@ -76,11 +76,17 @@ th, td {
     cursor: pointer;
 }
 
+.iconsDiv>div{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
 #deleteIcon{
     width: 23px;
     height: 23px;
-    margin-left: -10px;
-    margin-right: 15px;
+    display: inline;
     
 }
 
@@ -89,3 +95,9 @@ th, td {
     height: 20px;
     
 }
+
+
+ #confirmIcon{
+    width: 32px;
+    height: 32px;
+ }
