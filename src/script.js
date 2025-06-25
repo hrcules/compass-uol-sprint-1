@@ -15,6 +15,11 @@ formulario.addEventListener('submit', function (evento) {
 
     console.log('✅ dados digitados:', { nome, nascimento, telefone, email });
 
+    if (!nome || !nascimento || !telefone || !email) {
+        alert('Por favor, preencha todos os campos!');
+        return;
+    }
+
     // cria um novo objeto pessoa com a Factory
     const novaPessoa = criarPessoa(nome, nascimento, telefone, email);
     console.log('✅ nova pessoa criada:', novaPessoa);
@@ -28,4 +33,5 @@ formulario.addEventListener('submit', function (evento) {
 
     // limpa os campos do formulário
     formulario.reset();
+    alert('Seu cadastro foi realizado com sucesso!!')
 });
