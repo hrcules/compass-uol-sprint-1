@@ -10,7 +10,7 @@
 
     <div class="cabecalho">
         <h1>SISTEMA DE CADASTRO</h1>
-        <p>Primeiro Projeto - Sprint1</p>
+        <p>Primeiro Projeto - Sprint 1</p>
         <p>Scholarship Compass UOL - Inteligência Artificial para AWS</p>
     </div>
 
@@ -30,8 +30,8 @@
                     id="telefone"
                     required
                     placeholder="(00) 00000-0000"
-                    pattern="[0-9]{10,11}"
-                    title="Digite apenas números (com DDD), ex: 11999999999"
+                    pattern="\(\d{2}\) \d{5}-\d{4}"
+                    title="Digite corretamente, ex: (00) 00000-0000"
                 />
 
                 <label for="email">E-mail</label>
@@ -39,6 +39,8 @@
 
                 <button type="submit">Cadastrar</button>
             </form>
+
+            <p id="mensagemSucesso" class="mensagem-sucesso">Pessoa cadastrada com sucesso!</p>
         </div>
 
         <div class="coluna direita">
@@ -48,7 +50,8 @@
         </div>
     </div>
 
-    <script src="js/factory.js"></script>
-    <script src="js/script.js"></script>
+    <script src="JavaScript/factory.js"></script>
+    <script src="JavaScript/script.js"></script>
+
 </body>
 </html>
