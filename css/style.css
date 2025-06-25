@@ -26,13 +26,14 @@ h2 {
 
 .main-container {
   display: flex;
+  width: 50vw;
+  flex-direction: column;
   gap: 2rem;
-  margin: 0 auto;
+  margin: 2rem auto;
   padding: 0 1rem;
 }
 
 .form-section {
-  flex: 1;
   background-color: #fff;
   padding: 2rem;
   border-radius: 8px;
@@ -45,16 +46,16 @@ h2 {
   margin: 1rem 0;
 }
 
-.inputContent input {
+.inputElement {
   width: 100%;
   height: 2.25rem;
   border-radius: 4px;
   border: 1px solid #ccc;
   padding: 0.5rem;
-  font-size: 1rem;
+  font-size: 0.825rem;
 }
 
-.inputContent input:focus {
+.inputElement:focus {
   outline: none;
   border-color: #007bff;
   box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
@@ -85,7 +86,6 @@ h2 {
 }
 
 .user-list-section {
-  flex: 2;
   background-color: #fff;
   padding: 2rem;
   border-radius: 8px;
@@ -118,4 +118,30 @@ h2 {
 
 #userList .user-card button:hover {
   background-color: #c82333;
+}
+
+.search-container {
+  display: flex;
+  gap: 0.5rem; /* Espaço entre a barra e o botão */
+  margin: 0.5rem auto 1.5rem;
+}
+
+.search-container input {
+  flex-grow: 1; /* Faz a barra de busca ocupar o espaço disponível */
+}
+
+#searchButton {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  background-color: #007bff; /* Cor verde para diferenciar */
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+#searchButton:hover {
+  background-color: #0056b3;
 }

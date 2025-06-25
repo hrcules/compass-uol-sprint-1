@@ -10,6 +10,7 @@ const createUser = (fullName, birthDate, phone, email) => {
 
 const saveUser = (user) => {
   const users = getUsers();
+
   users.push(user);
   localStorage.setItem("registeredUsers", JSON.stringify(users));
 };
@@ -22,17 +23,17 @@ const getUsers = () => {
 const deleteUser = (id) => {
   let users = getUsers();
   users = users.filter((user) => user.id !== id);
+
   localStorage.setItem("registeredUsers", JSON.stringify(users));
-  displayUsers();
+  displayUsers(getUsers());
 };
 
-const displayUsers = () => {
+const displayUsers = (users) => {
   const userListDiv = document.getElementById("userList");
   userListDiv.innerHTML = "";
-  const users = getUsers();
 
   if (users.length === 0) {
-    userListDiv.innerHTML = "<p>Nenhum usuário registrado até o momento.</p>";
+    userListDiv.innerHTML = "<p>Nenhum usuário encontrado.</p>"; // Mensagem genérica
     return;
   }
 
@@ -77,9 +78,30 @@ document
     const newUser = createUser(fullName, birthDate, phone, email);
     saveUser(newUser);
 
-    displayUsers();
+    displayUsers(getUsers());
 
     document.getElementById("registrationForm").reset();
   });
 
-document.addEventListener("DOMContentLoaded", displayUsers);
+const searchPerName = () => {
+  const searchTerm = document.getElementById("searchBar").value.toLowerCase();
+  const allUsers = getUsers();
+  const filteredUsers = allUsers.filter((user) =>
+    user.fullName.toLowerCase().includes(searchTerm)
+  );
+  displayUsers(filteredUsers);
+};
+
+document
+  .getElementById("searchButton")
+  .addEventListener("click", searchPerName);
+
+document.getElementById("searchBar").addEventListener("input", (event) => {
+  if (event.target.value === "") {
+    displayUsers(getUsers());
+  }
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  displayUsers(getUsers());
+});
