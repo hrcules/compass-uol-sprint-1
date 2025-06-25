@@ -8,6 +8,15 @@ function showRegisters() {
 
     const registers = getRegisters();
 
+    if (registers.length === 0) {
+        const msg = document.createElement("p");
+        msg.textContent = "Nenhum cadastro encontrado.";
+        msg.style.fontStyle = "italic";
+        msg.style.color = "#555";
+        listContainer.appendChild(msg);
+        return;
+    }
+
     registers.forEach((register, index) => {
         const div = document.createElement("div");
         div.classList.add("register");
