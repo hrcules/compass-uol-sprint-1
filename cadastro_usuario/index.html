@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro De Usuário</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main id="form_container">
+        <header id ="form_header">
+            <h1 id = "form_title">Formulário de Cadastro</h1>
+            
+        </header>
+        
+        <form action="" id="form">
+            
+            <div id="input-container">
+                <div class="input_box">
+                    <label for="name" class="form-label">Primeiro nome</label>
+                    <div class = "input_field">
+                        <input type = "text" name = "name" id = "name" class = "from_control" placeholder="Nome">
+                        <i class="fa-regular fa-user"></i>
+                    </div>
+                </div>
+               
+                <div class="input_box">
+                    <label for="name" class="form-label">Segundo nome</label>
+                    <div class = "input_field">
+                        <input type = "text" name = "name" id = "name" class = "from_control" placeholder="Sobrenome">
+                        <i class="fa-regular fa-user"></i>
+                    </div>
+                </div>
+
+                <div class="input_box">
+                    <label for="birthdate" class="form-label">Data de Nascimento</label>
+                    <div class = "input_field">
+                        <input type = "date" name = "birthdate" id = "birthdate" class = "from_control">
+                    </div>
+                </div>
+
+                <div class="input_box">
+                    <label for="email" class="form-label">E-mail</label>
+                    <div class = "input_field">
+                        <input type = "email" name = "email" id = "email" class = "from_control" placeholder="nome@gmail.com">
+                        <i class="fa-regular fa-envelope"></i>
+                    </div>
+                </div>
+
+                <div class="input_box">
+                    <label for="telephone" class="form-label">Telefone</label>
+                    <div class = "input_field">
+                        <input type = "tel" name = "telephone" id = "telephone" class = "from_control" placeholder="+55 (DD) 4002-8922">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                </div>
+                
+                <div class="radio-container">
+                    <label class="form-label">Gênero</label>
+                    <div id="gender_inputs">
+                        <input type="radio" name="gener" id="female" class = "from_control" value="female">
+                        <label for="female" class="form-label">Feminino</label>
+                    </div>
+                    <div id="gender_inputs">
+                        <input type="radio" name="gener" id="male" class = "from_control" value="male">
+                        <label for="male" class="form-label">Masculino</label>
+                    </div>
+
+                    <div id="gender_inputs">
+                        <input type="radio" name="gener" id="other" class = "from_control" value="other">
+                        <label for="other" class="from_label">Outro</label>
+                    </div>
+            
+                </div>
+            </div>
+            <button type="submit" class="btn-default">
+                <i class="fa-solid fa-check"></i>
+                Adicionar Usuario
+            </button>
+        </form>
+
+        
+    </main>
+</body>
+</html>
