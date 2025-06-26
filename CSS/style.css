@@ -276,11 +276,6 @@ form button:hover {
     transition: transform 0.2s ease;
 }
 
-#listaCadastro li:hover {
-    transform: scale(1.01);
-    background-color: #333;
-}
-
 #listaCadastro li strong {
     display: inline-block;
     width: 120px;
@@ -288,19 +283,26 @@ form button:hover {
 }
 
 .btn-excluir {
+    display: flex;
+    align-items: center;
     background-color: #dc2525;
     color: white;
-    padding: 8px 16px;
+    padding: 2px 10px;
     border: none;
-    border-radius: 8px;
+    border-radius: 5px;
     cursor: pointer;
     font-weight: bold;
-    font-size: 14px;
-  
+    font-size: 15px;
 }
 
 .btn-excluir:hover {
     background-color: #e60000;
+}
+
+.icone-excluir {
+    width: 30px; 
+    height: 30px;
+    object-fit: contain;
 }
 
 #confirmarExclusao {

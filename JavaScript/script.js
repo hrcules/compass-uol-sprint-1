@@ -28,6 +28,19 @@ function lerLocalStorage() {
     return dados ? JSON.parse(dados) : [];
 }
 
+function formatarData(dataISO) {
+    const partes = dataISO.split("-");
+    return `${partes[2]}/${partes[1]}/${partes[0]}`;
+}
+
+function exibirMensagem(texto = 'Operação realizada com sucesso!') {
+    mensagemSucesso.textContent = texto;
+    mensagemSucesso.style.display = 'block';
+    setTimeout(() => {
+        mensagemSucesso.style.display = 'none';
+    }, 3000);
+}
+
 function atualizarLista(filtro = '') {
     const pessoas = lerLocalStorage();
     listaCadastro.innerHTML = '';
@@ -41,7 +54,10 @@ function atualizarLista(filtro = '') {
                 <strong>Nascimento:</strong> ${p.dataNascimento}<br>
                 <strong>Telefone:</strong> ${p.telefone}<br>
                 <strong>E-mail:</strong> ${p.email}<br>
-                <button class="btn-excluir" data-id="${p.id}">Excluir</button>
+                <button class="btn-excluir" data-id="${p.id}">
+                <span>Excluir</span>
+                <img src="Images/lixeira.png" alt="Ícone excluir" class="icone-excluir">
+                </button>
             `;
             listaCadastro.appendChild(li);
         });
@@ -49,11 +65,22 @@ function atualizarLista(filtro = '') {
     adicionarEventosDeExclusao();
 }
 
-function exibirMensagem() {
-    mensagemSucesso.style.display = 'block';
-    setTimeout(() => {
-        mensagemSucesso.style.display = 'none';
-    }, 3000);
+function cadastrarPessoa(nome, dataNascimento, telefone, email) {
+    const novaPessoa = criarPessoa(nome, dataNascimento, telefone, email);
+    const pessoas = lerLocalStorage();
+    pessoas.push(novaPessoa);
+    salvarLocalStorage(pessoas);
+    
+    formCadastro.reset();
+    atualizarLista();
+    exibirMensagem("Pessoa cadastrada com sucesso!");
+}
+
+function excluirPessoa(id) {
+    const pessoas = lerLocalStorage();
+    const novasPessoas = pessoas.filter(p => p.id !== id);
+    salvarLocalStorage(novasPessoas);
+    atualizarLista(inputPesquisa.value);
 }
 
 function adicionarEventosDeExclusao() {
@@ -74,7 +101,7 @@ confirmarExclusao.addEventListener('click', () => {
         atualizarLista(inputPesquisa.value);
         modalExcluir.style.display = 'none';
         idParaExcluir = null;
-        exibirMensagem("Pessoa excluída com sucesso!");
+        exibirMensagem("Cadastro excluído com sucesso!");
     }
 });
 
@@ -82,13 +109,6 @@ cancelarExclusao.addEventListener('click', () => {
     modalExcluir.style.display = 'none';
     idParaExcluir = null;
 });
-
-function excluirPessoa(id) {
-    const pessoas = lerLocalStorage();
-    const novasPessoas = pessoas.filter(p => p.id !== id);
-    salvarLocalStorage(novasPessoas);
-    atualizarLista(inputPesquisa.value);
-}
 
 formCadastro.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -120,22 +140,6 @@ formCadastro.addEventListener('submit', function (e) {
     };
 });
 
-function formatarData(dataISO) {
-    const partes = dataISO.split("-");
-    return `${partes[2]}/${partes[1]}/${partes[0]}`;
-}
-
-function cadastrarPessoa(nome, dataNascimento, telefone, email) {
-    const novaPessoa = criarPessoa(nome, dataNascimento, telefone, email);
-    const pessoas = lerLocalStorage();
-    pessoas.push(novaPessoa);
-    salvarLocalStorage(pessoas);
-
-    formCadastro.reset();
-    atualizarLista();
-    exibirMensagem();
-}
-
 inputPesquisa.addEventListener('input', () => {
     atualizarLista(inputPesquisa.value);
 });
@@ -143,6 +147,6 @@ inputPesquisa.addEventListener('input', () => {
 document.addEventListener('DOMContentLoaded', () => {
     atualizarLista();
 
-const pessoas = lerLocalStorage();
+    const pessoas = lerLocalStorage();
     console.log("Dados carregados:", pessoas);
 });
