@@ -194,6 +194,41 @@ tbody tr:nth-child(even) {
   background-color: var(--danger-dark);
 }
 
+/* Toasts */
+#toast-container {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.toast {
+  min-width: 220px;
+  max-width: 320px;
+  background: var(--primary);
+  color: #fff;
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  opacity: 0.95;
+  font-size: 1rem;
+  animation: toast-in 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.toast.success { background: var(--primary); }
+.toast.error { background: var(--danger); }
+.toast.info { background: var(--accent); }
+
+@keyframes toast-in {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 0.95; }
+}
+
 /* Responsividade */
 @media (max-width: 768px) {
   .page-container {

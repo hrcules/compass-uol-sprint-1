@@ -22,12 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
      * @param {string} type - O tipo da mensagem (e.g., 'success', 'error').
      */
     function displayMessage(message, type) {
-        formMessage.textContent = message;
-        formMessage.className = `message ${type}`;
-        setTimeout(() => {
-            formMessage.textContent = '';
-            formMessage.className = '';
-        }, 3000);
+        showToast(message, type);
     }
 
     /**
@@ -158,14 +153,19 @@ document.addEventListener('DOMContentLoaded', () => {
      */
     function deletePerson(id) {
         console.log(`Debug: Solicitando deleção para pessoa com ID: ${id}.`);
-        if (confirm('Tem certeza que deseja excluir esta pessoa?')) {
-            if (StorageService.deletePerson(id)) {
-                displayMessage('Pessoa excluída com sucesso!', 'success');
-                renderPeople();
-            } else {
-                displayMessage('Erro ao excluir pessoa.', 'error');
+
+        // Toast de confirmação customizado
+        showConfirmToast(
+            'Tem certeza que deseja excluir esta pessoa?',
+            () => {
+                if (StorageService.deletePerson(id)) {
+                    displayMessage('Pessoa excluída com sucesso!', 'success');
+                    renderPeople();
+                } else {
+                    displayMessage('Erro ao excluir pessoa.', 'error');
+                }
             }
-        }
+        );
     }
 
     // Event Listener para o formulário de cadastro/edição
@@ -244,3 +244,57 @@ document.addEventListener('DOMContentLoaded', () => {
     // Renderiza a lista de pessoas ao carregar a página
     renderPeople();
 });
+
+// Toast utilitário global
+function showToast(message, type = 'success') {
+    const container = document.getElementById('toast-container');
+    if (!container) return;
+
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    toast.textContent = message;
+
+    container.appendChild(toast);
+
+    setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => container.removeChild(toast), 400);
+    }, 3000);
+}
+
+// Toast de confirmação
+function showConfirmToast(message, onConfirm) {
+    const container = document.getElementById('toast-container');
+    if (!container) return;
+
+    const toast = document.createElement('div');
+    toast.className = 'toast info';
+    toast.innerHTML = `
+        <span>${message}</span>
+        <button class="toast-btn-confirm">Sim</button>
+        <button class="toast-btn-cancel">Não</button>
+    `;
+
+    // Estilo básico para botões
+    toast.querySelectorAll('button').forEach(btn => {
+        btn.style.marginLeft = '8px';
+        btn.style.background = 'rgba(255,255,255,0.2)';
+        btn.style.border = 'none';
+        btn.style.color = '#fff';
+        btn.style.padding = '4px 12px';
+        btn.style.borderRadius = '4px';
+        btn.style.cursor = 'pointer';
+    });
+
+    // Ações dos botões
+    toast.querySelector('.toast-btn-confirm').onclick = () => {
+        container.removeChild(toast);
+        onConfirm();
+    };
+    toast.querySelector('.toast-btn-cancel').onclick = () => {
+        container.removeChild(toast);
+        displayMessage('Ação de exclusão cancelada.', 'info');
+    };
+
+    container.appendChild(toast);
+}
