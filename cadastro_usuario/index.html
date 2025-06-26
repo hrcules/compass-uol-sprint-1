@@ -16,68 +16,80 @@
         
         <form action="" id="form">
             
-            <div id="input-container">
-                <div class="input_box">
+            <div id="input_container">
+                <div class="input-box">
                     <label for="name" class="form-label">Primeiro nome</label>
-                    <div class = "input_field">
-                        <input type = "text" name = "name" id = "name" class = "from_control" placeholder="Nome">
+                    <div class = "input-field">
+                        <input type = "text" name = "name" id = "name" class = "form-control" placeholder="Nome">
                         <i class="fa-regular fa-user"></i>
                     </div>
                 </div>
                
-                <div class="input_box">
+                <div class="input-box">
                     <label for="name" class="form-label">Segundo nome</label>
-                    <div class = "input_field">
-                        <input type = "text" name = "name" id = "name" class = "from_control" placeholder="Sobrenome">
+                    <div class = "input-field">
+                        <input type = "text" name = "name" id = "name" class = "form-control" placeholder="Sobrenome">
                         <i class="fa-regular fa-user"></i>
                     </div>
                 </div>
 
-                <div class="input_box">
+                <div class="input-box">
                     <label for="birthdate" class="form-label">Data de Nascimento</label>
-                    <div class = "input_field">
-                        <input type = "date" name = "birthdate" id = "birthdate" class = "from_control">
+                    <div class = "input-field">
+                        <input type = "date" name = "birthdate" id = "birthdate" class = "form-control">
                     </div>
                 </div>
 
-                <div class="input_box">
+                <div class="input-box">
                     <label for="email" class="form-label">E-mail</label>
-                    <div class = "input_field">
-                        <input type = "email" name = "email" id = "email" class = "from_control" placeholder="nome@gmail.com">
+                    <div class = "input-field">
+                        <input type = "email" name = "email" id = "email" class = "form-control" placeholder="nome@gmail.com">
                         <i class="fa-regular fa-envelope"></i>
                     </div>
                 </div>
 
-                <div class="input_box">
+                <div class="input-box">
                     <label for="telephone" class="form-label">Telefone</label>
-                    <div class = "input_field">
-                        <input type = "tel" name = "telephone" id = "telephone" class = "from_control" placeholder="+55 (DD) 4002-8922">
+                    <div class = "input-field">
+                        <input type = "tel" name = "telephone" id = "telephone" class = "form-control" placeholder="+55 (DD) 4002-8922">
                         <i class="fa-solid fa-phone"></i>
+                    </div>
+                </div>
+                <div class="input-box">
+                    <label for="address" class="form-label">Telefone</label>
+                    <div class = "input-field">
+                        <input type = "tel" name = "address" id = "address" class = "form-control" placeholder="Rua dos Alfinetes 500">
+                        <i class="fa-solid fa-house"></i>
                     </div>
                 </div>
                 
                 <div class="radio-container">
                     <label class="form-label">Gênero</label>
-                    <div id="gender_inputs">
-                        <input type="radio" name="gener" id="female" class = "from_control" value="female">
-                        <label for="female" class="form-label">Feminino</label>
-                    </div>
-                    <div id="gender_inputs">
-                        <input type="radio" name="gener" id="male" class = "from_control" value="male">
-                        <label for="male" class="form-label">Masculino</label>
-                    </div>
+                    <div class="gender_inputs">
+                        <div class="radio-box">
+                            <input type="radio" name="gener" id="female" class = "form-control" value="female">
+                            <label for="female" class="form-label">Feminino</label>
+                        </div>
+                         <div class="radio-box">
+                            <input type="radio" name="gener" id="male" class = "form-control" value="male">
+                            <label for="male" class="form-label">Masculino</label>
+                        </div>
+                        
+                    
 
-                    <div id="gender_inputs">
-                        <input type="radio" name="gener" id="other" class = "from_control" value="other">
-                        <label for="other" class="from_label">Outro</label>
+                        <div class="radio-box">
+                            <input type="radio" name="gener" id="other" class = "form-control" value="other">
+                            <label for="other" class="form-label">Outro</label>
+                        </div>    
                     </div>
-            
                 </div>
             </div>
             <button type="submit" class="btn-default">
                 <i class="fa-solid fa-check"></i>
                 Adicionar Usuario
             </button>
+
+            <button type = "submit" class="btn-default">Visualizar Usuario Cadastrados</button>
         </form>
 
         
