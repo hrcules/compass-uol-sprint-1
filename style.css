@@ -1,1 +1,91 @@
+/* fonte */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f2f2f2; /* cinza-claro suave */
+}
 
+/* container principal */
+main {
+    border-radius: 20px;
+    background-color: #ffffff;
+    max-width: 600px;
+    margin: 100px auto;
+    padding: 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* títulos */
+h1, h2 {
+    margin-bottom: 16px;
+    text-align: center;
+    color: #2e2e2e; /* cinza bem escuro para melhor contraste */
+}
+
+/* formulário */
+form {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-direction: column;
+}
+
+/* labels e inputs */
+label {
+    font-weight: 500;
+    color: #2e2e2e;
+}
+
+input { 
+    font-size: 1rem;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #cccccc; /* tom mais suave */
+    background-color: #ffffff;
+    color: #333333;
+}
+
+input:focus {
+    outline: none;
+    border-color: #ff9800; /* realce laranja */
+}
+
+/* botões */
+button {
+    font-size: 1rem;
+    padding: 10px;
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 6px;
+    background-color: #ff9800; /* laranja principal */
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #fb8c00; /* laranja escuro no hover */
+}
+
+/* resultado da busca */
+#resultado {
+    margin-top: 20px;
+    background-color: #fff8ec; /* tom suave com base no laranja */
+    border: 1px solid #ffcc80;
+    border-radius: 6px;
+    padding: 16px;
+    color: #4e4e4e;
+}
+
+#resultado div {
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+}
+
+/* responsividade */
+@media (max-width: 600px) {
+    main {
+        padding: 16px;
+        margin: 20px;
+    }
+}
