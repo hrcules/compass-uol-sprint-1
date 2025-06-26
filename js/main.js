@@ -9,7 +9,7 @@ function buscarUsuario(termo) {
   );
 }
 
-function criarParagrafoRotulado(rotulo, valor) {
+function formatarExibicaoDados(rotulo, valor) {
   const p = document.createElement("p");
   p.innerHTML = `<strong>${rotulo}:</strong> ${valor}`;
   return p;
@@ -31,12 +31,12 @@ const resultadoDelecao = document.querySelector("#resultado-delecao");
 form.addEventListener('submit', e => {
   e.preventDefault();
 
-  const novoUsuario = CadastroFactory("usuario", {
-    nome: nomeInput.value,
-    dataNascimento: dataInput.value,
-    telefone: telefoneInput.value,
-    email: emailInput.value
-  });
+  const novoUsuario = new CadastroFactory(
+    nomeInput.value,
+    dataInput.value,
+    telefoneInput.value,
+    emailInput.value
+  );
 
   const usuariosExistentes = JSON.parse(localStorage.getItem("usuarios")) || [];
   usuariosExistentes.push(novoUsuario);
@@ -44,33 +44,33 @@ form.addEventListener('submit', e => {
   localStorage.setItem("usuarios", JSON.stringify(usuariosExistentes));
   form.reset();
 });
-
+ 
 // Consultar dados
 botaoConsultar.addEventListener("click", () => {
   resultadoConsulta.innerHTML = "";
-  const termo = inputConsulta.value;
-  const usuarioEncontrado = buscarUsuario(termo);
+  const emailBuscado = inputConsulta.value;
+  const usuarioEncontrado = buscarUsuario(emailBuscado);
 
   if (usuarioEncontrado) {
     const titulo = document.createElement("h3");
     titulo.textContent = "Usuário Encontrado:";
     resultadoConsulta.appendChild(titulo);
 
-    resultadoConsulta.appendChild(criarParagrafoRotulado("Nome", usuarioEncontrado.nome));
-    resultadoConsulta.appendChild(criarParagrafoRotulado("Data de Nascimento", usuarioEncontrado.dataNascimento));
-    resultadoConsulta.appendChild(criarParagrafoRotulado("Telefone", usuarioEncontrado.telefone));
-    resultadoConsulta.appendChild(criarParagrafoRotulado("Email", usuarioEncontrado.email));
+    resultadoConsulta.appendChild(formatarExibicaoDados("Nome", usuarioEncontrado.nome));
+    resultadoConsulta.appendChild(formatarExibicaoDados("Data de Nascimento", usuarioEncontrado.dataNascimento));
+    resultadoConsulta.appendChild(formatarExibicaoDados("Telefone", usuarioEncontrado.telefone));
+    resultadoConsulta.appendChild(formatarExibicaoDados("Email", usuarioEncontrado.email));
   } else {
-    resultadoConsulta.textContent = "Nenhum usuário encontrado com esse nome ou email.";
+    resultadoConsulta.textContent = "Nenhum usuário encontrado com esse email.";
   }
 });
 
 // Deletar usuário
 botaoDeletar.addEventListener("click", () => {
   resultadoDelecao.innerHTML = "";
-  const termo = inputDeletar.value;
+  const registroParaDeletar = inputDeletar.value;
   const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
-  const usuario = buscarUsuario(termo);
+  const usuario = buscarUsuario(registroParaDeletar);
 
   if (usuario === null || usuario === undefined) {
     resultadoDelecao.textContent = "Nenhum usuário encontrado com esse email.";
