@@ -2,10 +2,10 @@
 
 # Projeto 1 - Gerenciamento de Usuários (Sprint 1)
 
-Projeto que simula o gerenciamento de dados cadastrais de usuários com armazenamento local, desenvolvido como parte da avaliação da primeira sprint do **Scholarship Compass UOL**.
+Este projeto simula a gestão de dados cadastrais de usuários, utilizando armazenamento local para persistência e implementando o padrão Factory. Foi desenvolvido como parte da avaliação da primeira sprint do **Scholarship Compass UOL**.
 </div>
 
-***
+---
 
 >## ⚙️ Funcionalidades
 
@@ -14,7 +14,6 @@ Projeto que simula o gerenciamento de dados cadastrais de usuários com armazena
 - Edição de dados já cadastrados **(Admin)**
 - Deleção de usuários **(Admin)**
 
-<br>
 
 >## 🌐 Tecnologias Utilizadas
 
@@ -22,7 +21,6 @@ Projeto que simula o gerenciamento de dados cadastrais de usuários com armazena
 - localStorage para armazenar dados de forma local e persistente
 - HTML
 - CSS
-<br>
 
 >## 🚀 Como usar
 
@@ -30,6 +28,6 @@ Projeto que simula o gerenciamento de dados cadastrais de usuários com armazena
 2. Instale a extensão [Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer) no vscode
 3. Clique em **"Go Live"** enquanto está dentro do arquivo `index.html`
 
-***
+---
 
 ### 🛠️ Autor: Cleberson de Medeiros França
