@@ -29,16 +29,9 @@ function register(){
         return
     }
 
-    const cadastro = {
-        nomeCompleto: nome,
-        email,
-        dataNascimento,
-        telefone,
-        senha,
-        createIn: new Date().toISOString()
-    };
-
+    let cadastro = createRegister(nome, email, dataNascimento, telefone, senha, confirmarsenha);
     let cadastros = JSON.parse(localStorage.getItem("cadastros")) || [];
+
     if(indexEdicao !== null){
         cadastro.createIn = cadastros[indexEdicao].createIn;
         cadastros[indexEdicao] = cadastro;
