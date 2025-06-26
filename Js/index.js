@@ -1,10 +1,10 @@
 function criarUsuario(nome, email, telefone, dataNasc){
      return {
         id: Date.now(),
-        nome,
-        email,
-        telefone,
-        dataNasc,
+        nome: nome,
+        email: email,
+        telefone: telefone,
+        dataNasc: dataNasc
     };
 }
 
@@ -21,7 +21,7 @@ function dadosUsuario(){
     exibirUsuarios();  
 
     document.getElementById("formUser").reset();
-    console.log("User:" + nomeUsuario + ", " + emailUsuario +", "+telefoneUsuario +", ("+ dataNasc +")")
+   console.log(`User: ${nomeUsuario}, ${emailUsuario}, ${telefoneUsuario}, ${dataNasc}`);
     
 }
 document.getElementById("btnSalvar").addEventListener("click", dadosUsuario);
@@ -71,5 +71,42 @@ function deletarUsuario(id){
     localStorage.setItem("usuarios", JSON.stringify(usuarios));
 
     exibirUsuarios();
+}
+
+function pesquisarUsuarios(){
+    const termo = document.getElementById("searchInput").value.toLowerCase();
+    const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+    const container = document.getElementById("exibirUsuario");
+
+    container.innerHTML = "";
+
+    const usuariosFiltrados = usuarios.filter(usuarios => {
+        return(
+            usuarios.nome.toLowerCase().includes(termo) ||
+            usuarios.email.toLowerCase().includes(termo) ||
+            usuarios.telefone.toLowerCase().includes(termo) ||
+            usuarios.dataNasc.includes(termo)
+        );
+    });
+
+    if(usuariosFiltrados.length ===0){
+        container.innerHTML = "<p>Nenhum usuário encontrado.</p>";
+        return;
+    }
+
+     usuariosFiltrados.forEach((usuario) => {
+        container.innerHTML += `
+            <div class="userInline">
+                <strong>Nome:</strong> ${usuario.nome}
+                <span class="separator">|</span>
+                <strong>Email:</strong> ${usuario.email}
+                <span class="separator">|</span>
+                <strong>Telefone:</strong> ${usuario.telefone}
+                <span class="separator">|</span>
+                <strong>Nascimento:</strong> ${usuario.dataNasc}
+                <button onclick="deletarUsuario(${usuario.id})" class="btn-config">🗑️</button>
+            </div>
+        `;
+    });
 }
 
