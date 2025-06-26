@@ -20,7 +20,7 @@ cadastrarBtn.addEventListener('click', () => {
     email: emailInput.value.trim()
   };
 
-  if (!novoCadastro.nome) { // também poderia deixar "nome" como .required para que fosse obrigatorio preenchimento
+  if (!novoCadastro.nome) {
     console.log('Nome é obrigatório para cadastro.');
     return;
   }
@@ -32,7 +32,7 @@ cadastrarBtn.addEventListener('click', () => {
   console.log(`Cadastro de ${novoCadastro.nome} adicionado!`);
   verificarCadastros();
 
-  //resetando os valores que foram preenchidos antes pra q possam ser preenchidos novamente
+
   nomeInput.value = '';
   nascimentoInput.value = '';
   telefoneInput.value = '';
@@ -46,7 +46,7 @@ esquecerBtn.addEventListener('click', () => {
     return;
   }
 
-  const nomeRemoverTrim = nomeRemover.trim().toLowerCase(); //trim para remover os espaços tanto no inciio quanto os espaços do final, ex: " Lucas     ".trim seria apenas "Lucas", sem espaços.
+  const nomeRemoverTrim = nomeRemover.trim().toLowerCase(); 
   let cadastros = JSON.parse(localStorage.getItem('cadastros')) || [];
   const novosCadastros = cadastros.filter(p => p.nome.toLowerCase() !== nomeRemoverTrim);
 
@@ -69,7 +69,7 @@ consultarBtn.addEventListener('click', () => {
 
   const nomeBuscarTrim = nomeBuscar.trim().toLowerCase();
   const cadastros = JSON.parse(localStorage.getItem('cadastros')) || [];
-  const encontrados = cadastros.filter(p => p.nome.toLowerCase().includes(nomeBuscarTrim)); //Tentei usar .find aqui, mas por algum motivo não funcionou, filter caiu bem
+  const encontrados = cadastros.filter(p => p.nome.toLowerCase().includes(nomeBuscarTrim)); 
 
   resultadoDiv.innerHTML = '';
 
