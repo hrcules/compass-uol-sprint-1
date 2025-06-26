@@ -229,13 +229,39 @@ form button:hover {
 }
 
 #pesquisa {
-    width: 98.3%;
+    width: 100%;
     padding: 8px;
     margin-bottom: 15px;
     border-radius: 5px;
     background-color: #444;
     color: white;
     border: none;
+}
+
+.input-com-icone {
+    position: relative;
+    width: 100%;
+}
+
+.input-com-icone img {
+    position: absolute;
+    right: 10px;
+    top: 36%;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    pointer-events: none;
+}
+
+.input-com-icone input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    background-color: #444;
+    color: white;
+    border: none;
+    font-size: 16px;
+    box-sizing: border-box;
 }
 
 #listaCadastro li {
