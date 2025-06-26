@@ -1,39 +1,55 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistema</title>
-    <link rel="stylesheet" href="./styles/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema</title>
+  <link rel="stylesheet" href="./styles/style.css">
 </head>
 <body>
-    <header class="cabecalho">
-        <h1>Sistema de Cadastro</h1>
-    </header>
+  <header class="cabecalho">
+    <h1>Sistema de Cadastro</h1>
+  </header>
 
-    <main class="pagina">
+  <main class="pagina">
+    <section class="secao__formulario">
+      <h2>Cadastrar Usuário</h2>
         <form class="form-cadastro">
-            <label>Nome </label>
+            <label for="nome">Nome</label>
             <input type="text" placeholder="Digite seu nome" id="nome" required>
 
-            <label>Data de Nascimento</label>
+            <label for="dataNascimento">Data de Nascimento</label>
             <input type="date" id="dataNascimento" required>
 
-            <label>Telefone</label>
+            <label for="telefone">Telefone</label>
             <input type="tel" placeholder="Digite seu Telefone" id="telefone" required>
 
-            <label>Email</label>
+            <label for="email">Email</label>
             <input type="email" placeholder="Digite seu Email" id="email" required>
 
             <button type="submit">Cadastrar</button>
         </form>
+    </section>
 
-    </main>
+    <section class="secao-consulta">
+      <h2>Consultar Usuário</h2>
+      <input type="text" id="input-consulta" placeholder="Digite o email para buscar">
+      <button id="btn-consultar">Consultar</button>
+      <div id="resultado-consulta" class="resultado"></div>
+    </section>
 
-    <footer class="rodape">
-        <p>Desenvolvido por André Vasconcelos</p>
-    </footer>
+    <section class="secao-deletar">
+      <h2>Deletar Usuário</h2>
+      <input type="text" id="input-deletar" placeholder="Digite o email para deletar">
+      <button id="btn-deletar">Deletar</button>
+      <div id="resultado-delecao" class="resultado"></div>
+    </section>
+  </main>
 
-    <script src="./js/main.js"></script>
+  <footer class="rodape">
+    <p>Desenvolvido por André Vasconcelos</p>
+  </footer>
+
+  <script src="./js/main.js" type="module"></script>
 </body>
 </html>
