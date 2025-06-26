@@ -89,6 +89,22 @@ li {
     align-self: center;
 }
 
+.label-icon {
+    display: flex;
+    align-items: center;
+}
+
+.label-icon img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    margin-right: 8px;
+    vertical-align: middle;
+    border-radius: 0;
+    box-shadow: none;
+    filter: none;
+}
+
 .modal {
     display: none;
     position: fixed;
@@ -118,6 +134,16 @@ li {
     border-radius: 6px;
     font-weight: bold;
     cursor: pointer;
+}
+
+#confirmarCadastro {
+  background-color: #35fc1b;
+  color: #000;
+}
+
+#editarCadastro {
+  background-color: #dc2525;
+  color: #fff;
 }
 
 .mensagem-sucesso {
