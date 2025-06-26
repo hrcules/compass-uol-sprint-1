@@ -1,29 +1,36 @@
-import { AdminSystem } from "./system.js";
+import { SystemFactory } from "./system.js";
 
-const adminSystem = new AdminSystem();
+const systemFactory = new SystemFactory();
+const adminSystem = systemFactory.createSystem("admin");
+const guestSystem = systemFactory.createSystem("guest");
 
 const nameInput = document.querySelector("#name");
 const telInput = document.querySelector("#tel");
 const emailInput = document.querySelector("#email");
 const birthDateInput = document.querySelector("#birthDate");
 
+const adminToggle = document.querySelector("#adminToggle");
+
 const dashboardScreen = document.querySelector("#dashboardContainer");
 const registerScreen = document.querySelector("#registerForm");
 
+let adminMode = adminToggle.checked;
+document.querySelector("#adminLabel").innerHTML += adminMode ? " (ON)" : " (OFF)";
+
 function loadDashboard() {
     dashboardScreen.innerHTML = "";
-    const accounts = adminSystem.getAccounts();
+    const accounts = guestSystem.getAccounts();
 
     if (accounts.length == 0) {
         dashboardScreen.innerHTML = "<span>Nenhum usuário cadastrado</span>";
     } else {
         accounts.forEach(acc => {
-            createProfileBox(JSON.parse(acc));
+            createProfileBox(JSON.parse(acc), adminMode);
         })
     }
 }
 
-function createProfileBox(data) {
+function createProfileBox(data, admin) {
     const template = document.querySelector("#userTemplate")
     const profileContainer = template.content.cloneNode(true);
 
@@ -31,6 +38,10 @@ function createProfileBox(data) {
     profileContainer.querySelector("#userData").querySelector("p").innerHTML = data.email;
 
     profileContainer.querySelectorAll("button").forEach((btn) => {
+        if (!admin) {
+            btn.closest("div").remove();
+        }
+
         btn.addEventListener("click", () => {
             const action = btn.dataset.action;
 
@@ -91,9 +102,20 @@ function editProfileBox(data) {
     document.body.appendChild(editContainer);
 }
 
+function changeScreen(option) {
+    if (option == "register") {
+        dashboardScreen.style.display = "none";
+        registerScreen.style.display = "block";
+    } else if (option == "dashboard") {
+        dashboardScreen.style.display = "block";
+        registerScreen.style.display = "none";
+        loadDashboard();
+    }
+}
+
 registerScreen.addEventListener("submit", (event) => {
     event.preventDefault();
-    let response = adminSystem.register(nameInput.value, birthDateInput.value, telInput.value, emailInput.value);
+    let response = guestSystem.register(nameInput.value, birthDateInput.value, telInput.value, emailInput.value);
 
     if (response.error) {
         alert(response.message);
@@ -104,20 +126,17 @@ registerScreen.addEventListener("submit", (event) => {
 
 })
 
+adminToggle.addEventListener("change", (event) => {
+    location.reload();
+})
+
 document.querySelectorAll(".navBtn").forEach((element) => {
     element.addEventListener("change", () => {
-        const screenValue = element.value;
-        if (screenValue == "register") {
-            dashboardScreen.style.display = "none";
-            registerScreen.style.display = "block";
-        } else if (screenValue == "dashboard") {
-            dashboardScreen.style.display = "block";
-            registerScreen.style.display = "none";
-            loadDashboard();
-        }
+        changeScreen(element.value);
     })
 })
 
 document.addEventListener("DOMContentLoaded", () => {
-    dashboardScreen.style.display = "none";
+    document.querySelector(".navBtn").checked = true
+    changeScreen("register");
 })

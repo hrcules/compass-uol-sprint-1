@@ -46,6 +46,7 @@ nav>label {
 #dashboardContainer {
     background-color: #1d1d1d;
     padding: 20px;
+    border-radius: 10px;
 }
 
 /* Caixa dos usuários */
@@ -108,7 +109,7 @@ nav>label {
     background-color: #1d1d1d;
 }
 
-#registerForm > span {
+#registerForm>span {
     display: block;
     text-align: center;
     width: 100%;
@@ -237,4 +238,26 @@ nav>label {
 #editForm button[type="submit"]:hover {
     background-color: #5d5d5d;
     border-style: solid;
+}
+
+/* Modo admin */
+
+#adminToggle {
+    display: none;
+}
+
+#adminToggleContainer label {
+    user-select: none;
+    padding: 14px;
+    background: #6d6d6d93;
+    color: #bababa;
+    border-radius: 10px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+
+#adminToggle:checked~#adminLabel {
+    background: #008000;
+    color: #ffffff;
 }
