@@ -81,6 +81,8 @@ function editProfileBox(data) {
     inputs.tel.value = data.tel;
     inputs.birthDate.value = data.birthDate;
 
+    inputs.tel.addEventListener("input", (e) => {phoneMask(e.target)});
+
     form.addEventListener("submit", (event) => {
         event.preventDefault();
 
@@ -113,8 +115,34 @@ function changeScreen(option) {
     }
 }
 
+function phoneMask(element) {
+    let input = element.value; 
+    input = input.replace(/\D/g, '');
+    input = input.substring(0, 11);
+
+    if (input.length <= 2) {
+        input = input.replace(/(\d{0,2})/, "($1");
+    } else if (input.length <= 3) {
+        input = input.replace(/(\d{2})(\d{0,1})/, "($1) $2");
+    } else if (input.length <= 7) {
+        input = input.replace(/(\d{2})(\d{1})(\d{0,4})/, "($1) $2 $3");
+    } else {
+        input = input.replace(/(\d{2})(\d{1})(\d{4})(\d{0,4})/, "($1) $2 $3-$4");
+    }
+
+    element.value = input;
+}
+
+telInput.addEventListener("input", (e) => {phoneMask(e.target)});
+
 registerScreen.addEventListener("submit", (event) => {
     event.preventDefault();
+
+    if (telInput.value.length < 16) {
+        alert("Telefone inválido");
+        return;
+    }
+
     let response = guestSystem.register(nameInput.value, birthDateInput.value, telInput.value, emailInput.value);
 
     if (response.error) {

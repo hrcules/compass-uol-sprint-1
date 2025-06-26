@@ -65,9 +65,8 @@ nav>label {
 #profileIcon {
     width: 80px;
     height: 80px;
-    border-radius: 50%;
-    border: 2px dashed #ffffff;
-    background-color: #404040;
+    border-radius: 100%;
+    background-color: transparent;
     object-fit: cover;
 }
 
