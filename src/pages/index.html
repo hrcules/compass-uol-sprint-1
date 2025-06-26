@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scholarship Compass IA - Cadastro de Pessoas</title>
+  <link rel="stylesheet" href="../styles/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+  <div class="page-container">
+    <!-- Card do Formulário -->
+    <div class="card card-form">
+      <h1>Cadastro de Pessoas</h1>
+      <div class="form-container">
+        <h2>Adicionar Pessoa</h2>
+        <div id="form-message"></div>
+        <form id="person-form">
+          <div class="input-icon">
+            <i class="fa fa-user"></i>
+            <input type="text" id="name" placeholder="Nome" required>
+          </div>
+          <div class="input-icon">
+            <i class="fa fa-calendar"></i>
+            <input type="date" id="birthdate" required>
+          </div>
+          <div class="input-icon">
+            <i class="fa fa-phone"></i>
+            <input type="tel" id="phone" placeholder="Telefone" required>
+          </div>
+          <div class="input-icon">
+            <i class="fa fa-envelope"></i>
+            <input type="email" id="email" placeholder="Email" required>
+          </div>
+          <button type="submit">Cadastrar</button>
+        </form>
+        <div style="text-align:center; margin-top:1rem;">
+          <a href="consulta.html" style="color: var(--primary); text-decoration: underline;">Ver pessoas cadastradas</a>
+        </div>
+      </div>
+    </div>
+
+  <!-- Toast container -->
+  <div id="toast-container"></div>
+
+  <script src="../scripts/personFactory.js"></script>
+  <script src="../scripts/storageService.js"></script>
+  <script src="../scripts/main.js"></script>
+</body>
+</html>

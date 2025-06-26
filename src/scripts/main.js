@@ -160,7 +160,9 @@ document.addEventListener('DOMContentLoaded', () => {
             () => {
                 if (StorageService.deletePerson(id)) {
                     displayMessage('Pessoa excluída com sucesso!', 'success');
-                    renderPeople();
+                    if (document.getElementById('person-list')) {
+                        renderPeople();
+                    }
                 } else {
                     displayMessage('Erro ao excluir pessoa.', 'error');
                 }
@@ -168,81 +170,88 @@ document.addEventListener('DOMContentLoaded', () => {
         );
     }
 
-    // Event Listener para o formulário de cadastro/edição
-    personForm.addEventListener('submit', (event) => {
-        event.preventDefault(); // Evita o recarregamento da página
-        console.log("Debug: Formulário enviado.");
+    // Só adiciona eventos do formulário se ele existir (ou seja, só na página de cadastro)
+    if (personForm && nameInput && birthdateInput && phoneInput && emailInput) {
+        // Event Listener para o formulário de cadastro/edição
+        personForm.addEventListener('submit', (event) => {
+            event.preventDefault(); // Evita o recarregamento da página
+            console.log("Debug: Formulário enviado.");
 
-        const name = nameInput.value.trim();
-        const birthdate = birthdateInput.value.trim();
-        const phone = phoneInput.value.trim();
-        const email = emailInput.value.trim();
+            const name = nameInput.value.trim();
+            const birthdate = birthdateInput.value.trim();
+            const phone = phoneInput.value.trim();
+            const email = emailInput.value.trim();
 
-        // Valida os campos
-        const validation = validateForm(name, birthdate, phone, email);
-        if (!validation.isValid) {
-            displayMessage(validation.message, 'error');
-            console.warn(`Debug: Validação falhou: ${validation.message}`);
-            return;
-        }
-
-        try {
-            if (editingPersonId) {
-                // Modo de Edição
-                console.log(`Debug: Atualizando pessoa com ID: ${editingPersonId}.`);
-                const existingPersonData = StorageService.getPersonById(editingPersonId);
-
-                // Recria a instância de Person para usar o método update
-                const personInstance = PersonFactory.createPerson(
-                    existingPersonData.name,
-                    existingPersonData.birthdate,
-                    existingPersonData.phone,
-                    existingPersonData.email,
-                    existingPersonData.id
-                );
-                personInstance.update({ name, birthdate, phone, email });
-
-                if (StorageService.updatePerson(personInstance)) {
-                    displayMessage('Pessoa atualizada com sucesso!', 'success');
-                } else {
-                    displayMessage('Erro ao atualizar pessoa.', 'error');
-                }
-            } else {
-                // Modo de Criação
-                console.log("Debug: Criando nova pessoa.");
-                const newPerson = PersonFactory.createPerson(name, birthdate, phone, email);
-                StorageService.addPerson(newPerson);
-                displayMessage('Pessoa cadastrada com sucesso!', 'success');
+            // Valida os campos
+            const validation = validateForm(name, birthdate, phone, email);
+            if (!validation.isValid) {
+                displayMessage(validation.message, 'error');
+                console.warn(`Debug: Validação falhou: ${validation.message}`);
+                return;
             }
 
-            clearForm();
-            renderPeople(); // Atualiza a lista exibida
-        } catch (error) {
-            console.error("Erro durante a operação de cadastro/atualização:", error);
-            displayMessage(`Erro: ${error.message}`, 'error');
-        }
-    });
+            try {
+                if (editingPersonId) {
+                    // Modo de Edição
+                    console.log(`Debug: Atualizando pessoa com ID: ${editingPersonId}.`);
+                    const existingPersonData = StorageService.getPersonById(editingPersonId);
 
-    // Máscara para o campo de telefone: (XX) X.XXXX-XXXX
-    phoneInput.addEventListener('input', function (e) {
-        let value = e.target.value.replace(/\D/g, ''); // Remove tudo que não for dígito
+                    // Recria a instância de Person para usar o método update
+                    const personInstance = PersonFactory.createPerson(
+                        existingPersonData.name,
+                        existingPersonData.birthdate,
+                        existingPersonData.phone,
+                        existingPersonData.email,
+                        existingPersonData.id
+                    );
+                    personInstance.update({ name, birthdate, phone, email });
 
-        if (value.length > 11) value = value.slice(0, 11);
+                    if (StorageService.updatePerson(personInstance)) {
+                        displayMessage('Pessoa atualizada com sucesso!', 'success');
+                    } else {
+                        displayMessage('Erro ao atualizar pessoa.', 'error');
+                    }
+                } else {
+                    // Modo de Criação
+                    console.log("Debug: Criando nova pessoa.");
+                    const newPerson = PersonFactory.createPerson(name, birthdate, phone, email);
+                    StorageService.addPerson(newPerson);
+                    displayMessage('Pessoa cadastrada com sucesso!', 'success');
+                }
 
-        if (value.length > 0) {
-            value = value.replace(/^(\d{2})(\d)/g, '($1) $2');
-        }
-        if (value.length > 6) {
-            value = value.replace(/(\d{1})?(\d{4})(\d{4})$/, '$1.$2-$3');
-        } else if (value.length > 2) {
-            value = value.replace(/(\d{1})?(\d{0,4})$/, '$1.$2');
-        }
+                clearForm();
+                if (document.getElementById('person-list')) {
+                    renderPeople(); // Atualiza a lista exibida
+                }
+            } catch (error) {
+                console.error("Erro durante a operação de cadastro/atualização:", error);
+                displayMessage(`Erro: ${error.message}`, 'error');
+            }
+        });
 
-        e.target.value = value;
-    });
+        // Máscara para o campo de telefone: (XX) X.XXXX-XXXX
+        phoneInput.addEventListener('input', function (e) {
+            let value = e.target.value.replace(/\D/g, ''); // Remove tudo que não for dígito
 
-    // Renderiza a lista de pessoas ao carregar a página
-    renderPeople();
+            if (value.length > 11) value = value.slice(0, 11);
+
+            if (value.length > 0) {
+                value = value.replace(/^(\d{2})(\d)/g, '($1) $2');
+            }
+            if (value.length > 6) {
+                value = value.replace(/(\d{1})?(\d{4})(\d{4})$/, '$1.$2-$3');
+            } else if (value.length > 2) {
+                value = value.replace(/(\d{1})?(\d{0,4})$/, '$1.$2');
+            }
+
+            e.target.value = value;
+        });
+    }
+
+    // Renderiza a lista de pessoas ao carregar a página de consulta
+    if (typeof renderPeople === "function" && personList) {
+        renderPeople();
+    }
 });
 
 // Toast utilitário global

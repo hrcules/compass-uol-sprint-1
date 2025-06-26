@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scholarship Compass IA - Consulta de Pessoas</title>
+  <link rel="stylesheet" href="../styles/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+  <div class="page-container">
+    
+    <!-- Card da Lista -->
+    <div class="card card-list">
+      <div style="text-align:center; margin-bottom:1rem;">
+  <a href="index.html" style="color: var(--primary); text-decoration: underline;">Voltar para cadastro</a>
+</div>
+      <h2>Pessoas Cadastradas</h2>
+      <div class="list-container">
+        <table id="person-table">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>D. Nasc. </th>
+              <th>Telefone</th>
+              <th>Email</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="person-list"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div id="toast-container"></div>
+  <script src="../scripts/personFactory.js"></script>
+  <script src="../scripts/storageService.js"></script>
+  <script src="../scripts/main.js"></script>
+</body>
+</html>
