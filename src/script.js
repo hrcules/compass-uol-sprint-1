@@ -6,8 +6,9 @@ const campoEmail = document.querySelector('#email');
 const campoBusca = document.querySelector('#campo-busca');
 const botaoBuscar = document.querySelector('#botao-buscar');
 const divResultado = document.querySelector('#resultado');
+const botaoRemover = document.querySelector('#botao-remover');
 
-// adiciona evento para o envio do formulário
+// adiciona evento para o envio do formulário de CADASTRO
 formulario.addEventListener('submit', function (evento) {
     evento.preventDefault(); // evita que a página recarregue
 
@@ -39,7 +40,7 @@ formulario.addEventListener('submit', function (evento) {
     alert('Seu cadastro foi realizado com sucesso!!')
 });
 
-// evento para buscar uma pessoa
+// evento para BUSCAR uma pessoa
 botaoBuscar.addEventListener('click', function () {
     const nomeBuscado = campoBusca.value.trim(); // remove espaços desnecessários
 
@@ -83,4 +84,40 @@ botaoBuscar.addEventListener('click', function () {
 
     // limpa o campo de busca após buscar
     campoBusca.value = '';
+});
+
+// evento para REMOVER pessoa
+botaoRemover.addEventListener('click', function () {
+    const nomeRemover = campoBusca.value.trim();
+
+    console.log('✅ Nome removido:', nomeRemover);
+
+    // alerta para caso o usuário não digite nada
+    if (nomeRemover === '') {
+        alert('Digite um nome para remover!');
+        return;
+    }
+
+    // pega os cadastros
+    const cadastros = JSON.parse(localStorage.getItem('cadastros')) || [];
+
+    // filtra os cadastros e remove quem tem o nome igual
+    const cadastrosAtualizados = cadastros.filter(function (pessoa) {
+        return pessoa.nome.toLowerCase() !== nomeRemover.toLowerCase();
+    });
+
+    console.log(`✅ Total antes: ${cadastros.length}, agora: ${cadastrosAtualizados.length}`);
+
+    // verifica se realmente houve a remoção
+    if (cadastros.length === cadastrosAtualizados.length) {
+        alert('Nenhum cadastro encontrado com esse nome.');
+    } else {
+        // atualiza o localStorage com a lista nova
+        localStorage.setItem('cadastros', JSON.stringify(cadastrosAtualizados));
+        alert('Cadastro(s) removido(s) com sucesso!');
+    }
+
+    // limpa o campo de busca e resultados
+    campoBusca.value = '';
+    divResultado.innerHTML = '';
 });
