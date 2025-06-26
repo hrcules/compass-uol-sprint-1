@@ -24,23 +24,21 @@
 }
 
 body {
-  background-color: #e9f2f7;
+  background: linear-gradient(120deg, #e9f2f7 0%, #1abc9c 100%);
   min-height: 100vh;
   display: flex;
   justify-content: center;
-  align-items: center;
-  padding: 2rem;
-  color: var(--text-dark);
+  align-items: flex-start;
+  padding: 2rem 0;
 }
 
 /* Layout Principal */
 .page-container {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2rem;
-  justify-content: center;
   width: 100%;
-  max-width: 1200px;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
 }
 
 /* Cartões */
@@ -51,7 +49,7 @@ body {
 }
 
 .card {
-  padding: 2rem;
+  padding: 5rem;
   flex: 1 1 450px;
   transition: transform var(--transition);
 }
@@ -61,21 +59,77 @@ body {
 }
 
 .card-form {
-  flex: 0 1 30%;
-  max-width: 30%;
+  flex: 0 1 70%;
+  max-width: 70%;
+}
+
+.card-form h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-bottom: 2rem;
+  letter-spacing: 1px;
+  text-align: center;
 }
 
 .card-list {
-  flex: 0 1 65%;
-  max-width: 70%;
-  min-width: 350px;
-  overflow-x: auto;
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 8px 32px rgba(44, 62, 80, 0.12);
+  padding: 2.5rem 2rem 2rem 2rem;
+  max-width: 900px;
+  width: 100%;
+  margin: 2rem auto;
+  animation: fadeIn 0.7s;
 }
 
-.card h1, .card h2 {
+.card-list h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-bottom: 2rem;
+  letter-spacing: 1px;
   text-align: center;
-  margin-bottom: 1.5rem;
-  color: var(--text-dark);
+}
+
+.list-container {
+  overflow-x: auto;
+  margin-bottom: 2rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #f9f9f9;
+  box-shadow: 0 2px 8px rgba(44, 62, 80, 0.07);
+}
+
+thead {
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  color: #fff;
+}
+
+th, td {
+  padding: 1rem 1.2rem;
+  font-size: 1rem;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+th {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background: #eafaf7;
+  transition: background 0.2s;
 }
 
 /* Formulário */
@@ -114,27 +168,6 @@ button[type="submit"] {
 button[type="submit"]:hover {
   background-color: var(--primary-dark);
   transform: scale(1.02);
-}
-
-/* Tabela */
-table {
-  width: 100%;
-  border-collapse: collapse;
-  border-radius: var(--radius);
-  overflow: hidden;
-  background-color: var(--white);
-}
-
-thead {
-  background-color: var(--primary);
-  color: var(--white);
-}
-
-th, td {
-  padding: 0.75rem 1rem;
-  border-bottom: 1px solid #e0e0e0;
-  text-align: left;
-  font-size: 0.95rem;
 }
 
 /* Tratamento de colunas */
@@ -250,6 +283,31 @@ tbody tr:nth-child(even) {
   box-sizing: border-box;
 }
 
+/* Botão de Consulta */
+.consulta-btn {
+  background: linear-gradient(90deg, var(--accent), var(--primary));
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  margin-top: 0.5rem;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+  box-shadow: 0 2px 8px rgba(44, 62, 80, 0.07);
+}
+
+.consulta-btn:hover {
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  transform: translateY(-2px) scale(1.03);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(40px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+
 /* Responsividade */
 @media (max-width: 768px) {
   .page-container {
@@ -316,5 +374,30 @@ tbody tr:nth-child(even) {
   .actions button {
     padding: 0.3rem 0.5rem;
     font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 1000px) {
+  .card-list {
+    max-width: 98vw;
+    padding: 1.2rem 0.5rem 1.5rem 0.5rem;
+  }
+  th, td {
+    font-size: 0.95rem;
+    padding: 0.7rem 0.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .card-list h2 {
+    font-size: 1.2rem;
+  }
+  th, td {
+    font-size: 0.85rem;
+    padding: 0.5rem 0.3rem;
+  }
+  .consulta-btn {
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
   }
 }

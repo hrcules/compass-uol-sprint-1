@@ -86,7 +86,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 <td>${personData.phone}</td>
                 <td>${personData.email}</td>
                 <td class="actions">
-                    <button class="edit-btn" data-id="${personData.id}">Editar</button>
                     <button class="delete-btn" data-id="${personData.id}">Excluir</button>
                 </td>
             `;
