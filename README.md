@@ -1,6 +1,6 @@
-# Sistema de Cadastros de Alunos - Sprint 1 (Projeto estágio)
+# Sistema de Cadastros - Sprint 1 (Projeto estágio)
 
-## Funcionalidade 
+## Funcionalidades
 
 - ✅ Cadastro de alunos com validação de senha
 - ✅ Edição de cadastros 
