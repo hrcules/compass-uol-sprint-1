@@ -142,7 +142,7 @@ li {
     color: white;
     text-align: center;
     max-width: 500px;
-    width: 80%;
+    width: 100%;
     box-shadow: 0 0 20px black;
 }
 
@@ -301,4 +301,14 @@ form button:hover {
 
 .btn-excluir:hover {
     background-color: #e60000;
+}
+
+#confirmarExclusao {
+    background-color: #35fc1b;
+    color: #000;
+}
+
+#cancelarExclusao {
+    background-color: #dc2525;
+    color: #fff;
 }

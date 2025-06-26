@@ -11,6 +11,12 @@ const inputDataNascimento = elemento('dataNascimento');
 const inputTelefone = elemento('telefone');
 const inputEmail = elemento('email');
 
+const modalExcluir = elemento("modalExcluir");
+const confirmarExclusao = elemento("confirmarExclusao");
+const cancelarExclusao = elemento("cancelarExclusao");
+
+let idParaExcluir = null;
+
 const mensagemSucesso = elemento('mensagemSucesso');
 
 function salvarLocalStorage(pessoas) {
@@ -54,11 +60,28 @@ function adicionarEventosDeExclusao() {
     const botoes = document.querySelectorAll('.btn-excluir');
     botoes.forEach(botao => {
         botao.addEventListener('click', () => {
-            const id = botao.getAttribute('data-id');
-            excluirPessoa(Number(id));
+            idParaExcluir = Number(botao.getAttribute('data-id'));
+            modalExcluir.style.display = 'flex';
         });
     });
 }
+
+confirmarExclusao.addEventListener('click', () => {
+    if (idParaExcluir !== null) {
+        const pessoas = lerLocalStorage();
+        const novasPessoas = pessoas.filter(p => p.id !== idParaExcluir);
+        salvarLocalStorage(novasPessoas);
+        atualizarLista(inputPesquisa.value);
+        modalExcluir.style.display = 'none';
+        idParaExcluir = null;
+        exibirMensagem("Pessoa excluída com sucesso!");
+    }
+});
+
+cancelarExclusao.addEventListener('click', () => {
+    modalExcluir.style.display = 'none';
+    idParaExcluir = null;
+});
 
 function excluirPessoa(id) {
     const pessoas = lerLocalStorage();
