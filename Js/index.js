@@ -10,10 +10,20 @@ function criarUsuario(nome, email, telefone, dataNasc){
 
 
 function dadosUsuario(){
-    const nomeUsuario = document.getElementById("nameUsuario").value;
-    const emailUsuario = document.getElementById("email").value;
-    const telefoneUsuario = document.getElementById("phone").value;
-    const dataNasc = document.getElementById("date").value;
+    const nomeUsuario = document.getElementById("nameUsuario").value.trim();
+    const emailUsuario = document.getElementById("email").value.trim();
+    const telefoneUsuario = document.getElementById("phone").value.trim();
+    const dataNasc = document.getElementById("date").value.trim();
+
+    const mensagensErro = validarCamposUsuario(nomeUsuario, emailUsuario, telefoneUsuario);
+
+    const divErro = document.getElementById("mensagensErro");
+    if (mensagensErro.length > 0) {
+        divErro.innerHTML = mensagensErro.join("<br>");
+        return; 
+    }
+
+    divErro.innerHTML = "";
 
     const usuario = criarUsuario(nomeUsuario, emailUsuario, telefoneUsuario, dataNasc);
 
@@ -23,6 +33,26 @@ function dadosUsuario(){
     document.getElementById("formUser").reset();
    console.log(`User: ${nomeUsuario}, ${emailUsuario}, ${telefoneUsuario}, ${dataNasc}`);
     
+}
+
+function validarCamposUsuario(nome, email, telefone) {
+    const mensagens = [];
+
+    const regexNome = /^[A-ZÀ-Ÿ][a-zà-ÿ]+(?: [A-ZÀ-Ÿ][a-zà-ÿ]+)+$/;
+    const regexEmail = /^[\w\.-]+@[a-zA-Z\d-]+\.[a-zA-Z]{2,}(\.[a-zA-Z]{2,})?$/;
+    const regexTelefone = /^\(?\d{2}\)?\s?\d{4,5}-?\d{4}$/;
+
+    if (!regexNome.test(nome)) {
+        mensagens.push("Nome inválido. Use seu nome e sobrenome com as iniciais maiúsculas.");
+    }
+    if (!regexEmail.test(email)) {
+        mensagens.push("E-mail inválido.");
+    }
+    if (!regexTelefone.test(telefone)) {
+        mensagens.push("Telefone inválido. Ex: (83) 91234-5678");
+    }
+
+    return mensagens;
 }
 document.getElementById("btnSalvar").addEventListener("click", dadosUsuario);
 
