@@ -4,15 +4,20 @@
 }
 
 body{
-    background-color: blue;
     display: flex;
     align-items: center;
     justify-content: center;
+    color: white;
+    font-family: 'Poppins', 'Inter', sans-serif;
+
     
 }
 
 .container{
-    background-color: green;
+    background-color: #1E3A8A ;
+    border: 1px solid black;
+    border-radius: 20px;
+    box-shadow: 0px 0px 6px black;
     width: 90%;
     height: 50%;
     margin-top: 60px;
@@ -23,14 +28,23 @@ body{
     text-align: center;
     font-size: 45px;
     
+    
 }
 
 .add{
     margin-top: 10px;
-    background-color: red;
+    margin-right: auto;
+    margin-bottom: 10px;
+    margin-left: auto;
+    
+    padding-bottom: 10px;
+    /*background-color: red;*/
     display: flex;
     justify-content:center;
+    flex-wrap: wrap;
     gap: 12px;
+    width: 70%;     
+   
     
 }
 
@@ -40,23 +54,41 @@ body{
     border-radius: 8px;
 }
 
+button#add{
+    margin-right: auto;
+    margin-left: auto;
+    margin-bottom: 10px;
+    display: block;
+    width: 300px;
+    height: 30px;
+    border-radius: 5px;
+    background-color: #3B82F6;
+    color: white;
+}
+
 .showData{
-    background-color: pink;
+    background-color: #F3F4F6;
+    padding-top: 15px;
+    padding-bottom: 15px;
+    border-radius: 20px;
     
 }
 
 .showData>h1{
+
     padding-top: 30px;
     text-align: center;
-    
+    margin-bottom: 15px;
 }
 
 table{
     border-collapse: collapse;
+    color: black;
+    border-color: #D1D5DB ;
     width: 95%;
-    
+    border-radius: 20px;
     margin: 0 auto;
-    background-color: white;
+    background-color: #F3F4F6 ;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
 }
 
