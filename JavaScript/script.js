@@ -19,15 +19,14 @@ class Pessoa {
   }
 
   calcularIdade() {
+    const [ano, mes, dia] = this.dataNascimento.split("-").map(Number)
+    const nascimento = new Date(ano, mes - 1, dia)
     const hoje = new Date()
-    const nascimento = new Date(this.dataNascimento)
     let idade = hoje.getFullYear() - nascimento.getFullYear()
-    const mes = hoje.getMonth() - nascimento.getMonth()
-
-    if (mes < 0 || (mes === 0 && hoje.getDate() < nascimento.getDate())) {
+    const mesAtual = hoje.getMonth() - nascimento.getMonth()
+    if (mesAtual < 0 || (mesAtual === 0 && hoje.getDate() < nascimento.getDate())) {
       idade--
     }
-
     return idade
   }
 
@@ -42,8 +41,8 @@ class Pessoa {
   }
 
   formatarData() {
-    const data = new Date(this.dataNascimento)
-    return data.toLocaleDateString("pt-BR")
+    const [ano, mes, dia] = this.dataNascimento.split("-")
+    return `${dia}/${mes}/${ano}`
   }
 }
 
