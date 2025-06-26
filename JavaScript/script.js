@@ -34,7 +34,7 @@ function atualizarLista(filtro = '') {
                 <strong>Nome:</strong> ${p.nome}<br>
                 <strong>Nascimento:</strong> ${p.dataNascimento}<br>
                 <strong>Telefone:</strong> ${p.telefone}<br>
-                <strong>Email:</strong> ${p.email}<br>
+                <strong>E-mail:</strong> ${p.email}<br>
                 <button class="btn-excluir" data-id="${p.id}">Excluir</button>
             `;
             listaCadastro.appendChild(li);
@@ -47,7 +47,7 @@ function exibirMensagem() {
     mensagemSucesso.style.display = 'block';
     setTimeout(() => {
         mensagemSucesso.style.display = 'none';
-    }, 10000);
+    }, 3000);
 }
 
 function adicionarEventosDeExclusao() {
@@ -77,6 +77,32 @@ formCadastro.addEventListener('submit', function (e) {
 
     if (!nome || !dataNascimento || !telefone || !email) return;
 
+    elemento("dadosConfirmacao").innerHTML = `
+        <strong>Nome Completo:</strong> ${nome}<br>
+        <strong>Data de Nascimento:</strong> ${formatarData(dataNascimento)}
+        <strong>Telefone:</strong> ${telefone}<br>
+        <strong>E-mail:</strong> ${email}<br>
+    `;
+
+    elemento("modalConfirmacao").style.display = "flex";
+
+    elemento("editarCadastro").onclick = function () {
+        elemento("modalConfirmacao").style.display = "none";
+    };
+
+    elemento("confirmarCadastro").onclick = function () {
+        elemento("modalConfirmacao").style.display = "none";
+
+        cadastrarPessoa(nome, dataNascimento, telefone, email);
+    };
+});
+
+function formatarData(dataISO) {
+    const partes = dataISO.split("-");
+    return `${partes[2]}/${partes[1]}/${partes[0]}`;
+}
+
+function cadastrarPessoa(nome, dataNascimento, telefone, email) {
     const novaPessoa = criarPessoa(nome, dataNascimento, telefone, email);
     const pessoas = lerLocalStorage();
     pessoas.push(novaPessoa);
@@ -85,16 +111,15 @@ formCadastro.addEventListener('submit', function (e) {
     formCadastro.reset();
     atualizarLista();
     exibirMensagem();
-
-});
+}
 
 inputPesquisa.addEventListener('input', () => {
-  atualizarLista(inputPesquisa.value);
+    atualizarLista(inputPesquisa.value);
 });
 
 document.addEventListener('DOMContentLoaded', () => {
-  atualizarLista();
+    atualizarLista();
 
 const pessoas = lerLocalStorage();
-  console.log("Dados carregados:", pessoas);
+    console.log("Dados carregados:", pessoas);
 });

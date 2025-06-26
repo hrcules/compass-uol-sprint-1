@@ -89,10 +89,41 @@ li {
     align-self: center;
 }
 
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-conteudo {
+    background-color: #1e1e1e;
+    padding: 30px;
+    border-radius: 10px;
+    color: white;
+    text-align: center;
+    max-width: 500px;
+    width: 80%;
+    box-shadow: 0 0 20px black;
+}
+
+.botoes-modal button {
+    padding: 10px 20px;
+    margin: 15px 10px 0;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
 .mensagem-sucesso {
     position: fixed;
     bottom: 20px;
-    left: 20px;
+    right: 20px;
     background-color: #35fc1b;
     color: #000;
     padding: 12px 20px;
@@ -101,7 +132,7 @@ li {
     font-weight: bold;
     display: none;
     z-index: 1000;
-    animation: fadeInOut 10s ease forwards;
+    animation: fadeInOut 3s ease forwards;
 }
 
 @keyframes fadeInOut {
@@ -150,7 +181,7 @@ form button:hover {
 }
 
 #pesquisa {
-    width: 100%;
+    width: 98.3%;
     padding: 8px;
     margin-bottom: 15px;
     border-radius: 5px;
