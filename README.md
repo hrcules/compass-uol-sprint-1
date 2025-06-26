@@ -1,5 +1,46 @@
-# Sistema de Cadastro - Lucas Oliveira de Souza 
+# Sistema de Cadastros de Alunos - Sprint 1 (Projeto estágio)
 
-Projeto sendo desenvolvido para a sprint 1 - Compass
+## Funcionalidade 
 
-Inicio do desenvolvimento - 20/06/2025
+- ✅ Cadastro de alunos com validação de senha
+- ✅ Edição de cadastros 
+- ✅ Exclusão de cadastros
+- ✅ Armazenamento local com localStorage
+- ✅ Interface acolhedora e responsiva
+
+---
+
+## 🛠️ Tecnologias utilizadas no projeto
+
+- HTML 5 
+- CSS 3 (Backdrop-filter, flexbox, efeitos visuais)
+- JavaScript (Factory method, costructor, functions)
+- localStorage para peristência de dados no navegador
+
+---
+
+
+## 🖼️ Captura de tela 
+
+```markdown
+![Interface do sistema](./screenshot.png)
+
+---
+
+
+## 🖥️ Como executar o projeto
+
+```bash
+# Clone o repositório
+git clone https://github.com/seu-usuario/seu-repositório.git
+
+# Acesse a pasta e abra o arquivo
+cd nome-do-projeto
+index.html
+
+```
+## Autor 
+
+- Desenvolvido por **Lucas Oliveira de Souza**
+- Contato: lucasoliveira13125@gmail.com
+- Ano: **2025**
