@@ -18,7 +18,7 @@ main {
 
 /* títulos */
 h1, h2 {
-    margin-bottom: 16px;
+    margin-bottom: 15px;
     text-align: center;
     color: #2e2e2e; /* cinza bem escuro para melhor contraste */
 }
@@ -26,7 +26,7 @@ h1, h2 {
 /* formulário */
 form {
     display: flex;
-    gap: 12px;
+    gap: 10px;
     margin-bottom: 20px;
     flex-direction: column;
 }
@@ -40,7 +40,7 @@ label {
 input { 
     font-size: 1rem;
     padding: 10px;
-    border-radius: 6px;
+    border-radius: 10px;
     border: 1px solid #cccccc; /* tom mais suave */
     background-color: #ffffff;
     color: #333333;
@@ -58,7 +58,7 @@ button {
     border: none;
     color: white;
     cursor: pointer;
-    border-radius: 6px;
+    border-radius: 10px;
     background-color: #ff9800; /* laranja principal */
     transition: background-color 0.3s;
 }
@@ -67,25 +67,36 @@ button:hover {
     background-color: #fb8c00; /* laranja escuro no hover */
 }
 
+#botoes-consulta {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+#botoes-consulta button {
+  flex: 1;
+}
+
+
 /* resultado da busca */
 #resultado {
     margin-top: 20px;
     background-color: #fff8ec; /* tom suave com base no laranja */
     border: 1px solid #ffcc80;
-    border-radius: 6px;
-    padding: 16px;
+    border-radius: 10px;
+    padding: 10px;
     color: #4e4e4e;
 }
 
 #resultado div {
-    margin-bottom: 12px;
-    padding-bottom: 12px;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
 }
 
 /* responsividade */
 @media (max-width: 600px) {
     main {
-        padding: 16px;
+        padding: 10px;
         margin: 20px;
     }
 }

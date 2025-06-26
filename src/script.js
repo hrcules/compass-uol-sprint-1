@@ -86,38 +86,41 @@ botaoBuscar.addEventListener('click', function () {
     campoBusca.value = '';
 });
 
-// evento para REMOVER pessoa
+// evento para REMOVER pessoa por ID
 botaoRemover.addEventListener('click', function () {
-    const nomeRemover = campoBusca.value.trim();
 
-    console.log('✅ Nome removido:', nomeRemover);
+    // captura o valor que o usuário digitou no campo de busca
+    const idRemover = campoBusca.value.trim(); // remove espaços em branco
 
-    // alerta para caso o usuário não digite nada
-    if (nomeRemover === '') {
-        alert('Digite um nome para remover!');
+    console.log('✅ ID a remover:', idRemover);
+
+    if (idRemover === '') {
+        alert('Digite o ID da pessoa para remover!');
         return;
     }
 
-    // pega os cadastros
+    // pega a lista de cadastros salvos no localStorage,caso não exista, inicia como um array vazio
     const cadastros = JSON.parse(localStorage.getItem('cadastros')) || [];
 
-    // filtra os cadastros e remove quem tem o nome igual
+    // cria um novo array filtrado e excluindo a pessoa com o ID informado, caso o ID da pessoa seja diferente do digitado, ela continua no array
     const cadastrosAtualizados = cadastros.filter(function (pessoa) {
-        return pessoa.nome.toLowerCase() !== nomeRemover.toLowerCase();
+        return pessoa.id.toString() !== idRemover;
     });
 
-    console.log(`✅ Total antes: ${cadastros.length}, agora: ${cadastrosAtualizados.length}`);
+    console.log(`Total antes: ${cadastros.length}, depois: ${cadastrosAtualizados.length}`);
 
-    // verifica se realmente houve a remoção
+    // verifica se o array foi alterado, se nada foi removido, significa que não havia pessoa com o ID
     if (cadastros.length === cadastrosAtualizados.length) {
-        alert('Nenhum cadastro encontrado com esse nome.');
+        alert('Nenhum cadastro encontrado com esse ID!');
     } else {
-        // atualiza o localStorage com a lista nova
+        // se alguém foi removido, atualiza o localStorage com o novo array
         localStorage.setItem('cadastros', JSON.stringify(cadastrosAtualizados));
-        alert('Cadastro(s) removido(s) com sucesso!');
+        alert('Cadastro removido com sucesso!');
     }
 
-    // limpa o campo de busca e resultados
+    // Limpa o campo de busca e a area de resultado após a ação
     campoBusca.value = '';
     divResultado.innerHTML = '';
 });
+
+
