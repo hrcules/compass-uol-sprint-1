@@ -3,6 +3,9 @@ const campoNome = document.querySelector('#nome');
 const campoNascimento = document.querySelector('#nascimento');
 const campoTelefone = document.querySelector('#telefone');
 const campoEmail = document.querySelector('#email');
+const campoBusca = document.querySelector('#campo-busca');
+const botaoBuscar = document.querySelector('#botao-buscar');
+const divResultado = document.querySelector('#resultado');
 
 // adiciona evento para o envio do formulário
 formulario.addEventListener('submit', function (evento) {
@@ -34,4 +37,50 @@ formulario.addEventListener('submit', function (evento) {
     // limpa os campos do formulário
     formulario.reset();
     alert('Seu cadastro foi realizado com sucesso!!')
+});
+
+// evento para buscar uma pessoa
+botaoBuscar.addEventListener('click', function () {
+    const nomeBuscado = campoBusca.value.trim(); // remove espaços desnecessários
+
+    console.log('✅ Nome buscado:', nomeBuscado);
+
+    if (nomeBuscado === '') {
+        alert('Digite um nome para buscar.');
+        return;
+    }
+
+    // pega os cadastros lá no localStorage
+    const cadastros = JSON.parse(localStorage.getItem('cadastros')) || [];
+
+    // filtra os cadastros pelo nome e ignora letras maiúsculas/minúsculas para facilitar a busca
+    const resultados = cadastros.filter(function (pessoa) {
+        return pessoa.nome.toLowerCase().includes(nomeBuscado.toLowerCase());
+    });
+
+    console.log('✅ Resultados encontrads:', resultados);
+
+    // limpa o resultado anterior
+    divResultado.innerHTML = '';
+
+    // mostra os resultados encontrados
+    if (resultados.length > 0) {
+        resultados.forEach(function (pessoa) {
+        const bloco = document.createElement('div');
+        bloco.innerHTML = `
+            <p><strong>ID:</strong> ${pessoa.id}</p>
+            <p><strong>Nome:</strong> ${pessoa.nome}</p>
+            <p><strong>Nascimento:</strong> ${pessoa.nascimento}</p>
+            <p><strong>Telefone:</strong> ${pessoa.telefone}</p>
+            <p><strong>Email:</strong> ${pessoa.email}</p>
+            <hr>
+        `;
+        divResultado.appendChild(bloco);
+        });
+    } else {
+        divResultado.innerHTML = '<p>Nenhuma pessoa encontrada com esse nome.</p>';
+    }
+
+    // limpa o campo de busca após buscar
+    campoBusca.value = '';
 });
