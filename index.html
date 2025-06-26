@@ -7,10 +7,6 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!--NAVEGAÇÂO ENTRE TELAS-->
-    <div style="text-align: center; margin: 20px;">
-        <button onclick="mostrarTelaCadastro()">Cadastro</button>
-        <button onclick="mostrarTelaLista()">Ver Cadastros</button>
         
     </div>
     <!--TELA CADASTROS-->
@@ -18,7 +14,12 @@
         <div class="container1">
             <div class="img-container">
                 <img src="img_cont.png">
+                <div class="botoes-navegacao">
+                    <button class="btn-navegacao" onclick="mostrarTelaCadastro()">Cadastro</button>
+                    <button class="btn-navegacao" onclick="mostrarTelaLista()">Ver Cadastros</button>
+                </div>
             </div>
+            
             <div class="form-box">
                 <h2> Criar Conta</h2>
                 <p>Já é um membro ? <a href="#"> Login </a></p>    
@@ -67,8 +68,10 @@
 
     <!--Tela Lista de Cadastros-->
     <div id="telaLista" style="display: none;">
-        <div style="text-align: center; margin: 20px;">
-            <button onclick="exibirCadastros()">Mostrar Cadastros</button>
+        <div class="botoes-navegacao2">
+            <button class="btn-navegacao" onclick="mostrarTelaCadastro()">Cadastro</button>
+            <button class="btn-navegacao" onclick="mostrarTelaLista()">Ver Cadastros</button>
+            
         </div>
 
         <div class="lista-container">

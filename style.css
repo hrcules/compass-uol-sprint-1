@@ -145,16 +145,76 @@ body {
   justify-content: flex-end;
 }
 
-.acoes-cadastro button {
-  background-color: teal;
+.acoes-cadastro button:hover {
+  background-color: #014f4f;
+}
+
+.info-cadastro p {
+    margin: 5px 0;
+    font-size: 15px;
+    color: #333;
+}
+
+.acoes-cadastro {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+}
+.btn-editar {
+    background-color: #2196f3;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 15px;
+    margin-right: 10px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-editar:hover {
+    background-color: #0b7dda;
+}
+
+.btn-deletar {
+    background-color: #f44336;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-deletar:hover {
+    background-color: #c62828;
+}
+
+.botoes-navegacao {
+  position: absolute;
+  bottom: 30px;
+  left: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-navegacao {
+  margin-left: 10px;
+  padding: 10px 20px;
+  font-size: 14px;
+  background-color: forestgreen;
   color: white;
   border: none;
-  padding: 10px 20px;
   border-radius: 10px;
   cursor: pointer;
   transition: background 0.3s ease;
 }
 
-.acoes-cadastro button:hover {
-  background-color: #014f4f;
+.btn-navegacao:hover {
+  background-color: #006666;
+}
+
+.botoes-navegacao2{
+  align-items: center;
+  margin-left: 5px;
 }

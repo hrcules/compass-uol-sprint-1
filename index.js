@@ -99,20 +99,44 @@ function exibirCadastros() {
         const item = document.createElement("div");
         item.className = "cadastro-item";
 
-        item.innerHTML = `
-            <div class="info-cadastro">
-                <p><strong>Nome:</strong> ${cadastro.nomeCompleto}</p>
-                <p><strong>Email:</strong> ${cadastro.email}</p>
-                <p><strong>Data de Nascimento:</strong> ${cadastro.dataNascimento}</p>
-                <p><strong>Telefone:</strong> ${cadastro.telefone}</p>
-            </div>
-            <div class="acoes-cadastro">
-                <button onclick="editRegister(${index})">Editar</button>
-                <button onclick="deleteRegister(${index})">Deletar</button>
-            </div>
-        `;
+        const info = document.createElement("div");
+        info.className = "info-cadastro"
+
+        const nome = document.createElement("p");
+        nome.innerHTML = `<strong>Nome:</strong> ${cadastro.nomeCompleto}`;
+
+        const email = document.createElement("p");
+        email.innerHTML = `<strong>Email:</strong> ${cadastro.email}`;
+
+        const nascimento = document.createElement("p");
+        nascimento.innerHTML = `<strong>Data de Nascimento:</strong> ${cadastro.dataNascimento}`;
+
+        const telefone = document.createElement("p");
+        telefone.innerHTML = `<strong>Telefone:</strong> ${cadastro.telefone}`;
+
+        info.append(nome, email, nascimento, telefone);
+
+        const acoes = document.createElement("div");
+        acoes.className = "acoes-cadastro";
+
+        const btnEditar = document.createElement("button");
+        btnEditar.textContent = "Editar";
+        btnEditar.className = "btn-editar";
+        btnEditar.onclick = () => editRegister(index);
+
+        const btnDeletar = document.createElement("button");
+        btnDeletar.textContent = "Deletar";
+        btnDeletar.className = "btn-deletar";
+        btnDeletar.onclick = () => deleteRegister(index);
+
+        acoes.appendChild(btnEditar);
+        acoes.appendChild(btnDeletar);
+
+        item.appendChild(info);
+        item.appendChild(acoes);
 
         listaContainer.appendChild(item);
+
     });
 }
 
