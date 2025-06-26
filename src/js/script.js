@@ -4,8 +4,6 @@ import { loadData, saveData } from "../js/dataManager.js"
 init()
 
 const submitBtn = document.getElementById('add')
-let IsInEditProcess = false
-
 class User{
    
     constructor(name, dateOfBirth, phone, email, nationality, occupation){
@@ -35,10 +33,6 @@ addEventListener('click',  e =>{
          editUser(tr)
        
     }
-
-    
-        
-    
 })
 
 
@@ -68,7 +62,7 @@ function createUserRow(user){
     userRow.classList = 'user'
 
      const confirmIcon = document.createElement('img')
-        confirmIcon.id = 'confirmIcon'
+        confirmIcon.classList = 'confirmIcon'
         confirmIcon.src = '../../src/icons/confirm.png'
         confirmIcon.style.display = 'none'
 
@@ -114,9 +108,6 @@ function fillUserRow(user, userDiv){
         userDiv.appendChild(attribute)
         
     }
-
-
-
 }
 
 function editUser(UserTr){
@@ -146,7 +137,7 @@ function editUser(UserTr){
    }
 
 
-   const confirmBtn = document.getElementById('confirmIcon')
+   const confirmBtn = UserTr.querySelector('.confirmIcon')
    confirmBtn.addEventListener('click', () =>{
         updateUser(UserTr)
         for(const td of UserTr.children){
@@ -154,7 +145,7 @@ function editUser(UserTr){
             if(inp) td.textContent = inp.value
         }
 
-        const iconsDiv = document.querySelector(".iconsDiv > div")
+        const iconsDiv = UserTr.querySelector(".iconsDiv > div")
         for(let icon of iconsDiv.children){
             if( window.getComputedStyle(icon).display == "none"){
                 icon.style.display = "inline"
@@ -164,7 +155,7 @@ function editUser(UserTr){
         }
 
         console.log('atravessie')
-   })  
+   }, {once: true})  
 }
 
 

@@ -49,9 +49,10 @@ body{
 }
 
 .add>input{
-    width: 200px;
+    width: 250px;
     height: 30px;
     border-radius: 8px;
+    padding: 3px;
 }
 
 button#add{
@@ -84,7 +85,7 @@ button#add{
 table{
     border-collapse: collapse;
     color: black;
-    border-color: #D1D5DB ;
+    border-color: #d1d5db00 ;
     width: 95%;
     border-radius: 20px;
     margin: 0 auto;
@@ -93,7 +94,7 @@ table{
 }
 
 th, td {
-    border: 1px solid #999;
+    border: 1px solid #99999977;
     padding: 12px 2px;
     text-align: center;
 }
@@ -129,7 +130,7 @@ th, td {
 }
 
 
- #confirmIcon{
+ .confirmIcon{
     width: 32px;
     height: 32px;
  }
