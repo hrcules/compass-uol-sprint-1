@@ -27,7 +27,6 @@ body {
   height: auto;
 }
 
-
 h1 {
   text-align: center;
   font-size: 2.5em;
@@ -43,16 +42,15 @@ h1 {
 }
 
 input[type="date"] {
-    font-family: 'Segoe UI', sans-serif; /* Altere a fonte */
-    font-size: 16px;                     /* Tamanho da fonte */
-    color: #444;                         /* Cor do texto */
+  font-family: 'Segoe UI', sans-serif; 
+  font-size: 16px;                     
+  color: #444;                         
 }
 
 form h2 {
   color: #ff69b4;
   font-size: 18px;
   margin-top: 20px;
-
 }
 
 input {
@@ -76,8 +74,9 @@ input:focus {
 .buttons {
   display: flex;
   justify-content: space-between;
-  gap: 15px;
+  gap: 10px;
   margin-top: 25px;
+  flex-wrap: wrap;
 }
 
 button {
@@ -96,10 +95,34 @@ button:hover {
   background-color: #e754a0;
 }
 
+#listarDonosBtn {
+  background-color: #28a745;
+}
+
+#listarDonosBtn:hover {
+  background-color: #1e7e34;
+}
+
+#listarPetsBtn {
+  background-color: #ff9800;
+}
+
+#listarPetsBtn:hover {
+  background-color: #e67e00;
+}
+
 #lista {
   margin-top: 25px;
   background: #fffafc;
   padding: 15px;
   border-radius: 10px;
   border: 1px solid #ffc0cb;
+}
+
+.registro {
+  margin-bottom: 15px;
+  padding: 12px;
+  background-color: #fff0f5;
+  border-radius: 10px;
+  border: 1px solid #ffb6c1;
 }
