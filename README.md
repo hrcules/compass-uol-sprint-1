@@ -1,7 +1,35 @@
-# Projeto 1 (Sprint 1) - Artificial Intelligence
+<div align="center">
 
-Avaliação da primeira sprint do Scholarship Compass UOL para formação em Inteligência Artificial para AWS.
+# Projeto 1 - Gerenciamento de Usuários (Sprint 1)
+
+Projeto que simula o gerenciamento de dados cadastrais de usuários com armazenamento local, desenvolvido como parte da avaliação da primeira sprint do **Scholarship Compass UOL**.
+</div>
 
 ***
 
-Iniciando desenvolvimento
+>## ⚙️ Funcionalidades
+
+- Registro de usuários
+- Listagem de cadastros
+- Edição de dados já cadastrados **(Admin)**
+- Deleção de usuários **(Admin)**
+
+<br>
+
+>## 🌐 Tecnologias Utilizadas
+
+- Javascript
+- localStorage para armazenar dados de forma local e persistente
+- HTML
+- CSS
+<br>
+
+>## 🚀 Como usar
+
+1. Clone o repositório
+2. Instale a extensão [Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer) no vscode
+3. Clique em **"Go Live"** enquanto está dentro do arquivo `index.html`
+
+***
+
+### 🛠️ Autor: Cleberson de Medeiros França
