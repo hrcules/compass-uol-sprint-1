@@ -50,7 +50,7 @@ body{
     
 }
 
-.add>input{
+span>input{
     width: 250px;
     height: 30px;
     border-radius: 8px;

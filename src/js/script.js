@@ -1,26 +1,10 @@
 import { loadData, saveData } from "../js/dataManager.js"
+import {User} from "../js/user.js"
 
 
 init()
 
 const submitBtn = document.getElementById('add')
-class User{
-   
-    constructor(name, dateOfBirth, phone, email, nationality, occupation){
-        this.id = this.generateId()
-        this.name = name
-        this.dateOfBirth = dateOfBirth
-        this.phone = phone
-        this.email = email
-        this.nationality = nationality
-        this.occupation = occupation
-    }
-
-    generateId(){
-        return Date.now().toString()
-    }
-
-}
 
 
 addEventListener('click',  e =>{
@@ -39,21 +23,9 @@ addEventListener('click',  e =>{
 
 
 submitBtn.addEventListener("click", e=>{
-   
-    const user = new User(  document.getElementById('name').value,
-                            document.getElementById('dateOfBirth').value,
-                            document.getElementById('phone').value,
-                            document.getElementById('email').value,
-                            document.getElementById('nationality').value,
-                            document.getElementById('occupation').value)
-    
-  
+    const user = convertTrIntoUser(document.querySelector(".add"))
     saveUser(user)
-    createUserRow(user)
-    
-    
-
-        
+    createUserRow(user)        
 })
 
 function createUserRow(user){
@@ -219,8 +191,7 @@ function convertTrIntoUser(userTr){
     }
 
     const user = new User(UserArray[0], UserArray[1], UserArray[2], UserArray[3], UserArray[4], UserArray[5])
-    user.id = userTr.id
-    console.log("novo usuario: ", user)
+    user.id = userTr.id ? userTr.id : user.generateId()
     return user
 
 }
