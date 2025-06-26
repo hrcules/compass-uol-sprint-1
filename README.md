@@ -24,6 +24,7 @@
 
 ```markdown
 ![Interface do sistema](./screenshot.png)
+```
 
 ---
 
