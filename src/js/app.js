@@ -12,7 +12,7 @@ function renderizarLista() {
 
   const ouvintes = buscarOuvintes(); // busca todos os ouvintes salvos
 
-  // Se ainda não há nenhum ouvinte, mostra nenhum ouvinte cadastrado ainda
+  // Se ainda não há nenhum ouvinte, mostra "nenhum ouvinte cadastrado ainda"
   if (ouvintes.length === 0) {
     const vazio = document.createElement('li');
     vazio.textContent = 'Nenhum ouvinte cadastrado ainda.';
