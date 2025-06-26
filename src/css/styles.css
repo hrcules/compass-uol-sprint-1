@@ -5,7 +5,7 @@
   padding: 0;
 }
 
-/* Corpo*/
+/* Corpo */
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   background-color: #f5f7fa;
@@ -15,14 +15,13 @@ body {
   margin: auto;
 }
 
-/* Título */
+/* Título e subtítulo */
 h1 {
   text-align: center;
   margin-bottom: 10px;
-  color: #1db954; /* cor que lembra Spotify */
+  color: #1db954;
 }
 
-/* Subtítulo */
 p {
   text-align: center;
   margin-bottom: 30px;
@@ -34,29 +33,48 @@ form {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin-bottom: 30px;
+  max-width: 400px;
+  margin: 20px auto;
+  padding: 1rem;
+  background-color: #f5f5f5;
+  border-radius: 8px;
+  box-shadow: 0 0 8px rgba(0,0,0,0.1);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+}
+
+label {
+  margin-bottom: 5px;
+  font-weight: 600;
+  color: #333;
 }
 
 input {
   padding: 10px;
   border: 1px solid #ccc;
-  border-radius: 6px;
+  border-radius: 5px;
   font-size: 14px;
 }
 
-button {
-  background-color: #1db954;
+/* Botão de cadastro */
+button[type="submit"] {
+  background-color: green;
   color: white;
   border: none;
   padding: 12px;
-  border-radius: 6px;
+  width: 100%;
   font-weight: bold;
+  border-radius: 5px;
   cursor: pointer;
-  transition: background-color 0.3s;
+  transition: 0.3s;
 }
 
-button:hover {
-  background-color: #159c43;
+button[type="submit"]:hover {
+  background-color: #457b9d;
 }
 
 /* Lista de ouvintes */
@@ -89,49 +107,4 @@ ul#lista-cadastros button {
 
 ul#lista-cadastros button:hover {
   background-color: #e03939;
-}
-
-/*Estiliza form */
-
-form {
-  max-width: 400px;
-  margin: 20px auto;
-  padding: 1rem;
-  background-color: #f5f5f5;
-  border-radius: 8px;
-  box-shadow: 0 0 8px rgba(0,0,0,0.1);
-}
-
-.campo {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 15px;
-}
-
-label {
-  margin-bottom: 5px;
-  font-weight: 600;
-  color: #333;
-}
-
-input {
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-}
-
-button[type="submit"] {
-  background-color: green;
-  color: white;
-  border: none;
-  padding: 10px;
-  width: 100%;
-  font-weight: bold;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-button[type="submit"]:hover {
-  background-color: #457b9d;
 }
