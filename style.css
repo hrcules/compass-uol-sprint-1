@@ -8,7 +8,7 @@
 }
 
 body {
-  background-image: url(wallpaper.png);
+  background-image: url(assets/wallpaper.png);
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;

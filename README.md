@@ -23,7 +23,7 @@
 ## 🖼️ Captura de tela 
 
 ```markdown
-![Interface do sistema](./screenshot.png)
+![Interface do sistema](./assets/screenshot.png)
 ```
 
 ---
