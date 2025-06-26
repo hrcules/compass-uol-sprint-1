@@ -127,6 +127,11 @@ function editUser(UserTr){
         }
 
         const input = document.createElement('input')
+        input.style.width = '90%'
+        input.style.fontSize = '15px'
+        input.style.textAlign = 'center'
+
+
         input.type = 'text'
         input.value = info.innerHTML
         const temp = info.innerHTML
