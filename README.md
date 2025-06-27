@@ -29,7 +29,7 @@ Júlio César Morais Sátyro.
    ```
 2. Acesse a pasta do projeto:
 
-   cd nome-da-pasta
+   cd sprint1
    ```
 3. Abra no VS Code:
 
