@@ -29,5 +29,15 @@ form.addEventListener('submit',(x) =>{
     return;
     }
 
+    const novaPessoa = criarPessoa(
+        nome.value,
+        dataNascimento.value,
+        telefone.value,
+        email.value
+    );
+
+    salvarPessoa(novaPessoa);
+    mostrarPessoa();
+    form.reset();
 
 });
