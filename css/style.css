@@ -62,7 +62,7 @@ input {
   border: 2px solid #ffb6c1;
   border-radius: 12px;
   font-size: 15px;
-  transition: 0.3s;
+  transition: border-color 0.3s, background-color 0.3s;
 }
 
 input:focus {
@@ -96,20 +96,15 @@ button:hover {
 }
 
 #listarDonosBtn {
-  background-color: #28a745;
-}
-
-#listarDonosBtn:hover {
-  background-color: #1e7e34;
+  background-color: #286ea7;
+  font-size: 14px;  
 }
 
 #listarPetsBtn {
-  background-color: #ff9800;
+  background-color: #390a51;
+  font-size: 14px;
 }
 
-#listarPetsBtn:hover {
-  background-color: #e67e00;
-}
 
 #lista {
   margin-top: 25px;

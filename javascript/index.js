@@ -25,7 +25,7 @@ class Cadastro {
     const pet = petFactory.criarPet(nomePet, idadePet);
     this.pets.push(pet);
     this.salvarNoStorage("pets", this.pets);
-    alert("Cadastrado com sucesso!");
+    alert("Cadastrado com sucesso! 😍");
   }
 
   // Adiciona um novo dono e salva no localStorage
@@ -79,7 +79,7 @@ const lista = document.getElementById("lista");
 form.addEventListener("submit", function (e) {
   e.preventDefault(); // Impede o recarregamento da página
 
-  // Obtém os valores preenchidos no formulário
+  // Obtém os valores preenchidos 
   const nomeDono = document.getElementById("nomeDono").value;
   const dataDeNascimento = document.getElementById("dataDeNascimento").value;
   const email = document.getElementById("email").value;
@@ -138,7 +138,7 @@ function remover(index) {
   cadastro.removerDono(index);
   cadastro.removerPet(index);
   atualizarLista();
-  alert("Removido com sucesso!");
+  alert("Removido com sucesso! ✅");
 }
 
 // Lista apenas os donos cadastrados

@@ -1,43 +1,49 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
 <head>
   <meta charset="UTF-8">
-  <title>PetRegister - Controle de Donos e Pets</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Cadastro de Donos e Pets</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Importa os estilos da pasta CSS -->
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
   <div class="container">
+    <!-- Logo do projeto -->
     <div class="logo-group">
-      <img src="https://sdmntprnorthcentralus.oaiusercontent.com/files/00000000-6660-622f-917a-118a54a6837d/raw?se=2025-06-25T22%3A40%3A03Z&sp=r&sv=2024-08-04&sr=b&scid=e48cc275-a9b5-535a-a733-6a913c133b6a&skoid=71e8fa5c-90a9-4c17-827b-14c3005164d6&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2025-06-25T12%3A26%3A41Z&ske=2025-06-26T12%3A26%3A41Z&sks=b&skv=2024-08-04&sig=rdzL6pFmnKcs6nvds2oUW0/RevJMl0crC0qJgVstJZA%3D" alt="Cachorrinho" class="logo">
+      <img src="imagem/cachorrinho.png" class="logo" alt="Logo do projeto">
     </div>
 
-    <h1>🐾 PetRegister</h1>
-    <p class="subtitle">Cadastro de Donos e seus Pets</p>
+    <h1>Cadastro de Donos e Pets</h1>
+    <p class="subtitle">Gerencie os cadastros diretamente pelo navegador</p>
 
+    <!-- Formulário -->
     <form id="form">
-      <h2>👤 Dados do Dono</h2>
-      <input type="text" id="nomeDono" placeholder="Nome do dono" required>
-      <input type="date" id="dataDeNascimento" placeholder="Data de nascimento do dono" required>
-
-      <h2>🐶 Dados do Pet</h2>
-      <input type="text" id="nomePet" placeholder="Nome do pet" required>
-      <input type="number" id="idadePet" placeholder="Idade do pet" required>
-
-      <h2>📞 Contato</h2>
-      <input type="email" id="email" placeholder="E-mail do dono" required>
+      <h2>Dados do Dono</h2>
+      <input type="text" id="nomeDono" placeholder="Nome do Dono" required>
+      <input type="date" id="dataDeNascimento" required>
+      <input type="email" id="email" placeholder="Email" required>
       <input type="tel" id="telefone" placeholder="Telefone" required>
 
+      <h2>Dados do Pet</h2>
+      <input type="text" id="nomePet" placeholder="Nome do Pet" required>
+      <input type="number" id="idadePet" placeholder="Idade do Pet" required>
+
+      <!-- Botões -->
       <div class="buttons">
-        <button type="submit" id="cadastrar">Cadastrar</button>
+        <button type="submit">Cadastrar</button>
         <button type="button" id="listarDonosBtn">Listar Donos</button>
         <button type="button" id="listarPetsBtn">Listar Pets</button>
       </div>
     </form>
 
-    <h2>📋 Cadastros realizados</h2>
+    <!-- Área de exibição dos cadastros -->
     <div id="lista"></div>
   </div>
 
-  <script src="index.js"></script>
+  <!-- Importa o script JS da pasta javascript -->
+  <script src="javascript/index.js" defer></script>
+
 </body>
 </html>
