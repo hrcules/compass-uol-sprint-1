@@ -1,20 +1,22 @@
-<h1>📋 Projeto 1 (Sprint 1)</h1>
+<h1>📋 Projeto 1 (Sprint 1) — CRUD com JavaScript</h1>
 
-<p>Projeto da primeira <strong>sprint do Scholarship Compass UOL</strong> para formação em Inteligência Artificial para AWS.
+<p>Projeto desenvolvido na primeira <strong>sprint do Scholarship Compass UOL</strong> para formação em Inteligência Artificial na AWS.</p>
 
-<p>Essa aplicação vai permitir o cadastro, busca e remoção de pessoas usando <strong>JavaScript puro</strong>, salvando os dados no <strong>localStorage</strong> do navegador.</p>
+<p>Essa aplicação permite <strong>cadastrar, buscar, editar e remover pessoas</strong> utilizando apenas <strong>JavaScript puro</strong>, com os dados salvos no <strong>localStorage</strong> do navegador.</p>
 
 ---
 
 <h2>✅ Funcionalidades</h2>
 
 <ul>
-  <li>Cadastro de pessoa (nome, nascimento, telefone e email)</li>
-  <li>Busca por nome</li>
-  <li>Remoção por nome</li>
-  <li>Armazenamento local usando <code>localStorage</code></li>
-  <li>Interface simples e funcional</li>
+  <li><strong>✅ Cadastro de pessoa</strong> (nome, nascimento, telefone e email)</li>
+  <li><strong>🔍 Busca por nome</strong> (case-insensitive)</li>
+  <li><strong>✏️ Edição de pessoa</strong> com preenchimento automático do formulário</li>
+  <li><strong>🗑️ Remoção por ID</strong></li>
+  <li><strong>💾 Armazenamento local</strong> com <code>localStorage</code></li>
 </ul>
+
+<p>O projeto implementa todas as operações de um <strong>CRUD completo</strong> (Create, Read, Update, Delete), com interface limpa, funcional e responsiva.</p>
 
 ---
 
@@ -22,10 +24,10 @@
 
 <ol>
   <li>Clone o repositório ou baixe o projeto:
-    <pre><code>git clone &lt;https://github.com/Compass-pb-aws-2025-JUNHO/sprint-1-junho/tree/rudha-esmeraldo-de-sousa&gt;</code></pre>
+    <pre><code>git clone https://github.com/Compass-pb-aws-2025-JUNHO/sprint-1-junho/tree/rudha-esmeraldo-de-sousa</code></pre>
   </li>
   <li>Abra a pasta no VS Code</li>
-  <li>Acesse o arquivo <code>index.html</code> e use o <code>Live Server</code> ou arraste o arquivo para o navegador</li>
+  <li>Acesse o arquivo <code>index.html</code> e use a extensão <code>Live Server</code> (ou abra no navegador manualmente)</li>
 </ol>
 
 ---
@@ -34,11 +36,11 @@
 
 <pre><code>sprint-1-junho/
 ├── README.md               # Documentação do projeto
-├── index.html              # Arquivo principal da aplicação
-├── style.css               # Estilos aplicados da interface
-└── src/                    # Lógica
-    ├── factory.js          # Função para criar objetos Pessoa
-    └── script.js           # Cadastro, busca e remoção
+├── index.html              # Estrutura da interface
+├── style.css               # Estilo da aplicação
+└── src/
+    ├── factory.js          # Função para criar objetos pessoa
+    └── script.js           # Lógica de CRUD (cadastro, busca, edição, remoção)
 </code></pre>
 
 ---
@@ -51,11 +53,12 @@
 
 ---
 
-<h2>📌 Dificuldades</h2>
+<h2>📌 Desafios e Aprendizados</h2>
 
 <ul>
-  <li>Adaptação da lógica de Python para JavaScript, mas deu certo 👍</li>
-  <li>Entendimento inicial sobre <code>localStorage</code> e manipulação do DOM</li>
+  <li>Primeiro projeto solo em <strong>JavaScript</strong> (vindo de Python)</li>
+  <li>Aprendizado prático com <code>localStorage</code> e manipulação de DOM</li>
+  <li>Implementação da lógica de <strong>edição dinâmica</strong> usando ID</li>
 </ul>
 
 ---
@@ -63,12 +66,14 @@
 <h2>💡 Observações</h2>
 
 <ul>
-  <li>O projeto foi desenvolvido com foco em <strong>simplicidade e clareza</strong>, sem frameworks ou bibliotecas externas. Eu busquei ser bastante objetivo</li>
+  <li>Projeto feito sem frameworks ou bibliotecas externas</li>
+  <li>Código limpo, comentado e semântico</li>
+  <li>Estilo visual simples, responsivo e moderno</li>
 </ul>
 
 ---
 
-<h2>🧪 Tecnologias usadas</h2>
+<h2>🧪 Tecnologias utilizadas</h2>
 
 <ul>
   <li>HTML5</li>
