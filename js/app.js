@@ -41,7 +41,7 @@ const cadastro = {
   },
 };
 
-// regras e logicas pra aparecer erros no formulário
+// regras e logicas pra aparecer erros nogit  formulário
 const interface = {
   iniciar: function () {
     this.atualizarTabela();
@@ -156,4 +156,21 @@ const interface = {
 
 window.onload = function () {
   interface.iniciar();
+  // logica do telefone, pois estava aceitando mais de 11 digitos
+  document.getElementById("telefone").addEventListener("input", function (e) {
+    let value = e.target.value.replace(/\D/g, "");
+    if (value.length > 11) value = value.substring(0, 11);
+
+    const totalDigits = value.length;
+
+    if (totalDigits > 10) {
+      value = value.replace(/(\d{2})(\d{5})(\d{4})/, "($1) $2-$3");
+    } else if (totalDigits > 6) {
+      value = value.replace(/(\d{2})(\d{4})(\d{0,4})/, "($1) $2-$3");
+    } else if (totalDigits > 2) {
+      value = value.replace(/(\d{2})(\d{0,5})/, "($1) $2");
+    }
+
+    e.target.value = value;
+  });
 };
