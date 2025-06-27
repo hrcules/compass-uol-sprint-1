@@ -13,3 +13,10 @@ function criarPessoa(nome,dataNascimento,telefone,email){
         email
     }
 }
+
+function salvarPessoa(pessoa){
+    const pessoas=buscarPessoa();
+    pessoas.push(pessoa);
+    localStorage.setItem('cadastros',JSON.stringify(pessoas));
+    console.log('Pessoa salva: ', pessoa);
+}
