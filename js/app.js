@@ -1,3 +1,4 @@
+// validação de formulários, evitar erros do usuario
 const validacoes = {
   nome: {
     regex: /^[a-zA-ZÀ-ÿ\s]{5,}$/,
@@ -13,7 +14,7 @@ const validacoes = {
     opcional: true,
   },
 };
-
+// localStorage
 const cadastro = {
   salvar: function (dados) {
     const todos = this.pegarTodos();
@@ -39,7 +40,7 @@ const cadastro = {
     );
   },
 };
-
+// regras e logicas pra aparecer erros no formulário
 const interface = {
   iniciar: function () {
     console.log("App iniciado.");
@@ -156,7 +157,7 @@ const interface = {
 
 window.onload = function () {
   interface.iniciar();
-
+  // logica do telefone, pois estava aceitando mais de 11 digitos
   document.getElementById("telefone").addEventListener("input", function (e) {
     let value = e.target.value.replace(/\D/g, "");
     if (value.length > 11) value = value.substring(0, 11);
