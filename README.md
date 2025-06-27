@@ -1,4 +1,4 @@
-<h1>📋 Projeto 1 (Sprint 1) - Artificial IntelligenceAdd commentMore actions</h1>
+<h1>📋 Projeto 1 (Sprint 1)</h1>
 
 <p>Projeto da primeira <strong>sprint do Scholarship Compass UOL</strong> para formação em Inteligência Artificial para AWS.
 
