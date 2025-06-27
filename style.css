@@ -1,0 +1,154 @@
+body {
+  font-family: Arial, sans-serif;
+  background: rgb(105, 105, 105);
+  margin: 0;
+  padding: 20px;
+}
+
+.container {
+  background: rgb(255, 255, 255);
+  padding: 30px;
+  max-width: 900px;
+  margin: auto;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+  height: 570px; 
+  line-height: 0.7;
+}
+
+label {
+  display: block;
+  margin-top: 10px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 8px;
+  margin: 4px 0 10px;
+  border: 1px solid rgb(204, 204, 204);
+  border-radius: 4px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+.botoes {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  padding: 10px 20px;
+  background-color: rgb(2, 132, 199); 
+  color: rgb(255, 255, 255);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background-color: rgb(3, 105, 161);
+}
+
+.btn-verde, 
+#btn-anterior, 
+#btn-proximo {
+  background-color: rgb(0, 128, 0);
+}
+
+.btn-verde:hover, 
+#btn-anterior:hover, 
+#btn-proximo:hover {
+  background-color: rgb(0, 100, 0);
+}
+
+.btn-excluir {
+  background-color: rgb(220, 53, 69);
+  padding: 6px 14px;
+  border: none;
+  border-radius: 5px;
+  color: rgb(255, 255, 255);
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-excluir:hover {
+  background-color: rgb(180, 40, 55);
+}
+
+.btn-acao {
+  background-color: rgb(99, 102, 241);
+  padding: 6px 14px;
+  border: none;
+  border-radius: 5px;
+  color: rgb(255, 255, 255);
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-acao:hover {
+  background-color: rgb(67, 56, 202);
+}
+
+.hidden {
+  display: none;
+}
+
+.mensagem-sucesso {
+  color: rgb(0, 128, 0);
+  font-weight: bold;
+  margin-top: 15px;
+  text-align: center;
+  line-height: 0.1;
+}
+
+#tabela-usuarios {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+#tabela-usuarios th,
+#tabela-usuarios td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid rgb(221, 221, 221);
+}
+
+.acoes {
+  display: flex;
+  gap: 10px;
+}
+
+span {
+  color: rgb(255, 0, 0);
+}
+
+.botoes.esquerda-direita {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.botoes.centralizado {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.botoes.linha-completa {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.botoes.linha-completa button:nth-child(2) {
+  margin: 0 auto;
+}

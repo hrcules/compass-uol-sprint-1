@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cadastro</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Cadastramento de usuários</h1>
+    <form id="form-cadastro">
+      <label>Nome<span>*</span></label>
+      <input type="text" id="nome" placeholder="Digite seu nome" required/>
+
+      <label>Email<span>*</span></label> 
+      <input type="email" id="email" placeholder="Digite seu email" required />
+
+      <label>Celular<span>*</span></label>
+      <input type="text" id="celular" placeholder="Digite seu celular" required />
+
+      <label>CPF<span>*</span></label> 
+      <input type="text" id="cpf" placeholder="Digite seu CPF" required />
+
+      <label>Data de Nascimento<span>*</span></label>
+      <input type="date" id="dataNascimento" required />
+
+      <label>Gênero</label>
+      <select id="genero">
+        <option value="">Selecione seu gênero</option>
+        <option value="Feminino">Feminino</option>
+        <option value="Masculino">Masculino</option>
+        <option value="Outro">Outro</option>
+      </select>
+      <input type="text" id="generoOutro" class="hidden"/>
+
+      <div class="botoes esquerda-direita">
+        <button type="button" onclick="window.location.href='visualizar.html'">Visualizar Cadastros</button>
+        <button type="submit">Salvar</button>
+      </div>
+      
+    </form>
+    <div id="mensagem" class="mensagem-sucesso" style="display:none;"></div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
