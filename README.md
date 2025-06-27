@@ -3,7 +3,7 @@
 Sistema simples de cadastro de pessoas, com formulário HTML, estilização por meio de CSS e manipulação de dados em JavaScript. Os dados são armazenados diretamente no `localStorage` do navegador, permitindo o usuário criar, consultar e remover cadastros de forma prática.
 
 ## Autor
-Desenvolvido por Júlio César Morais Sátyro.
+Júlio César Morais Sátyro.
 
 ## Funcionalidades
 
