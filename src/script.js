@@ -8,7 +8,9 @@ const botaoBuscar = document.querySelector('#botao-buscar');
 const divResultado = document.querySelector('#resultado');
 const botaoRemover = document.querySelector('#botao-remover');
 
-// adiciona evento para o envio do formulário de CADASTRO
+let idEditando = null; // Essa variável controla se o formulário está no modo "editar"
+
+// adiciona evento para o envio do formulário de CADASTRO ou EDIÇÂO
 formulario.addEventListener('submit', function (evento) {
     evento.preventDefault(); // evita que a página recarregue
 
@@ -23,9 +25,45 @@ formulario.addEventListener('submit', function (evento) {
         alert('Por favor, preencha todos os campos!');
         return;
     }
+    
+    // atualizando uma cliente
+    if (idEditando) {
+        const cadastros = JSON.parse(localStorage.getItem('cadastros')) || [];
+        const index = cadastros.findIndex(p => p.id === idEditando);
+
+        // caso encontrou a pessoa no array
+        if (index !== -1) {
+            // atualiza os dados
+            cadastros[index].nome = nome;
+            cadastros[index].nascimento = nascimento;
+            cadastros[index].telefone = telefone;
+            cadastros[index].email = email;
+
+            // salva o array atualizado lá no localStorage
+            localStorage.setItem('cadastros', JSON.stringify(cadastros));
+            alert('Cadastro atualizado com sucesso!');
+
+            console.log('✅ Cadastro editado e salvo no localStorage:', cadastros[index]);
+        }
+
+        // reseta o estado de edição
+        idEditando = null;
+
+        //reseta o botão de cadastro
+        const botaoSubmit = formulario.querySelector('button[type="submit"]');
+        botaoSubmit.textContent = 'Cadastrar';
+
+        // limpa o formulário e os resultados da busca
+        formulario.reset();
+        divResultado.innerHTML = '';
+
+        // finalizar a execução
+        return;
+    }
 
     // cria um novo objeto pessoa com a Factory
     const novaPessoa = criarPessoa(nome, nascimento, telefone, email);
+    
     console.log('✅ nova pessoa criada:', novaPessoa);
 
     // recupera os cadastros já salvos ou inicia um array vazio se não houver
@@ -67,17 +105,19 @@ botaoBuscar.addEventListener('click', function () {
     // mostra os resultados encontrados
     if (resultados.length > 0) {
         resultados.forEach(function (pessoa) {
-        const bloco = document.createElement('div');
-        bloco.innerHTML = `
-            <p><strong>ID:</strong> ${pessoa.id}</p>
-            <p><strong>Nome:</strong> ${pessoa.nome}</p>
-            <p><strong>Nascimento:</strong> ${pessoa.nascimento}</p>
-            <p><strong>Telefone:</strong> ${pessoa.telefone}</p>
-            <p><strong>Email:</strong> ${pessoa.email}</p>
-            <hr>
-        `;
-        divResultado.appendChild(bloco);
+            const bloco = document.createElement('div');
+            bloco.innerHTML = `
+                <p><strong>ID:</strong> ${pessoa.id}</p>
+                <p><strong>Nome:</strong> ${pessoa.nome}</p>
+                <p><strong>Nascimento:</strong> ${pessoa.nascimento}</p>
+                <p><strong>Telefone:</strong> ${pessoa.telefone}</p>
+                <p><strong>Email:</strong> ${pessoa.email}</p>
+                <button onclick='editarPessoa(${pessoa.id})'>Editar</button>
+                <hr>
+            `;
+            divResultado.appendChild(bloco);
         });
+
     } else {
         divResultado.innerHTML = '<p>Nenhuma pessoa encontrada com esse nome.</p>';
     }
@@ -107,7 +147,7 @@ botaoRemover.addEventListener('click', function () {
         return pessoa.id.toString() !== idRemover;
     });
 
-    console.log(`Total antes: ${cadastros.length}, depois: ${cadastrosAtualizados.length}`);
+    console.log(`✅ Total antes: ${cadastros.length}, depois: ${cadastrosAtualizados.length}`);
 
     // verifica se o array foi alterado, se nada foi removido, significa que não havia pessoa com o ID
     if (cadastros.length === cadastrosAtualizados.length) {
@@ -123,4 +163,28 @@ botaoRemover.addEventListener('click', function () {
     divResultado.innerHTML = '';
 });
 
+function editarPessoa(id) {
 
+    console.log('✅ Edição com o ID:', id);
+
+    const cadastros = JSON.parse(localStorage.getItem('cadastros')) || [];
+    const pessoa = cadastros.find(p => p.id === id);
+
+    if (!pessoa) {
+        alert('Pessoa não encontrada!');
+        return;
+    }
+
+    // Preenche os campos com os dados da pessoa encontrada
+    campoNome.value = pessoa.nome;
+    campoNascimento.value = pessoa.nascimento;
+    campoTelefone.value = pessoa.telefone;
+    campoEmail.value = pessoa.email;
+
+    // armazena o ID da pessoa sendo editada para uso
+    idEditando = id;
+
+    // Muda o botão para "Atualizar"
+    const botaoSubmit = formulario.querySelector('button[type="submit"]');
+    botaoSubmit.textContent = 'Atualizar';
+}
