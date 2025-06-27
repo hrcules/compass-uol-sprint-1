@@ -49,3 +49,7 @@ function removerPessoa(id){
     localStorage.setItem('cadastros',JSON.stringify(pessoas));
     mostrarPessoa();
 }
+
+document.addEventListener('DOMContentLoaded',()=>{
+    mostrarPessoa();
+})
