@@ -75,7 +75,6 @@ deletar.addEventListener("click", () => {
   atualizarVisual();
 });
 
-
 function atualizarVisual() {
   // Busca todos os cadastros salvos
   const cadastros = getCadastros();
