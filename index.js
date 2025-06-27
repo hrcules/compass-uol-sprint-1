@@ -36,6 +36,7 @@ function register(){
         cadastro.createIn = cadastros[indexEdicao].createIn;
         cadastros[indexEdicao] = cadastro;
         alert("Cadastro atualizado com sucesso");
+        indexEdicao = null;
     }else {
         cadastros.push(cadastro);
         alert("Cadastro realizado com sucesso!")
