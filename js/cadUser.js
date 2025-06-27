@@ -9,7 +9,6 @@ form.addEventListener('submit',(x) =>{
     const telefone=document.getElementById('telefone');
     const email=document.getElementById('email');
 
-
     function emailValido(email) {
     const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return regex.test(email);
@@ -19,4 +18,16 @@ form.addEventListener('submit',(x) =>{
     const regex = /^\(?\d{2}\)?[\s-]?\d{4,5}-?\d{4}$/;
     return regex.test(telefone);
     }
+
+    if(!emailValido(email.value)){
+    alert("Email Invalido.");
+    return;
+    }
+
+    if(!telefoneValido(telefone.value)){
+    alert("Telefone invalido. Use o formato correto ex: (xx)xxxx-xxxx");
+    return;
+    }
+
+
 });
