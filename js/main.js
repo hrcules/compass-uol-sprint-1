@@ -26,6 +26,8 @@ const resultadoConsulta = document.querySelector("#resultado-consulta");
 const inputDeletar = document.querySelector("#input-deletar");
 const botaoDeletar = document.querySelector("#btn-deletar");
 const resultadoDelecao = document.querySelector("#resultado-delecao");
+const botaoListar = document.querySelector("#btn-listar");
+const resultadoListagem = document.querySelector("#resultado-listagem");
 
 // Cadastrar Dados
 form.addEventListener('submit', e => {
@@ -92,3 +94,32 @@ botaoDeletar.addEventListener("click", () => {
   msg.innerHTML = `Usuário <strong>${usuario.nome}</strong> foi removido com sucesso.`;
   resultadoDelecao.appendChild(msg);
 });
+
+// Listar Todos Usuários
+function listarTodosUsuarios() {
+  resultadoListagem.innerHTML = "";
+  const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+
+  if (usuarios.length === 0) {
+    resultadoListagem.textContent = "Nenhum usuário cadastrado.";
+    return;
+  }
+
+  usuarios.forEach((usuario, index) => {
+    const container = document.createElement("div");
+    container.classList.add("usuario-card");
+
+    const numero = document.createElement("h4");
+    numero.textContent = `Usuário ${index + 1}`;
+    container.appendChild(numero);
+
+    container.appendChild(formatarExibicaoDados("Nome", usuario.nome));
+    container.appendChild(formatarExibicaoDados("Data de Nascimento", usuario.dataNascimento));
+    container.appendChild(formatarExibicaoDados("Telefone", usuario.telefone));
+    container.appendChild(formatarExibicaoDados("Email", usuario.email));
+
+    resultadoListagem.appendChild(container);
+  });
+}
+
+botaoListar.addEventListener("click", listarTodosUsuarios);
