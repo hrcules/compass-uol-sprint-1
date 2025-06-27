@@ -32,29 +32,12 @@ A solução foi utilizar Flexbox para organizar as seções lado a lado em telas
 ## Como Executar o Projeto Localmente
 Siga os passos abaixo para rodar o sistema em sua máquina local:
 
-1. Clonar o Repositório
-Se você ainda não tem o projeto, abra o terminal ou prompt de comando e execute:
+1. Clone o repositório;
+2. Abra o projeto em uma IDE ou editor de código, como o Visual Studio Code;
+3. Abra o terminal integrado e navegue até a pasta do projeto;
+4. Execute o projeto com o Live Server;
 
-git clone https://github.com/seu-usuario/seu-repositorio.git
-Substitua seu-usuario/seu-repositorio pela URL correta do seu repositório no GitHub.
-
-2. Abrir no Visual Studio Code
-Acesse a pasta do projeto clonado e abra com o VS Code:
-
-cd nome-da-pasta
-
-3. Rodar com Live Server
-Se ainda não tiver o Live Server instalado, siga os passos:
-
-No VS Code, vá até a aba Extensões;
-
-Procure por "Live Server" e instale;
-
-No explorador de arquivos do VS Code, clique com o botão direito sobre o arquivo index.html;
-
-Selecione "Open with Live Server";
-
-O navegador será aberto automaticamente com o sistema em execução.
+O navegador abrirá automaticamente com o sistema em funcionamento.
 
 ## Tecnologias Utilizadas
 1. JavaScript  
