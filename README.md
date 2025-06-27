@@ -8,12 +8,19 @@ O projeto consistiu no desenvolvimento de uma aplicação web para cadastro e ge
 # 📁 ESTRUTURA DE PASTAS
 
 ├── 📁 css/                  → Estilos visuais da aplicação
+
 │   └── style.css            → Layout, cores, responsividade e modais
+
 ├── 📁 Js/           → Contém arquivo responsável pela lógica do sistema
+
 │   └── index.js            → Contém toda a lógica de cadastro, exclusão, busca e função criarPessoa() (Padrão Factory)
+
 ├── 📁 html/  
+
 │   └── index.html  → Estrutura principal da interface e integração com JS/CSS
+
 ├── .gitignore               → Define quais pastas e arquivos o Git deve ignorar.
+
 └── README.md                → Documento de apresentação e explicação do projeto
 
 ***
