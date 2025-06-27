@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Consulta de Usuário</title>
+        <link rel="stylesheet" href="css/style.css" />
+    </head>
+    <body>
+        <main id="form_container">
+            <header id="form_header">
+                <h1 id="form_title">Consulta de Usuário</h1>
+            </header>
+            <form id="consulta_form">
+                <div id="input_container">
+                    <div class="input-box">
+                        <label for="search_email" class="form-label">Pesquisar por E-mail</label>
+                        <div class="input-field">
+                            <input
+                                type="email"
+                                name="search_email"
+                                id="search_email"
+                                class="form-control"
+                                placeholder="Digite o e-mail do usuário"
+                                required
+                            />
+                            <i class="fa-regular fa-envelope"></i>
+                        </div>
+                    </div>
+                </div>
+                <div id="button-group">
+                    <button type="submit" class="btn-default">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        Consultar Usuário
+                    </button>
+                    <button
+                        type="button"
+                        class="btn-default"
+                        onclick="window.location.href='index.html'"
+                    >
+                        <i class="fa-solid fa-arrow-left"></i>
+                        Voltar ao Cadastro
+                    </button>
+                </div>
+            </form>
+            <div id="search_result"></div>
+        </main>
+        <script src="js/index.js"></script>
+    </body>
+</html>
