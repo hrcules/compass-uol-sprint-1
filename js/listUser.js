@@ -42,3 +42,10 @@ function mostrarPessoa() {
         `;
     });
 }
+
+function removerPessoa(id){
+    let pessoas= buscarPessoa();
+    pessoas=pessoas.filter(p=>p.id !==id);
+    localStorage.setItem('cadastros',JSON.stringify(pessoas));
+    mostrarPessoa();
+}
