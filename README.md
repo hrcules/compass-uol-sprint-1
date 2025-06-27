@@ -10,6 +10,7 @@ O objetivo principal é consolidar conhecimentos iniciais de desenvolvimento web
 
 📁 ESTRUTURA DE PASTAS
 
+```basht
 ├── 📁 CSS/                  → Estilos visuais da aplicação
 │   └── style.css            → Layout, cores, responsividade e modais
 │ 
@@ -32,7 +33,7 @@ O objetivo principal é consolidar conhecimentos iniciais de desenvolvimento web
 ├── .gitignore               → Define quais pastas e arquivos o Git deve ignorar.
 ├── index.html               → Estrutura principal da interface e integração com JS/CSS
 └── README.md                → Documento de apresentação e explicação do projeto
-
+```
 ***
 
 ## ⚙️ FUNCIONALIDADES IMPLEMENTADA
