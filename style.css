@@ -13,22 +13,22 @@ main {
     max-width: 600px;
     margin: 100px auto;
     padding: 30px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 2px 30px rgba(0, 0, 0, 0.25); /* sombra ao redor do container */
 }
 
 /* títulos */
 h1, h2 {
     margin-bottom: 15px;
     text-align: center;
-    color: #2e2e2e; /* cinza bem escuro para melhor contraste */
+    color: #141414; /* cinza bem escuro para melhor contraste */
 }
 
 /* formulário */
 form {
     display: flex;
+    flex-direction: column;
     gap: 10px;
     margin-bottom: 20px;
-    flex-direction: column;
 }
 
 /* labels e inputs */
@@ -37,13 +37,15 @@ label {
     color: #2e2e2e;
 }
 
-input { 
+input {
+    width: 100%;
     font-size: 1rem;
     padding: 10px;
     border-radius: 10px;
-    border: 1px solid #cccccc; /* tom mais suave */
+    border: 1px solid #b4b4b4; /* tom mais suave */
     background-color: #ffffff;
-    color: #333333;
+    color: #000000;
+    box-sizing: border-box; /* vai impedir que padding fique quebrando o layout */
 }
 
 input:focus {
@@ -60,23 +62,23 @@ button {
     cursor: pointer;
     border-radius: 10px;
     background-color: #ff9800; /* laranja principal */
-    transition: background-color 0.3s;
+    transition: background-color 0.3s; /* suaviza a transição no hover */
 }
 
 button:hover {
     background-color: #fb8c00; /* laranja escuro no hover */
 }
 
+/* grupo dos botões de consulta */
 #botoes-consulta {
-  display: flex;
-  gap: 15px;
-  margin-top: 10px;
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
 }
 
 #botoes-consulta button {
-  flex: 1;
+    flex: 1; /* para que os botões ocupem a mesma largura */
 }
-
 
 /* resultado da busca */
 #resultado {
@@ -91,12 +93,13 @@ button:hover {
 #resultado div {
     margin-bottom: 10px;
     padding-bottom: 10px;
+    /* Espaçamento para os blocos de resultado */
 }
 
 /* responsividade */
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     main {
-        padding: 10px;
-        margin: 20px;
+        padding: 20px;
+        margin: 30px;
     }
 }
