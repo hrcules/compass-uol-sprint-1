@@ -66,14 +66,20 @@ function atualizarLista(filtro = '') {
 }
 
 function cadastrarPessoa(nome, dataNascimento, telefone, email) {
-    const novaPessoa = criarPessoa(nome, dataNascimento, telefone, email);
-    const pessoas = lerLocalStorage();
-    pessoas.push(novaPessoa);
-    salvarLocalStorage(pessoas);
+    try{
+        const novaPessoa = criarPessoa(nome, dataNascimento, telefone, email);
+        const pessoas = lerLocalStorage();
+        pessoas.push(novaPessoa);
+        salvarLocalStorage(pessoas);
     
-    formCadastro.reset();
-    atualizarLista();
-    exibirMensagem("Pessoa cadastrada com sucesso!");
+        formCadastro.reset();
+        atualizarLista();
+        exibirMensagem("Pessoa cadastrada com sucesso!");
+        
+    } catch (erro) {
+        console.error("Erro ao criar pessoa:", erro.message);
+        exibirMensagem("Erro ao cadastrar: " + erro.message);
+    }
 }
 
 function excluirPessoa(id) {
