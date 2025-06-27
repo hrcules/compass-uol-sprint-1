@@ -1,64 +1,56 @@
-# Projeto 1 (Sprint 1) - Artificial Intelligence
+# 🚀 Cadastro de Usuários com LocalStorage
 
-Avaliação da primeira sprint do Scholarship Compass UOL para formação em Inteligência Artificial para AWS.
+Este é um projeto desenvolvido para a primeira sprint do **Scholarship Compass UOL para formação em Inteligência Artificial para AWS**.
 
-***
+Trata-se de uma aplicação web para o cadastro e gerenciamento de usuários, construída inteiramente com **HTML, CSS e JavaScript puro**. A principal característica do projeto é a persistência dos dados no navegador, utilizando a Web Storage API (`localStorage`), o que garante que as informações dos usuários não se percam ao recarregar a página.
 
-## Execução (Código Fonte)
+## ✨ Funcionalidades
 
-Faça um sistema em JavaScript para armazenamento de dados cadastrais.
+O sistema permite realizar as operações básicas de um CRUD (Create, Read, Update, Delete) de forma simples e intuitiva:
 
-**Especificações**:
+- **📝 Cadastro de Usuários:** Adicione novos usuários através de um formulário simples e validado.
+- **💾 Persistência de Dados:** As informações são salvas no `localStorage` do navegador, garantindo que os dados não se percam entre as sessões.
+- **🗑️ Deleção de Usuários:** Remova usuários da lista com um único clique no botão "Excluir".
+- **🔍 Busca por Nome:** Filtre a lista de usuários de forma eficiente clicando no botão "Buscar" para encontrar uma pessoa específica.
 
-Passo a passo para iniciar o projeto:
+## 🛠️ Tecnologias e Conceitos Aplicados
 
-1. Clone o repositório;
-2. Substitua o arquivo README.md, colocando sua própria versão;
-3. Crie a branch para subir seu código;
-4. Faça um arquivo html simples para manipular os dados no cadastro;
-5. Desenvolva sua solução colocando seu programa em arquivo.js;
-6. Projete o cadastro utilizando o padrão [Factory](https://medium.com/@nile.bits/javascript-factory-design-pattern-a-comprehensive-guide-9266b726ee5c);
-7. Os dados mínimos de cadastro são: nome, data de nascimento, telefone e email;
-8. Armazene o cadastro aplicando [localStorage](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Client-side_web_APIs/Client-side_storage#storing_simple_data_%E2%80%94_web_storage), com base [neste código](https://github.com/mdn/learning-area/tree/main/javascript/apis/client-side-storage/web-storage) ;
-9. Devem ser permitidas no mínimo as operações de criação, consulta e deleção dos dados de uma pessoa;
-10. À medida que for testando o código na máquina local, suba os arquivos no GitHub;
-11. Ao escrever o comentário do commit, utilize os [Commits Semânticos](https://blog.geekhunter.com.br/o-que-e-commit-e-como-usar-commits-semanticos/) .
+Este projeto foi construído com as seguintes tecnologias e conceitos do desenvolvimento web front-end:
 
-*Dica 1: lembre de adicionar debug (com console.log()) no seu código para ajudá-lo a identificar e corrigir erros.*
+- **HTML5:** Para a estruturação semântica do conteúdo.
+- **CSS3:** Para a estilização e criação de um layout moderno e responsivo, utilizando `Flexbox`.
+- **JavaScript (ES6+):** Para toda a lógica da aplicação, manipulação do DOM e interatividade.
+- **Web Storage API (`localStorage`):** Para o armazenamento de dados no lado do cliente.
+- **Padrão de Projeto `Factory`:** Utilizado na função `createUser` para a criação de objetos de usuário de forma organizada.
+- **Design Responsivo:** A interface se adapta a diferentes tamanhos de tela.
 
-*Dica 2: Além do link de referência do localStorage, há vídeos como estes:*
+## ⚙️ Como Executar o Projeto
 
-* [Como gravar dados](https://youtu.be/DvSAbX9o7Uo?feature=shared)
-* [Como ler dados](https://youtu.be/IP30D8KqeNE?feature=shared)
-* [Como atualizar e remover dados](https://youtu.be/26zf4Gc4sT4?feature=shared)
+Para rodar esta aplicação em sua máquina local, você precisará do **Visual Studio Code** e da extensão **Live Server**.
 
-***
+Siga os passos abaixo:
 
-## O que será avaliado?
+1.  **Clone o repositório** para a sua máquina:
 
-* Código em JavaScript, conforme proposta;
-* Execução das atividades na ordem proposta;
-* Organização geral do código fonte:
-  * Estrutura de pastas;
-  * Estrutura da logica de negócio;
-  * Otimização do código fonte (evitar duplicações de código);
-* Objetividade do README.md.
+    ```bash
+    git clone https://github.com/Compass-pb-aws-2025-JUNHO/sprint-1-junho.git
+    ```
 
-***
+2.  **Abra a pasta** do projeto no Visual Studio Code.
 
-## Entrega
+3.  **Instale a extensão Live Server**, caso ainda não a tenha. Você pode encontrá-la na aba de Extensões (Ctrl+Shift+X) do VS Code.
 
-* Seguir a regra: **o trabalho deve ser individual**;
-* Criar uma branch no repositório com o formato nome-sobrenome (Exemplo: daiane-santos);
-* Subir o trabalho na branch com um README.md:
-  * documentar detalhes sobre como a avaliação foi desenvolvida;
-  * apresentar as dificuldades conhecidas;
-  * explicar como utilizar o sistema;
-  * colocar o autor;
-* 🔨 colocar o código fonte desenvolvido (observar estruturas de pastas);
-* O prazo e o repositório de entrega estão descritos nas **Informações** iniciais do curso no [AIR Learning](<https://learning.compass.uol/>).
+4.  Com o projeto aberto, clique com o **botão direito** no arquivo `index.html`.
 
-***
+5.  No menu de contexto, selecione a opção **"Open with Live Server"**.
 
-## Vídeo
-Seguir o modelo presente na página **Projeto 1** na seção _Entrega de vídeos_ do curso no [AIR Learning](<https://learning.compass.uol/>).
+6.  Pronto! A aplicação será aberta automaticamente em uma nova aba do seu navegador padrão.
+
+---
+
+## 👨‍💻 Autor
+
+Desenvolvido por Hércules da Costa.
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/hrcules/)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/hrcules)
