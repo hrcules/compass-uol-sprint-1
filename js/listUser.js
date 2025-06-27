@@ -20,3 +20,8 @@ function salvarPessoa(pessoa){
     localStorage.setItem('cadastros',JSON.stringify(pessoas));
     console.log('Pessoa salva: ', pessoa);
 }
+
+function buscarPessoa(){
+    const dados= JSON.parse(localStorage.getItem('cadastros')) || [];
+    return dados.filter(pessoa=>pessoa && pessoa.nome);
+}
