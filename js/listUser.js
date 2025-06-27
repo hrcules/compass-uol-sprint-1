@@ -25,3 +25,20 @@ function buscarPessoa(){
     const dados= JSON.parse(localStorage.getItem('cadastros')) || [];
     return dados.filter(pessoa=>pessoa && pessoa.nome);
 }
+
+function mostrarPessoa() {
+    const tabela = document.getElementById('list-User');
+    tabela.innerHTML = '';
+    buscarPessoa().forEach(pessoa => {
+        tabela.innerHTML += `
+            <tr>
+                <td>${pessoa.id}</td>
+                <td>${pessoa.nome}</td>
+                <td>${pessoa.dataNascimento}</td>
+                <td>${pessoa.telefone}</td>
+                <td>${pessoa.email}</td>
+                <td><button class="btn-excluir" onclick="removerPessoa(${pessoa.id})">Remover</button></td>
+            </tr>
+        `;
+    });
+}
