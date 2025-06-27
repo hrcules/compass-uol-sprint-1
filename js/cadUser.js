@@ -35,9 +35,8 @@ form.addEventListener('submit',(x) =>{
         telefone.value,
         email.value
     );
-
+    
     salvarPessoa(novaPessoa);
     mostrarPessoa();
     form.reset();
-
 });
