@@ -1,0 +1,7 @@
+body{
+    background-image: url('../img/background.jpg');
+    background-size:cover;
+    height: 100vh; 
+    font-family:'Roboto', sans-serif;
+    padding:20px;
+}
