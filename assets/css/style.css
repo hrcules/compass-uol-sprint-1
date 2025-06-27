@@ -93,3 +93,30 @@ form button:hover{
     box-shadow: 0 0 12px white;
     flex: 1;
 }
+
+table{
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+thead th{
+    padding: 12px;
+    text-align: left;
+    font-weight: bold;
+    font-size: 14px;
+    border-bottom: 1px solid #ccc;
+}
+
+tbody td{
+    padding: 12px 8px;
+    border-bottom: 1px solid #ccc;
+    font-size: 14px;
+    word-break: break-word;
+    color:black
+}
+
+tbody tr:hover{
+    background-color: #696969;
+  transition: 0.3s;
+}
