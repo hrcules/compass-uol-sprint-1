@@ -15,12 +15,8 @@ Tecnologias Utilizadas
   Possuí algumas dificuldades em manter o código atualizado ao GitHub, confesso que não utilizo muito a ferramenta, costumo desenvolver meus projetos na máquina local e em alguma plataforma em nuvem como backup, como não tive nenhuma vivência em empresa, costumava ser me suficiente.
 
 # 3 - Sobre a utilização: 
-  Clone o repositório para a sua máquina local:
-  git clone https://github.com/seu-usuario/seu-repositorio.git
-
-  Navegue até a pasta do projeto:
-  cd nome-da-pasta-do-projeto
-
+  Clone o repositório para a sua máquina local;
+  Navegue até a pasta do projeto;
   Abra o arquivo index.html no seu navegador de preferência.
 
 # 4 - Estrutura do Projeto
