@@ -4,3 +4,12 @@ function getNextid(){
     localStorage.setItem('idNumber',id);
     return id;
 }
+
+function criarPessoa(nome,dataNascimento,telefone,email){
+    return {id: getNextid(),
+        nome,
+        dataNascimento,
+        telefone,
+        email
+    }
+}
