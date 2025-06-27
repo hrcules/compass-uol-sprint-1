@@ -25,17 +25,15 @@ Júlio César Morais Sátyro.
 
 1. Clone este repositório:
 
-   ```bash
    git clone https://github.com/Compass-pb-aws-2025-JUNHO/sprint-1-junho.git
    ```
 2. Acesse a pasta do projeto:
 
-   ```bash
    cd nome-da-pasta
    ```
 3. Abra no VS Code:
 
-   ```bash
+   
    code .
    ```
 4. Abra o arquivo `index.html` em um navegador para visualizar e testar o sistema.
