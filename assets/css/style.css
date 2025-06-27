@@ -82,3 +82,14 @@ form button:hover{
     padding: 1rem;
     
 }
+
+.list{
+    background-color: rgb(221, 221, 221);
+    border-radius: 12px;
+    padding: 20px;
+    max-width: 800px;
+    overflow-y: auto;
+    max-height: 400px;
+    box-shadow: 0 0 12px white;
+    flex: 1;
+}
