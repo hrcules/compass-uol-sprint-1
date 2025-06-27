@@ -120,3 +120,16 @@ tbody tr:hover{
     background-color: #696969;
   transition: 0.3s;
 }
+
+.btn-excluir {
+  background-color: grey;
+  color: white;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-excluir:hover {
+  background-color: #555555;
+}
