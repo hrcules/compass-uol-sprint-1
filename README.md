@@ -1,6 +1,6 @@
-# Projeto para a primeira sprint da trilha de AWS & Data
+# Projeto para a primeira sprint da trilha de AWS & IA
 
-Projeto desenvolvido por Lucas Marcelino em *JavaScript* como parte da *primeira sprint* da trilha *AWS and Data* da *Compass UOL*.
+Projeto desenvolvido por Lucas Marcelino em *JavaScript* como parte da *primeira sprint* da trilha *AWS & IA* da *Compass UOL*.
 
 ## Funcionalidades
 
