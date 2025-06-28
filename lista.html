@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Lista de Pessoas</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <div class="container lista-container">
+    <div class="lista-header">
+      <h2>Lista de Pessoas Cadastradas</h2>
+      <button id="btnVoltar" class="btn-voltar"> Voltar para Cadastro</button>
+    </div>
+
+  
+    <div class="busca-container">
+      <input type="text" id="buscaInput" placeholder="Buscar por nome, email..." />
+    </div>
+
+    <ul id="listaPessoas" class="lista-pessoas">
+     
+    </ul>
+  </div>
+
+ <script src="js/lista.js"></script>
+  <script>
+    document.getElementById('btnVoltar').addEventListener('click', () => {
+      window.location.href = 'index.html';
+    });
+  </script>
+
+</body>
+</html>
