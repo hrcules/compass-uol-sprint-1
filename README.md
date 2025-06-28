@@ -58,7 +58,7 @@ Página 2
 ## Como executar esse projeto
 ```bash 
 #Clone o repositório (ou baixe os arquivos)
-git clone <https://github.com/Compass-pb-aws-2025-JUNHO/sprint-1-junho.git>
+git clone https://github.com/Compass-pb-aws-2025-JUNHO/sprint-1-junho.git
 # 2. Acesse a pasta do projeto
 cd sprint-1-junho
 
