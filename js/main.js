@@ -15,6 +15,13 @@ function formatarExibicaoDados(rotulo, valor) {
   return p;
 }
 
+function formataExibicaoCampos(x, usuario) {
+    x.appendChild(formatarExibicaoDados("Nome", usuario.nome));
+    x.appendChild(formatarExibicaoDados("Data de Nascimento", usuario.dataNascimento));
+    x.appendChild(formatarExibicaoDados("Telefone", usuario.telefone));
+    x.appendChild(formatarExibicaoDados("Email", usuario.email));
+}
+
 const form = document.querySelector('.form-cadastro');
 const nomeInput = document.querySelector('#nome');
 const dataInput = document.querySelector('#dataNascimento');
@@ -58,10 +65,7 @@ botaoConsultar.addEventListener("click", () => {
     titulo.textContent = "Usuário Encontrado:";
     resultadoConsulta.appendChild(titulo);
 
-    resultadoConsulta.appendChild(formatarExibicaoDados("Nome", usuarioEncontrado.nome));
-    resultadoConsulta.appendChild(formatarExibicaoDados("Data de Nascimento", usuarioEncontrado.dataNascimento));
-    resultadoConsulta.appendChild(formatarExibicaoDados("Telefone", usuarioEncontrado.telefone));
-    resultadoConsulta.appendChild(formatarExibicaoDados("Email", usuarioEncontrado.email));
+    formataExibicaoCampos(resultadoConsulta, usuarioEncontrado)
   } else {
     resultadoConsulta.textContent = "Nenhum usuário encontrado com esse email.";
   }
@@ -113,11 +117,7 @@ function listarTodosUsuarios() {
     numero.textContent = `Usuário ${index + 1}`;
     container.appendChild(numero);
 
-    container.appendChild(formatarExibicaoDados("Nome", usuario.nome));
-    container.appendChild(formatarExibicaoDados("Data de Nascimento", usuario.dataNascimento));
-    container.appendChild(formatarExibicaoDados("Telefone", usuario.telefone));
-    container.appendChild(formatarExibicaoDados("Email", usuario.email));
-
+    formataExibicaoCampos(container, usuario);
     resultadoListagem.appendChild(container);
   });
 }
