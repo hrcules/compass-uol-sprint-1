@@ -1,27 +1,45 @@
-Sistema de Cadastro de Usuários - 1° Sprint
-Um projeto simples para cadastrar, ver, buscar e apagar usuários. Foi a 1 Sprint da Compass UOL.
+# 📘 Sistema de Cadastro de Usuários - 1ª Sprint
 
-✒️ Autor
-Nome: Cláudio Crispim Campos Júnior
+Um projeto simples para cadastrar, visualizar, buscar e excluir usuários. Desenvolvido como parte da 1ª Sprint da **Compass UOL**.
 
-🚀 Como Usar o Programa
-Só precisa abrir o arquivo index.html no seu navegador.
-Para Cadastrar: Preencha os campos e clique em "Salvar".
-Para Ver: Os usuários aparecem na tabela logo abaixo.
-Para Buscar: Use o campo de busca e clique em "Buscar".
-Para Apagar: Clique no botão "Excluir" ao lado do nome do usuário.
+---
 
-🛠️ Ferramentas Usadas
-HTML: Para criar a estrutura da página.
-CSS: Para deixar a página mais bonita.
-JavaScript: Para fazer tudo funcionar (validações, cliques nos botões, etc).
-LocalStorage: Os dados ficam salvos no próprio navegador, então você não perde os cadastros se fechar a página.
+## ✒️ Autor
 
-📂 Arquivos do Projeto
-|
-|-- 📄 index.html # A página que você abre
-|-- 📁 css/
-| |-- 📄 style.css # Os estilos
-|-- 📁 js/
-| |-- 📄 app.js # O código
-|-- 📄 README.md
+**Nome:** Cláudio Crispim Campos Júnior
+
+---
+
+## 🚀 Como Usar o Programa
+
+1. Abra o arquivo `index.html` no seu navegador.
+2. **Cadastrar:** Preencha os campos e clique em **"Salvar"**.
+3. **Visualizar:** Os usuários cadastrados aparecem na tabela logo abaixo.
+4. **Buscar:** Digite no campo de busca e clique em **"Buscar"**.
+5. **Excluir:** Clique no botão **"Excluir"** ao lado do nome do usuário.
+
+---
+
+## 🛠️ Tecnologias Utilizadas
+
+- **HTML:** Estrutura da página.
+- **CSS:** Estilização da interface.
+- **JavaScript:** Funcionalidade do sistema (validações, interações, etc).
+- **LocalStorage:** Armazena os dados no navegador (os cadastros permanecem salvos mesmo ao fechar a página).
+
+---
+
+## 📂 Estrutura de Arquivos
+📦 Projeto
+
+├── 📄 index.html # Página principal
+
+├── 📁 css/
+
+│ └── 📄 style.css # Estilo
+
+├── 📁 js/
+
+│ └── 📄 app.js # Lógica
+
+└── 📄 README.md # Este arquivo
