@@ -29,26 +29,13 @@ h2 {
     font-weight: 800
 }
 
-.inicial-form {
-    background-color: #4D4D4D;
-
-    width: 100vmin;
-    height: 100vmin;
-    max-width: 600px;
-    max-height: 300px;
-    border-radius: 10px;
-
-}
-
 .container {
     background-color:#1E1E1E;
     padding-bottom: 2rem;
 }
 
-.form-container {
-    flex: 1;
-    display: flex;
-    justify-content: center;
-    padding: 3rem 0;
-    margin-bottom: 100px;
+.card{
+    background-color: #4D4D4D;
+
+        border-radius: 10px;
 }
