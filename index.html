@@ -2,35 +2,112 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <title>Cadastro de Pessoa</title>
+  <title>Sistema de Cadastro de Pessoas</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
-    body { font-family: Arial, sans-serif; padding: 1rem; }
-    form { max-width: 400px; margin: auto; }
-    label { display: block; margin-top: 0.5rem; }
-    input, button { width: 100%; padding: 0.5rem; margin-top: 0.25rem; }
-    button { margin-top: 1rem; }
+    
   </style>
 </head>
 <body>
-
-  <h1>Cadastro de Pessoa</h1>
-
-  <form id="formPessoa">
-    <label for="nome">Nome</label>
-    <input type="text" id="nome" required />
-
-    <label for="email">E-mail</label>
-    <input type="email" id="email" required />
-
-    <label for="telefone">Telefone</label>
-    <input type="tel" id="telefone" required />
-
-    <label for="dataNascimento">Data de Nascimento</label>
-    <input type="date" id="dataNascimento" required />
-
-    <button type="submit">Salvar no LocalStorage</button>
-  </form>
-
+  <div class="container">
+    <header>
+      <div class="logo">
+        <i class="fas fa-users"></i>
+      </div>
+      <h1>Sistema de Cadastro de Pessoas</h1>
+      <p class="subtitle">Cadastre e gerencie informações de pessoas com armazenamento local</p>
+    </header>
+    
+    <div class="content">
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <i class="fas fa-user-plus"></i>
+            <h2>Cadastrar Nova Pessoa</h2>
+          </div>
+          <div class="card-body">
+            <form id="formPessoa">
+              <input type="hidden" id="pessoaId">
+              
+              <div class="form-group">
+                <label for="nome">Nome Completo</label>
+                <div class="input-group">
+                  <i class="fas fa-user"></i>
+                  <input type="text" id="nome" required placeholder="Digite o nome completo">
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label for="email">E-mail</label>
+                <div class="input-group">
+                  <i class="fas fa-envelope"></i>
+                  <input type="email" id="email" required placeholder="exemplo@email.com">
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label for="telefone">Telefone</label>
+                <div class="input-group">
+                  <i class="fas fa-phone"></i>
+                  <input type="tel" id="telefone" required placeholder="(00) 00000-0000">
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label for="dataNascimento">Data de Nascimento</label>
+                <div class="input-group">
+                  <i class="fas fa-calendar"></i>
+                  <input type="date" id="dataNascimento" required>
+                </div>
+              </div>
+              
+              <div id="feedback"></div>
+              
+              <div class="form-actions">
+                <button type="submit" id="btnSubmit" class="btn btn-primary btn-block">
+                  <i class="fas fa-save"></i> Salvar Cadastro
+                </button>
+                <button type="button" id="btnCancel" class="btn btn-outline btn-block hidden">
+                  <i class="fas fa-times"></i> Cancelar
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      
+      <div>
+        <div class="dados-container">
+          <div class="dados-header">
+            <h2><i class="fas fa-list"></i> Pessoas Cadastradas</h2>
+            <span id="totalPessoas">0 registros</span>
+          </div>
+          
+          <div id="listaPessoas" class="pessoas-grid">
+            <div class="empty-state">
+              <i class="fas fa-inbox"></i>
+              <h3>Nenhuma pessoa cadastrada</h3>
+              <p>Preencha o formulário para adicionar pessoas</p>
+            </div>
+          </div>
+          
+          <div class="clear-all">
+            <button id="btnLimparTudo" class="btn btn-danger">
+              <i class="fas fa-trash-alt"></i> Limpar Todos os Registros
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <footer>
+      <p>Sistema de Cadastro &copy; 2023 - Desenvolvido com HTML, CSS e JavaScript</p>
+      <p>Dados armazenados localmente no seu navegador</p>
+    </footer>
+  </div>
+  
   <script src="script.js"></script>
 </body>
 </html>
