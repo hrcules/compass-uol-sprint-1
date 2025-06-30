@@ -1,26 +1,21 @@
-// Importa as funções criadas nos outros arquivos
+// importando as funçoes
 import { criarOuvinte } from './criarOuvinte.js';
 import { salvarOuvinte, buscarOuvintes, deletarOuvinte } from './salvarOuvinte.js';
 
-// Conecta com o formulário e a lista no HTML
 const form = document.getElementById('cadastro-form');
 const lista = document.getElementById('lista-cadastros');
 
-// Essa função exibe todos os ouvintes cadastrados na tela
-function renderizarLista() {
-  lista.innerHTML = ''; // limpa a lista antes de mostrar
 
-  const ouvintes = buscarOuvintes(); // busca todos os ouvintes salvos
+function mostrarLista() { //mostra e atualiza lista
+  lista.innerHTML = '';
 
-  // Se ainda não há nenhum ouvinte, mostra "nenhum ouvinte cadastrado ainda"
-  if (ouvintes.length === 0) {
-    const vazio = document.createElement('li');
-    vazio.textContent = 'Nenhum ouvinte cadastrado ainda.';
-    lista.appendChild(vazio);
+  const ouvintes = buscarOuvintes();
+
+  if (!ouvintes.length) {
+    lista.innerHTML = '<li> Nenhum ouvinte cadastrado ainda. </li>';
     return;
   }
 
-  // Para cada ouvinte, cria um item visual na lista
   ouvintes.forEach(ouvinte => {
     const item = document.createElement('li');
     item.textContent = `${ouvinte.nome} - ${ouvinte.email}`;
@@ -28,47 +23,40 @@ function renderizarLista() {
     const botao = document.createElement('button');
     botao.textContent = 'Deletar';
 
-    // Ao clicar no botão, remove o ouvinte e atualiza a tela
     botao.onclick = () => {
+    if (confirm('Tem certeza que deseja deletar este ouvinte?')) {
       deletarOuvinte(ouvinte.id);
-      renderizarLista();
-    };
+      mostrarLista();
+  }
+};
 
     item.appendChild(botao);
     lista.appendChild(item);
   });
 }
 
-// Ao enviar o formulário
-form.addEventListener('submit', (event) => {
-  event.preventDefault(); // impede que a página recarregue
+form.onsubmit = (e) => {
+  e.preventDefault();
 
-  // Captura os dados preenchidos
+  
   const nome = document.getElementById('nome').value;
   const nascimento = document.getElementById('nascimento').value;
   const telefone = document.getElementById('telefone').value;
   const email = document.getElementById('email').value;
 
-  // Cria o objeto do ouvinte com os dados capturados
+  
   const novoOuvinte = criarOuvinte({
     nome,
     nascimento,
     telefone,
     email
   });
-
-  // Exibe no console para debug
-  console.log('Ouvinte cadastrado:', novoOuvinte);
-
-  // Salva o ouvinte no localStorage
   salvarOuvinte(novoOuvinte);
-
-  // Limpa o formulário
+  console.log('Ouvinte salvo:', novoOuvinte); 
+  console.log('localStorage atual:', localStorage.getItem('swiftcore-ouvintes'));
   form.reset();
+  
+  mostrarLista();
+};
 
-  // Atualiza a lista de ouvintes na tela
-  renderizarLista();
-});
-
-// Quando a página carrega, mostra os ouvintes existentes
-renderizarLista();
+  mostrarLista();
