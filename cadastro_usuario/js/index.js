@@ -1,7 +1,5 @@
-// Variável global para controlar o índice de edição
 let editIndex = null;
 
-// Função utilitária para obter elementos e valores do formulário de usuário
 function getUserFromForm() {
     return {
         name: document.getElementById("name").value.trim(),
@@ -14,18 +12,17 @@ function getUserFromForm() {
     };
 }
 
-// Função utilitária para obter a lista de usuários do localStorage
 function getUsuarios() {
     const usuarios = JSON.parse(localStorage.getItem("Usuario")) || [];
     return Array.isArray(usuarios) ? usuarios : [usuarios];
 }
 
-// Função utilitária para salvar a lista de usuários no localStorage
+
 function setUsuarios(usuarios) {
     localStorage.setItem("Usuario", JSON.stringify(usuarios));
 }
 
-// Função para criar ou atualizar usuário
+
 function criarOuAtualizarUsuario() {
     const usuario = getUserFromForm();
     let usuarios = getUsuarios();
@@ -48,7 +45,6 @@ function criarOuAtualizarUsuario() {
     document.getElementById("form").reset();
 }
 
-// Função para consultar usuário pelo e-mail
 function consultarUsuario(event) {
     event.preventDefault();
     const email = document.getElementById('search_email').value.trim().toLowerCase();
@@ -70,7 +66,6 @@ function consultarUsuario(event) {
         : `<span class="not-found">Usuário não encontrado.</span>`;
 }
 
-// Função para renderizar a lista de usuários
 function renderUserList() {
     const userList = document.getElementById('user_list');
     if (!userList) return;
@@ -96,7 +91,7 @@ function renderUserList() {
         userList.appendChild(li);
     });
 
-    // Delegação de eventos para editar e deletar
+    
     userList.querySelectorAll('.btn-edit').forEach(btn => {
         btn.addEventListener('click', () => redirectToEdit(Number(btn.dataset.index)));
     });
@@ -105,13 +100,12 @@ function renderUserList() {
     });
 }
 
-// Função para redirecionar para a página de edição de usuário
 function redirectToEdit(index) {
     localStorage.setItem("editIndex", index);
     window.location.href = "index.html";
 }
 
-// Função para deletar usuário
+
 function deleteUser(index) {
     const usuarios = getUsuarios();
 
@@ -122,7 +116,6 @@ function deleteUser(index) {
     }
 }
 
-// Função para preencher o formulário para edição de usuário
 function editUser(index) {
     const usuarios = getUsuarios();
     const user = usuarios[index];
@@ -141,7 +134,7 @@ function editUser(index) {
     alert("Você está editando um usuário. Após ajustar, clique em 'Adicionar Usuário' para salvar.");
 }
 
-// Evento principal ao carregar a página
+
 document.addEventListener("DOMContentLoaded", function () {
     renderUserList();
 
@@ -152,7 +145,7 @@ document.addEventListener("DOMContentLoaded", function () {
             criarOuAtualizarUsuario();
         });
 
-        // Verifica se há um índice para edição vindo da lista de usuários
+        
         const editIndexStorage = localStorage.getItem("editIndex");
         if (editIndexStorage !== null) {
             editUser(Number(editIndexStorage));
