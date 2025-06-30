@@ -1,48 +1,40 @@
-# Projeto 1 – Sprint 1 | Compass UOL
+# 🎧 The SwiftCore – Sistema de Cadastro de Ouvintes
 
-Sistema desenvolvido como parte da primeira sprint do programa de formação em Inteligência Artificial com foco em AWS, promovido pela Compass UOL.
+Projeto desenvolvido como parte da **Sprint 1** do programa *Scholarship Compass UOL – Formação em Inteligência Artificial com foco em AWS*.
 
-**Maria Sabina de Sousa**
-
----
-
-# 🎧 The SwiftCore
-
-O The SwiftCore é um sistema simples de cadastro de ouvintes, feito com HTML, CSS e JavaScript. Os dados ficam salvos no navegador usando `localStorage`.
+O sistema permite o cadastro, listagem e remoção de ouvintes, com os dados armazenados diretamente no navegador via **localStorage**. Foi criado com base em uma inspiração pessoal, conectando minha trajetória com a proposta técnica do desafio.
 
 ---
 
-## 💜 Por que esse tema?
+## 💡 Sobre o Projeto
 
-Quis fazer algo que tivesse mais a ver comigo.
+Durante o processo seletivo da Compass UOL, compartilhei um projeto acadêmico que misturava música e machine learning. A música sempre esteve presente na minha vida, então decidi seguir por essa linha no desafio da sprint.
 
-Durante a entrevista da seleção, comentei sobre um projeto da faculdade que envolvia música e machine learning. E como música sempre foi uma parte importante da minha vida, resolvi trazer esse tema pra cá também.
-
-O nome do projeto é uma referência à Taylor Swift, de quem sou fã. Pensei como se fosse uma plataforma de streaming fictícia, e esse cadastro seria usado internamente para gerenciar os ouvintes.
+Sou fã da Taylor Swift, e o nome **The SwiftCore** surgiu como uma homenagem. Imaginei uma plataforma de streaming fictícia onde este sistema seria usado internamente para gerenciar o cadastro de ouvintes.
 
 ---
 
-## 🛠 O que o sistema faz
+## 🎯 Funcionalidades
 
-- Cadastra ouvintes (nome, nascimento, telefone, e-mail)
-- Lista os ouvintes na tela
-- Permite excluir ouvintes
-- Salva tudo no `localStorage`
-- Usa uma estrutura separada em arquivos para manter o código organizado
+- Cadastro de ouvintes com os campos: **Nome**, **Data de Nascimento**, **Telefone** e **E-mail**
+- Listagem dinâmica dos ouvintes cadastrados
+- Remoção de ouvintes da lista com confirmação
+- Armazenamento local dos dados via `localStorage`
+- Código modular e uso de **Factory Function** para criação dos objetos
 
 ---
 
-## 🧩 Tecnologias utilizadas
+## 🛠 Tecnologias Utilizadas
 
-- HTML  
-- CSS  
+- HTML5  
+- CSS3  
 - JavaScript (ES6)  
-- Git e GitHub  
-- `localStorage` do navegador
+- localStorage  
+- Git & GitHub
 
 ---
 
-## 📁 Estrutura de pastas
+## 📁 Estrutura de Pastas
 
 ```plaintext
 src/
@@ -50,6 +42,41 @@ src/
 ├── css/
 │   └── styles.css
 └── js/
-    ├── app.js
-    ├── criarOuvinte.js
-    └── salvarOuvinte.js
+    ├── app.js             # Lógica principal da aplicação
+    ├── criarOuvinte.js    # Criação dos objetos de ouvintes (Factory)
+    └── salvarOuvinte.js   # Gerenciamento do localStorage
+```
+
+---
+
+## 🚀 Como Executar
+
+Clone o repositório diretamente na branch `maria-sousa`:
+
+```bash
+git clone -b maria-sousa https://github.com/Compass-pb-aws-2025-JUNHO/sprint-1-junho.git
+```
+
+Acesse a pasta do projeto:
+
+```bash
+cd sprint-1-junho/src
+```
+
+Abra o arquivo `index.html` no navegador:
+
+Você pode abrir clicando duas vezes ou usar a extensão Live Server no VSCode.
+
+---
+
+## 📝 Observações
+
+- O projeto é feito com tecnologias nativas (sem frameworks)
+- Os dados são armazenados apenas no navegador, sem uso de backend
+- A interface é simples, funcional e responsiva
+
+---
+
+## 👩‍💻 Autora
+
+**Maria Sabina de Sousa**
