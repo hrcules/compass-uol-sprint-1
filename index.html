@@ -4,13 +4,11 @@
   <meta charset="UTF-8">
   <title>Cadastro de Donos e Pets</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Importa os estilos da pasta CSS -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
   <div class="container">
-    <!-- Logo do projeto -->
     <div class="logo-group">
       <img src="imagem/cachorrinho.png" class="logo" alt="Logo do projeto">
     </div>
@@ -18,7 +16,6 @@
     <h1>Cadastro de Donos e Pets</h1>
     <p class="subtitle">Gerencie os cadastros diretamente pelo navegador</p>
 
-    <!-- Formulário -->
     <form id="form">
       <h2>Dados do Dono</h2>
       <input type="text" id="nomeDono" placeholder="Nome do Dono" required>
@@ -30,7 +27,6 @@
       <input type="text" id="nomePet" placeholder="Nome do Pet" required>
       <input type="number" id="idadePet" placeholder="Idade do Pet" required>
 
-      <!-- Botões -->
       <div class="buttons">
         <button type="submit">Cadastrar</button>
         <button type="button" id="listarDonosBtn">Listar Donos</button>
@@ -38,11 +34,9 @@
       </div>
     </form>
 
-    <!-- Área de exibição dos cadastros -->
     <div id="lista"></div>
   </div>
 
-  <!-- Importa o script JS da pasta javascript -->
   <script src="javascript/index.js" defer></script>
 
 </body>

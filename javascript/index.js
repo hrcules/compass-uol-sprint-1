@@ -1,7 +1,8 @@
 // Fábrica de objetos Pet
 const petFactory = {
-  criarPet(nomePet, idadePet) {
+  criarPet(nomePet, idadePet) { 
     return { nomePet, idadePet };
+
   }
 };
 
