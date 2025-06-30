@@ -3,13 +3,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const PessoaFactory = (() => {
     const STORAGE_KEY = 'pessoas';
     
-    // Método privado para obter pessoas do localStorage
     const getPessoas = () => JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
 
-    // Factory Method para criar/atualizar pessoas
     const criarPessoa = (dados) => {
       const pessoas = getPessoas();
-      const pessoaExistente = pessoas.find(p => p.id === dados.id);
+      const pessoaExistente = dados.id ? pessoas.find(p => p.id === dados.id) : null;
       
       const novaPessoa = {
         id: dados.id || Date.now(),
@@ -31,16 +29,17 @@ document.addEventListener('DOMContentLoaded', () => {
       return novaPessoa;
     };
 
-    // Outros métodos da factory
     const buscarPessoa = (id) => getPessoas().find(p => p.id === id);
+    
     const excluirPessoa = (id) => {
       const pessoas = getPessoas().filter(p => p.id !== id);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(pessoas));
     };
+    
     const limparTudo = () => localStorage.removeItem(STORAGE_KEY);
+    
     const contarPessoas = () => getPessoas().length;
 
-    // Interface pública
     return {
       criarPessoa,
       buscarPessoa,
@@ -147,7 +146,44 @@ document.addEventListener('DOMContentLoaded', () => {
       const pessoaCard = document.createElement('div');
       pessoaCard.className = 'pessoa-card';
       pessoaCard.innerHTML = `
-        <!-- Estrutura do card permanece igual -->
+        <div class="pessoa-header">
+          <div class="pessoa-name">${pessoa.nome}</div>
+          <div class="pessoa-actions">
+            <div class="action-btn edit-btn" data-id="${pessoa.id}">
+              <i class="fas fa-edit"></i>
+            </div>
+            <div class="action-btn delete-btn" data-id="${pessoa.id}">
+              <i class="fas fa-trash"></i>
+            </div>
+          </div>
+        </div>
+        <div class="pessoa-body">
+          <div class="pessoa-info">
+            <i class="fas fa-envelope"></i>
+            <div class="info-content">
+              <div class="info-label">E-mail</div>
+              <div class="info-value">${pessoa.email}</div>
+            </div>
+          </div>
+          <div class="pessoa-info">
+            <i class="fas fa-phone"></i>
+            <div class="info-content">
+              <div class="info-label">Telefone</div>
+              <div class="info-value">${pessoa.telefone}</div>
+            </div>
+          </div>
+          <div class="pessoa-info">
+            <i class="fas fa-birthday-cake"></i>
+            <div class="info-content">
+              <div class="info-label">Nascimento</div>
+              <div class="info-value">${dataFormatada} (${idade} anos)</div>
+            </div>
+          </div>
+        </div>
+        <div class="pessoa-footer">
+          <div>ID: ${pessoa.id}</div>
+          <div>Cadastrado em: ${new Date(pessoa.id).toLocaleDateString()}</div>
+        </div>
       `;
       listaPessoas.appendChild(pessoaCard);
     });
@@ -197,6 +233,9 @@ document.addEventListener('DOMContentLoaded', () => {
   function showFeedback(message, type) {
     feedback.textContent = message;
     feedback.className = `${type === 'success' ? 'feedback-success' : 'feedback-error'}`;
-    setTimeout(() => feedback.textContent = '', 4000);
+    setTimeout(() => {
+      feedback.textContent = '';
+      feedback.className = '';
+    }, 4000);
   }
 });
