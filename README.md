@@ -17,7 +17,7 @@ O projeto consistiu no desenvolvimento de uma aplicação web para cadastro e ge
 
 ├── 📁 html/  
 
-│   └── index.html  → Estrutura principal da interface e integração com JS/CS
+│   └── index.html  → Estrutura principal da interface e integração com JS/CSSs
 
 ├── .gitignore               → Define quais pastas e arquivos o Git deve ignorar.
 
