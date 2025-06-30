@@ -3,17 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Scholarship Compass IA - Cadastro de Pessoas</title>
+  <title>Cadastro de Pessoas</title>
   <link rel="stylesheet" href="../styles/style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 </head>
 <body>
   <div class="page-container">
-    <!-- Card do Formulário -->
+    <!-- Card principal do formulário de cadastro -->
     <div class="card card-form">
       <h2>Cadastro de Pessoas</h2>
       <div class="form-container">
+        <!-- Área para exibir mensagens de validação ou sucesso -->
         <div id="form-message"></div>
+        <!-- Formulário de cadastro de pessoa -->
         <form id="person-form">
           <div class="input-icon">
             <i class="fa fa-user"></i>
@@ -31,8 +33,10 @@
             <i class="fa fa-envelope"></i>
             <input type="email" id="email" placeholder="Email" required>
           </div>
+          <!-- Botão para submeter o cadastro -->
           <button type="submit" class="consulta-btn">Cadastrar</button>
         </form>
+        <!-- Botão para acessar a página de consulta de pessoas cadastradas -->
         <div style="text-align:center; margin-top:1rem;">
           <a href="consulta.html" style="text-decoration: none;">
             <button type="button" class="consulta-btn">Ver pessoas cadastradas</button>
@@ -42,9 +46,10 @@
     </div>
   </div>
 
-  <!-- Toast container -->
+  <!-- Container para exibir mensagens toast -->
   <div id="toast-container"></div>
 
+  <!-- Scripts principais da aplicação -->
   <script src="../scripts/personFactory.js"></script>
   <script src="../scripts/storageService.js"></script>
   <script src="../scripts/main.js"></script>

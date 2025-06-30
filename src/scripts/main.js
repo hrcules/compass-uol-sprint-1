@@ -3,6 +3,7 @@
  * @description Módulo principal da aplicação para gerenciamento de pessoas.
  */
 document.addEventListener('DOMContentLoaded', () => {
+    // Seletores de elementos do DOM
     const personForm = document.getElementById('person-form');
     const nameInput = document.getElementById('name');
     const birthdateInput = document.getElementById('birthdate');
@@ -10,9 +11,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const emailInput = document.getElementById('email');
     const personList = document.getElementById('person-list');
 
+    console.log('[App] DOM completamente carregado.');
+
     // Exibe mensagens para o usuário
     function displayMessage(message, type) {
         showToast(message, type);
+        console.log(`[App] Mensagem exibida: ${message} (${type})`);
     }
 
     // Validação dos campos do formulário
@@ -41,6 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!personList) return;
         personList.innerHTML = '';
         const people = StorageService.getAllPeople();
+        console.log(`[App] Renderizando ${people.length} pessoas.`);
         if (people.length === 0) {
             personList.innerHTML = `<tr><td colspan="5" style="text-align: center; padding: 1rem;">Nenhuma pessoa cadastrada ainda.</td></tr>`;
             return;
@@ -66,18 +71,20 @@ document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('.delete-btn').forEach(button => {
             button.onclick = (event) => deletePerson(event.target.dataset.id);
         });
+        console.log('[App] Listeners de exclusão adicionados.');
     }
 
-    // Limpa o formulário
+    // Limpa o formulário após cadastro
     function clearForm() {
         if (!nameInput || !birthdateInput || !phoneInput || !emailInput) return;
         nameInput.value = '';
         birthdateInput.value = '';
         phoneInput.value = '';
         emailInput.value = '';
+        console.log('[App] Formulário limpo.');
     }
 
-    // Exclui uma pessoa
+    // Exclui uma pessoa pelo ID
     function deletePerson(id) {
         showConfirmToast(
             'Tem certeza que deseja excluir esta pessoa?',
@@ -85,8 +92,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (StorageService.deletePerson(id)) {
                     displayMessage('Pessoa excluída com sucesso!', 'success');
                     renderPeople();
+                    console.log(`[App] Pessoa com id ${id} excluída.`);
                 } else {
                     displayMessage('Erro ao excluir pessoa.', 'error');
+                    console.log(`[App] Erro ao excluir pessoa com id ${id}.`);
                 }
             }
         );
@@ -120,8 +129,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 StorageService.addPerson(newPerson);
                 displayMessage('Pessoa cadastrada com sucesso!', 'success');
                 clearForm();
+                console.log('[App] Pessoa cadastrada:', newPerson);
             } catch (error) {
                 displayMessage(`Erro: ${error.message}`, 'error');
+                console.error('[App] Erro ao cadastrar pessoa:', error);
             }
         });
         phoneInput.addEventListener('input', maskPhoneInput);
@@ -145,6 +156,7 @@ function showToast(message, type = 'success') {
         toast.style.opacity = '0';
         setTimeout(() => container.removeChild(toast), 400);
     }, 3000);
+    console.log(`[Toast] ${type}: ${message}`);
 }
 
 // Toast de confirmação
@@ -170,10 +182,12 @@ function showConfirmToast(message, onConfirm) {
     toast.querySelector('.toast-btn-confirm').onclick = () => {
         container.removeChild(toast);
         onConfirm();
+        console.log('[Toast] Confirmação: Sim');
     };
     toast.querySelector('.toast-btn-cancel').onclick = () => {
         container.removeChild(toast);
         showToast('Ação de exclusão cancelada.', 'info');
+        console.log('[Toast] Confirmação: Não');
     };
     container.appendChild(toast);
 }

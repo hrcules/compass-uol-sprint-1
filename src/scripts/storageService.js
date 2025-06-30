@@ -7,7 +7,7 @@
 const StorageService = (() => {
     const STORAGE_KEY = 'compassPeopleData';
 
-    // Utilitário interno para carregar e salvar dados
+    // Carrega os dados do localStorage
     const _loadData = () => {
         try {
             const data = localStorage.getItem(STORAGE_KEY);
@@ -18,6 +18,7 @@ const StorageService = (() => {
         }
     };
 
+    // Salva os dados no localStorage
     const _saveData = (data) => {
         try {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
@@ -26,7 +27,7 @@ const StorageService = (() => {
         }
     };
 
-    // Métodos públicos
+    // Métodos públicos para manipulação dos dados
     return {
         /**
          * Adiciona uma nova pessoa ao armazenamento.
@@ -36,6 +37,7 @@ const StorageService = (() => {
             const people = _loadData();
             people.push(person.toJSON());
             _saveData(people);
+            console.log('[StorageService] Pessoa adicionada:', person);
         },
 
         /**
@@ -43,7 +45,9 @@ const StorageService = (() => {
          * @returns {Array<object>}
          */
         getAllPeople() {
-            return _loadData();
+            const people = _loadData();
+            console.log(`[StorageService] Recuperando ${people.length} pessoas.`);
+            return people;
         },
 
         /**
@@ -52,7 +56,9 @@ const StorageService = (() => {
          * @returns {object|undefined}
          */
         getPersonById(id) {
-            return _loadData().find(p => p.id === id);
+            const person = _loadData().find(p => p.id === id);
+            console.log('[StorageService] Pessoa recuperada por ID:', person);
+            return person;
         },
 
         /**
@@ -64,7 +70,9 @@ const StorageService = (() => {
             const people = _loadData();
             const filtered = people.filter(p => p.id !== id);
             _saveData(filtered);
-            return filtered.length < people.length;
+            const deleted = filtered.length < people.length;
+            console.log(`[StorageService] Pessoa com id ${id} ${deleted ? 'excluída' : 'não encontrada'}.`);
+            return deleted;
         }
     };
 })();

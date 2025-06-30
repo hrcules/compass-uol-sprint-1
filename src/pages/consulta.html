@@ -3,15 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Scholarship Compass IA - Consulta de Pessoas</title>
+  <title>Consulta de Pessoas</title>
   <link rel="stylesheet" href="../styles/style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 </head>
 <body>
   <div class="page-container">
+    <!-- Card principal da listagem de pessoas -->
     <div class="card card-list">
       <h2>Pessoas Cadastradas</h2>
       <div class="list-container">
+        <!-- Tabela de pessoas cadastradas -->
         <table id="person-table">
           <thead>
             <tr>
@@ -25,6 +27,7 @@
           <tbody id="person-list"></tbody>
         </table>
       </div>
+      <!-- Botão para voltar à página de cadastro -->
       <div style="text-align:center; margin-bottom:1rem;">
         <a href="index.html" style="text-decoration: none;">
           <button type="button" class="consulta-btn">Voltar para cadastro</button>
@@ -32,7 +35,9 @@
       </div>
     </div>
   </div>
+  <!-- Container para exibir mensagens toast -->
   <div id="toast-container"></div>
+  <!-- Scripts principais da aplicação -->
   <script src="../scripts/personFactory.js"></script>
   <script src="../scripts/storageService.js"></script>
   <script src="../scripts/main.js"></script>
