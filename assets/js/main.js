@@ -39,7 +39,7 @@ function addArray(nome, data, telefone, email){
     }
 }
 
-function removerArray(nome, email, tel, data){
+function removerArray(nome, email){
     let pessoasRec = JSON.parse(localStorage.getItem('pessoasRec')) || [];
     const pessoasUpdate = pessoasRec.filter(pessoa => !(pessoa.nome === nome && pessoa.email === email));
     localStorage.setItem('pessoasRec',JSON.stringify(pessoasUpdate));
@@ -48,25 +48,36 @@ function removerArray(nome, email, tel, data){
 }
 
 function iniciarTabela(){
+    document.getElementById('inputPesquisa').value = '';
+    busca();
+}
+
+function busca(x){
     const pessoasRec = JSON.parse(localStorage.getItem('pessoasRec')) || [];
     const tabelaResultados = document.getElementById('tabelaResultados');
     let html = '';
 
-    pessoasRec.forEach(pessoa => {
-        html += `
-            <tr>
-                <td>${pessoa.nome}</td>
-                <td>${pessoa.email}</td>
-                <td>${pessoa.telefone}</td>
-                <td>${pessoa.dataNascimento}</td>
-                <td><div class="btn-group" role="group" aria-label="Basic mixed styles example">
-                <button type="button" class="btn btn-outline-info">Modificar</button>
-                    <button type="button" class="btn btn-outline-danger" onclick="removerArray('${pessoa.nome}', '${pessoa.email}')">Deletar</button>
-                    </div></td>
-            </tr>
-            `
+    const resultados = x ?pessoasRec.filter(pessoa => pessoa.nome.toLowerCase().includes(x)) :pessoasRec;
 
-    });
+    resultados.forEach(pessoa => {
+            html += `
+                <tr>
+                    <td>${pessoa.nome}</td>
+                    <td>${pessoa.email}</td>
+                    <td>${pessoa.telefone}</td>
+                    <td>${pessoa.dataNascimento}</td>
+                    <td>
+                        <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-outline-info">Modificar</button>
+                            <button type="button" class="btn btn-outline-danger" 
+                                onclick="removerArray('${pessoa.nome}', '${pessoa.email}')">
+                                Deletar
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `;
+        });
 
-    tabelaResultados.innerHTML = html;
+    tabelaResultados.innerHTML = html || '<tr><td colspan="5">Nenhum resultado encontrado</td></tr>';
 }
