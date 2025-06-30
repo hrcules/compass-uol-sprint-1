@@ -27,6 +27,7 @@
                             </div>
                             <div class="col-12 col-sm-6 col-md-5 mb-2 col-lg-4">
                                 <button type="button" onclick="iniciarTabela()" class="btn btn-secondary btn-lg w-100" data-bs-toggle="modal" data-bs-target="#modalBusca">Buscar</button>
+                            </div>
                     </div>
                 </div>
             </div>
@@ -76,42 +77,40 @@
     </div>
 
     <div class="modal fade" id="modalCadastrar" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-        
-        <div class="modal-header">
-            <h5 class="modal-title" id="exampleModalLabel">Formulário de Cadastro</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        
-        <div class="modal-body">
-            <form>
-            <div class="mb-3 sm-9">
-                <label for="inputNome" class="form-label">Insira o nome:</label>
-                <input type="text" class="form-control" id="inputNome">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form id="formCadastro" onsubmit="return enviarFormulario(event)">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">Formulário de Cadastro</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    
+                    <div class="modal-body">
+                        <div class="mb-3 sm-9">
+                            <label for="inputNome" class="form-label">Insira o nome:</label>
+                            <input type="text" class="form-control" id="inputNome" required>
+                        </div>
+                        <div class="mb-3 sm-9">
+                            <label for="inputEmail" class="form-label">Insira o email:</label>
+                            <input type="email" class="form-control" id="inputEmail" required>
+                        </div>
+                        <div class="mb-3 sm-9">
+                            <label for="inputDataNasc" class="form-label">Insira a data de nascimento:</label>
+                            <input type="date" class="form-control" id="inputDataNasc" required>
+                        </div>
+                        <div class="mb-3 sm-9">
+                            <label for="inputTelefone" class="form-label">Insira o telefone:</label>
+                            <input type="tel" class="form-control" id="inputTelefone" required>
+                        </div>
+                    </div>
+                    
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                        <button type="submit" class="btn btn-primary">Enviar</button>
+                    </div>
+                </form>
             </div>
-            <div class="mb-3 sm-9">
-                <label for="inputEmail" class="form-label">Insira o email:</label>
-                <input type="email" class="form-control" id="inputEmail">
-            </div>
-            <div class="mb-3 sm-9">
-                <label for="inputDataNasc" class="form-label">Insira a data de nascimento:</label>
-                <input type="date" class="form-control" id="inputDataNasc">
-            </div>
-            <div class="mb-3 sm-9">
-                <label for="inputTelefone" class="form-label">Insira o telefone:</label>
-                <input type="tel" class="form-control" id="inputTelefone">
-            </div>
-            </form>
         </div>
-        
-    
-        <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
-            <button type="submit" class="btn btn-primary" data-bs-dismiss="modal" onclick="addArray(document.getElementById('inputNome').value, Number(document.getElementById('inputDataNasc').value), getElementById('inputTelefone').value, document.getElementById('inputEmail').value)">Enviar</button>
-        </div>
-        </div>
-    </div>
     </div>
 
 
