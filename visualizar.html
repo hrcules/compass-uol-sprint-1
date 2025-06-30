@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Usuários Cadastrados</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body id="visualizar">
+  <h1>Usuários Cadastrados</h1>
+  
+  <div class="botoes centralizado">
+    <input type="text" id="buscaNome" placeholder="Buscar por Nome" />
+    <button onclick="buscarPorNome()" class="btn-verde">Buscar</button>
+    <button onclick="limparBuscaNome()" class="btn-acao">Limpar</button>    
+  </div>
+
+  <table id="tabela-usuarios">
+    <thead>
+      <tr>
+        <th>Nome</th><th>Email</th><th>Celular</th><th>CPF</th><th>Nascimento</th><th>Gênero</th><th>Opções</th>
+      </tr>
+    </thead>
+    <tbody id="lista-usuarios"></tbody>
+  </table>
+
+  <div class="botoes linha-completa">
+    <button id="btn-anterior" class="btn-verde">Anterior</button>
+    <button onclick="window.location.href='index.html'" class="btn-verde">Novo Cadastro</button>
+    <button id="btn-proximo" class="btn-verde">Próximo</button>
+  </div>
+
+  <script src="js/visualizar.js"></script>
+</body>
+</html>
