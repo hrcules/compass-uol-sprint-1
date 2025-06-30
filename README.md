@@ -30,6 +30,7 @@ Toda a lógica foi implementada com JavaScript, com:
 ├── index.html           # Página principal de cadastro
 ├── visualizar.html      # Página de visualização dos cadastros
 ├── style.css            # Estilo geral do sistema
+├── imagens              # Imagens utilizadas no README
 ├── js/
 │   ├── script.js        # Lógica da tela de cadastro
 │   └── visualizar.js    # Lógica da visualização e busca
