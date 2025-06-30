@@ -6,7 +6,7 @@ const form = document.getElementById('cadastro-form');
 const lista = document.getElementById('lista-cadastros');
 
 
-function mostrarLista() { //mostra e atualiza lista
+function mostrarLista() { 
   lista.innerHTML = '';
 
   const ouvintes = buscarOuvintes();
