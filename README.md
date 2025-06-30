@@ -1,43 +1,44 @@
-# Projeto 1 (Sprint 1) - Artificial Intelligence  
-Avaliação da primeira sprint do **Scholarship Compass UOL** para formação em Inteligência Artificial para AWS.  
-**Sistema de Cadastro - Sprint 1 | Compass UOL**
+# Projeto 1 – Sprint 1 | Compass UOL
+
+Sistema desenvolvido como parte da primeira sprint do programa de formação em Inteligência Artificial com foco em AWS, promovido pela Compass UOL.
 
 **Maria Sabina de Sousa**
 
+---
 
 # 🎧 The SwiftCore
 
-O The SwiftCore é um sistema simples de cadastro de ouvintes, desenvolvido com HTML, CSS e JavaScript puro. Ele salva os dados direto no navegador usando `localStorage`.
+O The SwiftCore é um sistema simples de cadastro de ouvintes, feito com HTML, CSS e JavaScript. Os dados ficam salvos no navegador usando `localStorage`.
 
-## 💜 Por que escolhi esse tema?
+---
 
-Eu queria fazer mais do que só um sistema de cadastro genérico. Quis dar sentido.
+## 💜 Por que esse tema?
 
-Fiquei muito feliz em ter conseguido essa vaga de estágio na Compass UOL. Durante a entrevista, comentei sobre um projeto da faculdade que envolvia música e machine learning — era um sistema que previa a duração de músicas de bandas. E como música sempre esteve muito presente na minha vida, resolvi trazer essa referência pra esse desafio.
+Quis fazer algo que tivesse mais a ver comigo.
 
-Sou muito fã da Taylor Swift, e foi daí que veio o nome do projeto: **The SwiftCore**. Pensei como se fosse uma plataforma de streaming fictícia, e esse sistema seria uma ferramenta interna para cadastrar os ouvintes da plataforma.
+Durante a entrevista da seleção, comentei sobre um projeto da faculdade que envolvia música e machine learning. E como música sempre foi uma parte importante da minha vida, resolvi trazer esse tema pra cá também.
 
-Foi uma forma de conectar minha história, meus gostos pessoais e o momento profissional que estou vivendo agora.
+O nome do projeto é uma referência à Taylor Swift, de quem sou fã. Pensei como se fosse uma plataforma de streaming fictícia, e esse cadastro seria usado internamente para gerenciar os ouvintes.
 
 ---
 
 ## 🛠 O que o sistema faz
 
-- Permite cadastrar ouvintes com nome, data de nascimento, telefone e e-mail
-- Mostra a lista de ouvintes cadastrados
-- Permite deletar um ouvinte da lista
-- Salva tudo no `localStorage` do navegador (não precisa de banco de dados)
-- Organiza a lógica usando o padrão **Factory Function**
+- Cadastra ouvintes (nome, nascimento, telefone, e-mail)
+- Lista os ouvintes na tela
+- Permite excluir ouvintes
+- Salva tudo no `localStorage`
+- Usa uma estrutura separada em arquivos para manter o código organizado
 
 ---
 
-## 🧩 Tecnologias usadas
+## 🧩 Tecnologias utilizadas
 
-- HTML5  
-- CSS3  
+- HTML  
+- CSS  
 - JavaScript (ES6)  
-- `localStorage`  
-- Git e GitHub
+- Git e GitHub  
+- `localStorage` do navegador
 
 ---
 
@@ -49,8 +50,6 @@ src/
 ├── css/
 │   └── styles.css
 └── js/
-    ├── app.js               # lógica principal
-    ├── listenerFactory.js   # cria os objetos de ouvintes
-    └── listenerStorage.js   # salva, busca e deleta ouvintes
-
----
+    ├── app.js
+    ├── criarOuvinte.js
+    └── salvarOuvinte.js
