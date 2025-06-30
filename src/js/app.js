@@ -1,4 +1,3 @@
-// importando as funçoes
 import { criarOuvinte } from './criarOuvinte.js';
 import { salvarOuvinte, buscarOuvintes, deletarOuvinte } from './salvarOuvinte.js';
 
