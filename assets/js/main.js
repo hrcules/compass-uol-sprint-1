@@ -68,7 +68,6 @@ function busca(x){
                     <td>${pessoa.dataNascimento}</td>
                     <td>
                         <div class="btn-group" role="group">
-                            <button type="button" class="btn btn-outline-info">Modificar</button>
                             <button type="button" class="btn btn-outline-danger" 
                                 onclick="removerArray('${pessoa.nome}', '${pessoa.email}')">
                                 Deletar
